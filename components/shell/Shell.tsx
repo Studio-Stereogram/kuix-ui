@@ -24,7 +24,7 @@ export function Shell({
   /** The one call to action in the bar. */
   cta?: { label: string; href?: string; onClick?: () => void };
   /** Footer: what the studio is, and how to reach it. */
-  footer?: { line: string; email?: string };
+  footer?: { line: string; email?: string; address?: string; mapUrl?: string; social?: NavLink[] };
 }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -78,6 +78,23 @@ export function Shell({
             <Mark size={16} finish="flat" /> KUIX · {footer?.line ?? "Design and development studio"}
           </span>
           {footer?.email && <span style={{ userSelect: "all" }}>{footer.email}</span>}
+          {footer?.address &&
+            (footer.mapUrl ? (
+              <a href={footer.mapUrl} target="_blank" rel="noreferrer">
+                {footer.address}
+              </a>
+            ) : (
+              <span>{footer.address}</span>
+            ))}
+          {footer?.social && footer.social.length > 0 && (
+            <nav aria-label="Social">
+              {footer.social.map((l) => (
+                <a key={l.label} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          )}
           {nav.length > 0 && (
             <nav aria-label="Pages">
               {nav.map((l) => (

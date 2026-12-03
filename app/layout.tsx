@@ -3,10 +3,11 @@ import localFont from "next/font/local";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/components.css";
+import "@/styles/home.css";
 
 export const metadata: Metadata = {
   title: "KUIX",
-  description: "KUIX is a design and development studio.",
+  description: "KUIX is a design and development studio. We design and develop AI-first platforms and systems.",
 };
 
 // Allo, SIL Open Font License (see app/fonts/Allo-OFL.txt), with its rounded

@@ -1,0 +1,72 @@
+/* KUIX homepage: the few pieces the homepage needs on top of the language.
+   All built from its tokens; nothing here adds a colour, a shadow or a curve. */
+
+/* A section headline in a narrow column: the display one size down (proposed) */
+.display-s { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; }
+
+/* The newest case study, in the frosted pill at the foot of the opening */
+.hero-latest { margin-top: var(--s6); }
+.hero-latest .pill { text-decoration: none; transition: border-color 0.3s; }
+.hero-latest .pill:hover { border-color: var(--ink); }
+
+/* The line of trust under the opening */
+.trust { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); align-items: center; padding: var(--s6) 0; }
+.trust > .rule { position: absolute; left: 0; right: 0; top: 0; }
+.trust-names { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); justify-content: flex-end; font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-lead); letter-spacing: var(--track-title); color: var(--muted); }
+
+/* Tint tiles carrying a morphing mark, until photos exist */
+.pillar { aspect-ratio: 4 / 3; }
+.pillar-mark { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: var(--s6); }
+.pillar figcaption { display: flex; flex-direction: column; gap: 4px; padding: var(--s4); font-weight: 400; }
+.pillar .title { font-size: var(--t-h3); }
+.pillar .body-s { color: var(--ink); opacity: 0.72; max-width: 32ch; }
+
+.industry-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
+
+/* The studio leads */
+.lead-card { display: flex; align-items: center; gap: var(--s3); padding: var(--s4); }
+
+/* A message thread behind a testimonial */
+.chat { display: flex; flex-direction: column; }
+.chat-head { gap: var(--s3); }
+.chat-head .faces .av { box-shadow: 0 0 0 2px var(--panel); }
+.chat-role { margin-left: auto; text-align: right; }
+.chat-body { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4); }
+.chat-time { align-self: center; margin-bottom: var(--s2); }
+.bubble { max-width: 82%; padding: 10px 14px; border-radius: var(--r-l); font-size: var(--t-small); line-height: var(--l-small); }
+.bubble-us { align-self: flex-end; background: var(--ink); color: var(--paper); border-bottom-right-radius: 4px; }
+.bubble-them { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); color: var(--ink); border-bottom-left-radius: 4px; }
+
+/* The close: centred head, the brief under it */
+.close { display: flex; flex-direction: column; align-items: center; gap: var(--s7); }
+.close-head { display: flex; flex-direction: column; align-items: center; gap: var(--s4); text-align: center; max-width: var(--hero); }
+.close-head .faces { margin-bottom: var(--s2); }
+.close-head .display { max-width: 16em; }
+
+/* The brief */
+.brief { width: 100%; max-width: 832px; }
+.brief-head { height: auto; min-height: 56px; padding: var(--s3) var(--s4); justify-content: space-between; flex-wrap: wrap; gap: var(--s3); }
+.brief-head .tab:disabled { opacity: 0.4; cursor: default; }
+.brief-body { padding: var(--s5) var(--s4); }
+.brief-body [hidden] { display: none; }
+.brief-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.brief-stack { display: flex; flex-direction: column; gap: var(--s5); }
+.brief-field { display: flex; flex-direction: column; gap: 6px; }
+.brief-field .field { width: 100%; }
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+.brief-set { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.brief-set legend { padding: 0; margin-bottom: var(--s3); }
+.brief-check { display: flex; align-items: center; gap: var(--s3); }
+.brief-check input { width: 16px; height: 16px; accent-color: var(--ink); }
+.brief-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
+
+@media (max-width: 800px) {
+  .trust { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .trust-names { justify-content: flex-start; gap: var(--s2) var(--s4); }
+  .brief-grid { grid-template-columns: minmax(0, 1fr); }
+  .chat-role { display: none; }
+  .bubble { max-width: 92%; }
+  .pillar { aspect-ratio: 16 / 10; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles .pillar-mark .mark { width: 48px; height: auto; }
+}

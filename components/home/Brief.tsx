@@ -38,6 +38,22 @@ export function Brief() {
     if (step === 1 && services.length === 0) return setError(brief.services.hint);
     setError("");
     if (step < brief.steps.length - 1) return setStep(step + 1);
+    // No backend yet: hand the brief to the visitor's email app, addressed to
+    // the studio, so nothing they typed is lost.
+    const f = new FormData(e.currentTarget);
+    const v = (k: string) => String(f.get(k) ?? "").trim();
+    const lines = [
+      ...brief.contact.map((c) => `${c.label}: ${v(c.name)}`),
+      `${brief.services.title}: ${services.join(", ")}`,
+      `${brief.engagement.title}: ${engagement}`,
+      `${brief.budget.label}: ${v("budget")}`,
+      `${brief.deadline.label}: ${v("deadline")}`,
+      `${brief.heard.title}: ${heard.join(", ")}`,
+      "",
+      notes,
+    ];
+    const subject = `Project brief${v("company") ? ` from ${v("company")}` : ""}`;
+    window.location.href = `mailto:${brief.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     setSent(true);
   };
 

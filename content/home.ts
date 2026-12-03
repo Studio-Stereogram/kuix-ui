@@ -206,7 +206,9 @@ export const brief = {
   // DRAFT: there is no privacy page on this site yet. Link it, and make the
   // box required, once the policy is published and the form really sends.
   privacy: { accept: "I accept the privacy policy" },
-  send: "Send the brief",
-  // DRAFT: the form doesn't send anywhere yet, as in the original.
-  sent: "[Thank you.] This draft form doesn’t send yet: please write to kuix@kuix.hu.",
+  // DRAFT: there is no backend yet. Send opens the visitor's email app with
+  // the brief filled in, addressed to the studio.
+  to: "kuix@kuix.hu",
+  send: "Write the email",
+  sent: "[Your email app has the brief ready.] Send it from there and we’ll reply within one working day. If nothing opened, write to kuix@kuix.hu.",
 };

@@ -12,7 +12,10 @@ export function Brief() {
   const [engagement, setEngagement] = useState("");
   const [heard, setHeard] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
-  const [sent, setSent] = useState(false);
+  // The prepared email, once the last step is done: kept on the page so the
+  // brief can be copied or opened again if no email app took it.
+  const [sent, setSent] = useState<{ text: string; href: string } | null>(null);
+  const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
 
   // The form only works once React has its submit handler: until then the
@@ -53,20 +56,43 @@ export function Brief() {
       notes,
     ];
     const subject = `Project brief${v("company") ? ` from ${v("company")}` : ""}`;
-    window.location.href = `mailto:${brief.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setSent(true);
+    const text = lines.join("\n");
+    const href = `mailto:${brief.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    setSent({ text, href });
+    window.location.href = href;
   };
 
-  if (sent)
-    return (
-      <Rv className="panel panel-pad brief">
-        <T as="p" text={brief.sent} className="body" />
-      </Rv>
-    );
+  // The form stays mounted under it, so "Edit the brief" keeps what was typed.
+  const done = sent && (
+      <div>
+        <div className="brief-body brief-stack">
+          <T as="p" text={brief.sent} className="body" />
+          <textarea className="field" readOnly rows={8} value={sent.text} aria-label="Your brief" onFocus={(e) => e.currentTarget.select()} />
+        </div>
+        <div className="brief-foot">
+          <button type="button" className="btn btn-line" onClick={() => setSent(null)}>
+            Edit the brief
+          </button>
+          <div className="row">
+            <button
+              type="button"
+              className="btn btn-line"
+              onClick={() => navigator.clipboard?.writeText(`${brief.to}\n\n${sent.text}`).then(() => setCopied(true))}
+            >
+              {copied ? "Copied" : "Copy the brief"}
+            </button>
+            <a className="btn" href={sent.href}>
+              Open the email again
+            </a>
+          </div>
+        </div>
+      </div>
+  );
 
   return (
     <Rv as="div" className="panel brief">
-      <form onSubmit={next} method="post">
+      {done}
+      <form onSubmit={next} method="post" hidden={!!sent}>
         <div className="rows-head brief-head">
           <div className="tabs" role="group" aria-label="Steps">
             {brief.steps.map((s, i) => (

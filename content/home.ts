@@ -210,5 +210,5 @@ export const brief = {
   // the brief filled in, addressed to the studio.
   to: "kuix@kuix.hu",
   send: "Write the email",
-  sent: "[Your email app has the brief ready.] Send it from there and we’ll reply within one working day. If nothing opened, write to kuix@kuix.hu.",
+  sent: "[Your brief is ready as an email to kuix@kuix.hu.] Send it from your email app and we’ll reply within one working day. If no email app opened, copy it below and send it from wherever you write email.",
 };

@@ -17,6 +17,8 @@ export function Brief() {
   const [sent, setSent] = useState<{ text: string; href: string } | null>(null);
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
   const done_ = useRef<HTMLTextAreaElement>(null);
+  // Counts brief changes so a late clipboard result cannot label another brief.
+  const copyRound = useRef(0);
   const [error, setError] = useState("");
 
   // The form only works once React has its submit handler: until then the
@@ -60,6 +62,7 @@ export function Brief() {
     const subject = `Project brief${v("company") ? ` from ${v("company")}` : ""}`;
     const text = lines.join("\n");
     const href = `mailto:${brief.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    copyRound.current += 1;
     setCopied("");
     setSent({ text, href });
     window.location.href = href;
@@ -78,7 +81,7 @@ export function Brief() {
           <textarea ref={done_} className="field" readOnly rows={8} value={sent.text} aria-label="Your brief" onFocus={(e) => e.currentTarget.select()} />
         </div>
         <div className="brief-foot">
-          <button type="button" className="btn btn-line" onClick={() => (setCopied(""), setSent(null))}>
+          <button type="button" className="btn btn-line" onClick={() => (copyRound.current += 1, setCopied(""), setSent(null))}>
             Edit the brief
           </button>
           <div className="row">
@@ -86,9 +89,13 @@ export function Brief() {
               type="button"
               className="btn btn-line"
               onClick={() => {
+                const round = copyRound.current;
                 const write = navigator.clipboard?.writeText(`${brief.to}\n\n${sent.text}`);
                 if (!write) return setCopied("fail");
-                write.then(() => setCopied("ok"), () => setCopied("fail"));
+                write.then(
+                  () => round === copyRound.current && setCopied("ok"),
+                  () => round === copyRound.current && setCopied("fail"),
+                );
               }}
             >
               {copied === "ok" ? "Copied" : "Copy the brief"}
@@ -189,10 +196,6 @@ export function Brief() {
                 {brief.notes.label} · {notes.length}/{brief.notes.max}
               </span>
               <textarea className="field" name="notes" rows={4} maxLength={brief.notes.max} placeholder={brief.notes.placeholder} value={notes} onChange={(e) => setNotes(e.target.value)} />
-            </label>
-            <label className="brief-check">
-              <input type="checkbox" name="privacy" />
-              <span className="body-s">{brief.privacy.accept}</span>
             </label>
           </div>
         </div>

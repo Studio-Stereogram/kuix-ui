@@ -203,9 +203,6 @@ export const brief = {
     options: ["Someone recommended us", "A search engine", "A talk or an event", "You’ve worked with one of us before", "The cover of Forbes", "Something else"],
   },
   notes: { label: "Notes", placeholder: "Anything else we should know?", max: 200 },
-  // DRAFT: there is no privacy page on this site yet. Link it, and make the
-  // box required, once the policy is published and the form really sends.
-  privacy: { accept: "I accept the privacy policy" },
   // DRAFT: there is no backend yet. Send opens the visitor's email app with
   // the brief filled in, addressed to the studio.
   to: "kuix@kuix.hu",

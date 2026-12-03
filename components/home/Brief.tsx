@@ -15,6 +15,11 @@ export function Brief() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
+  // The form only works once React has its submit handler: until then the
+  // button stays disabled, so nothing can be posted from the static HTML.
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(true), []);
+
   // Keyboard users land on the new step's first control, not below it.
   const body = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -152,7 +157,7 @@ export function Brief() {
                 <span className="arrow arrow-l" />
               </button>
             )}
-            <button type="submit" className="btn">
+            <button type="submit" className="btn" disabled={!live}>
               {step < brief.steps.length - 1 ? "Next" : brief.send}
             </button>
           </div>

@@ -15,7 +15,8 @@ export function Brief() {
   // The prepared email, once the last step is done: kept on the page so the
   // brief can be copied or opened again if no email app took it.
   const [sent, setSent] = useState<{ text: string; href: string } | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"" | "ok" | "fail">("");
+  const done_ = useRef<HTMLTextAreaElement>(null);
   const [error, setError] = useState("");
 
   // The form only works once React has its submit handler: until then the
@@ -31,8 +32,9 @@ export function Brief() {
       first.current = false;
       return;
     }
+    if (sent) return done_.current?.focus();
     body.current?.querySelector<HTMLElement>(":scope > :not([hidden]) :is(input, select, textarea, button)")?.focus();
-  }, [step]);
+  }, [step, sent]);
 
   const toggle = (list: string[], set: (v: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -58,6 +60,7 @@ export function Brief() {
     const subject = `Project brief${v("company") ? ` from ${v("company")}` : ""}`;
     const text = lines.join("\n");
     const href = `mailto:${brief.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    setCopied("");
     setSent({ text, href });
     window.location.href = href;
   };
@@ -67,19 +70,28 @@ export function Brief() {
       <div>
         <div className="brief-body brief-stack">
           <T as="p" text={brief.sent} className="body" />
-          <textarea className="field" readOnly rows={8} value={sent.text} aria-label="Your brief" onFocus={(e) => e.currentTarget.select()} />
+          {copied === "fail" && (
+            <p className="body-s" role="alert">
+              Copying didn’t work here. Select the text below and copy it yourself.
+            </p>
+          )}
+          <textarea ref={done_} className="field" readOnly rows={8} value={sent.text} aria-label="Your brief" onFocus={(e) => e.currentTarget.select()} />
         </div>
         <div className="brief-foot">
-          <button type="button" className="btn btn-line" onClick={() => setSent(null)}>
+          <button type="button" className="btn btn-line" onClick={() => (setCopied(""), setSent(null))}>
             Edit the brief
           </button>
           <div className="row">
             <button
               type="button"
               className="btn btn-line"
-              onClick={() => navigator.clipboard?.writeText(`${brief.to}\n\n${sent.text}`).then(() => setCopied(true))}
+              onClick={() => {
+                const write = navigator.clipboard?.writeText(`${brief.to}\n\n${sent.text}`);
+                if (!write) return setCopied("fail");
+                write.then(() => setCopied("ok"), () => setCopied("fail"));
+              }}
             >
-              {copied ? "Copied" : "Copy the brief"}
+              {copied === "ok" ? "Copied" : "Copy the brief"}
             </button>
             <a className="btn" href={sent.href}>
               Open the email again

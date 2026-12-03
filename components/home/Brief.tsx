@@ -2,7 +2,7 @@
 // The brief, in three steps: who you are, what you need, and a few more
 // things. Choices are tabs (pills that fill in ink when chosen), fields are
 // the language's hairline boxes. It doesn't send anywhere yet (DRAFT).
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { brief } from "@/content/home";
 import { Rv, T } from "../motion/reveal";
 
@@ -14,6 +14,17 @@ export function Brief() {
   const [notes, setNotes] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+
+  // Keyboard users land on the new step's first control, not below it.
+  const body = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    body.current?.querySelector<HTMLElement>(":scope > :not([hidden]) :is(input, select, textarea, button)")?.focus();
+  }, [step]);
 
   const toggle = (list: string[], set: (v: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -34,7 +45,7 @@ export function Brief() {
 
   return (
     <Rv as="div" className="panel brief">
-      <form onSubmit={next} noValidate={false}>
+      <form onSubmit={next} method="post">
         <div className="rows-head brief-head">
           <div className="tabs" role="group" aria-label="Steps">
             {brief.steps.map((s, i) => (
@@ -47,7 +58,7 @@ export function Brief() {
           <span className="meta">{brief.note}</span>
         </div>
 
-        <div className="brief-body">
+        <div ref={body} className="brief-body">
           {/* Step 1: about you. Fields stay mounted so nothing typed is lost. */}
           <div className="brief-grid" hidden={step !== 0}>
             {brief.contact.map((f) => (
@@ -121,10 +132,8 @@ export function Brief() {
               <textarea className="field" name="notes" rows={4} maxLength={brief.notes.max} placeholder={brief.notes.placeholder} value={notes} onChange={(e) => setNotes(e.target.value)} />
             </label>
             <label className="brief-check">
-              <input type="checkbox" required={step === 2} />
-              <span className="body-s">
-                {brief.privacy.accept} <a href={brief.privacy.href}>{brief.privacy.link}</a>
-              </span>
+              <input type="checkbox" name="privacy" />
+              <span className="body-s">{brief.privacy.accept}</span>
             </label>
           </div>
         </div>

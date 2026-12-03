@@ -203,7 +203,9 @@ export const brief = {
     options: ["Someone recommended us", "A search engine", "A talk or an event", "You’ve worked with one of us before", "The cover of Forbes", "Something else"],
   },
   notes: { label: "Notes", placeholder: "Anything else we should know?", max: 200 },
-  privacy: { accept: "I accept the", link: "privacy policy", href: "#" },
+  // DRAFT: there is no privacy page on this site yet. Link it, and make the
+  // box required, once the policy is published and the form really sends.
+  privacy: { accept: "I accept the privacy policy" },
   send: "Send the brief",
   // DRAFT: the form doesn't send anywhere yet, as in the original.
   sent: "[Thank you.] This draft form doesn’t send yet: please write to kuix@kuix.hu.",

@@ -3,9 +3,9 @@
 // in the middle of the paper while the type loads (at least 1.4s), then the
 // top bar drops in, the mark in it folds up layer by layer, and the page
 // starts arriving (everything under <Reveal> waits for this moment).
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Mark } from "../brand/Mark";
-import { reducedMotion, Reveal } from "../motion/reveal";
+import { reducedMotion, Reveal, useSeen } from "../motion/reveal";
 
 export type NavLink = { href: string; label: string };
 
@@ -24,7 +24,7 @@ export function Shell({
   /** The one call to action in the bar. */
   cta?: { label: string; href?: string; onClick?: () => void };
   /** Footer: what the studio is, and how to reach it. */
-  footer?: { line: string; email?: string; address?: string; mapUrl?: string; social?: NavLink[] };
+  footer?: { line: string; email?: string; address?: string; mapUrl?: string; social?: NavLink[]; full?: { tagline: string; copyright: string } };
 }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -73,6 +73,7 @@ export function Shell({
 
         <main style={{ position: "relative" }}>{children}</main>
 
+        {footer?.full ? <FullFooter nav={nav} footer={footer} full={footer.full} /> : (
         <footer className="foot">
           <span className="foot-brand">
             <Mark size={16} finish="flat" /> KUIX · {footer?.line ?? "Design and development studio"}
@@ -105,7 +106,76 @@ export function Shell({
             </nav>
           )}
         </footer>
+        )}
       </div>
     </Reveal>
+  );
+}
+
+type FooterProps = NonNullable<Parameters<typeof Shell>[0]["footer"]>;
+
+// The full-screen footer from kuix-wf2, in ink: the mark and a line about the
+// studio, the sitemap, social links and studio details, the name as wide as
+// the screen, and the small print. On a screen tall enough to hold it, it
+// lies under the page and is uncovered as the last section scrolls away
+// (home.css .foot-full); the letters of the name rise in one after another.
+function FullFooter({ nav, footer, full }: { nav: NavLink[]; footer: FooterProps; full: { tagline: string; copyright: string } }) {
+  const word = useRef<HTMLSpanElement>(null);
+  const seen = useSeen(word);
+  return (
+    <footer className="foot-full">
+      <div className="foot-top">
+        <div className="foot-about">
+          <a href="#" aria-label="KUIX, back to top">
+            <Mark size={36} bg="#23261a" ink="#f2f1ec" />
+          </a>
+          <p className="body-s">{full.tagline}</p>
+        </div>
+        {nav.length > 0 && (
+          <nav className="foot-col" aria-label="Sitemap">
+            <span className="meta">Sitemap</span>
+            {nav.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        )}
+        {footer.social && footer.social.length > 0 && (
+          <nav className="foot-col" aria-label="Social">
+            <span className="meta">Social</span>
+            {footer.social.map((l) => (
+              <a key={l.label} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        )}
+        <div className="foot-col">
+          <span className="meta">Studio</span>
+          {footer.address &&
+            (footer.mapUrl ? (
+              <a href={footer.mapUrl} target="_blank" rel="noreferrer">
+                {footer.address}
+              </a>
+            ) : (
+              <span>{footer.address}</span>
+            ))}
+          {footer.email && <a href={`mailto:${footer.email}`}>{footer.email}</a>}
+        </div>
+      </div>
+      <span ref={word} className="foot-word" data-in={seen || undefined} aria-hidden>
+        {"KUIX".split("").map((c, i) => (
+          <span key={c} style={{ "--i": i } as CSSProperties}>
+            <span>{c}</span>
+          </span>
+        ))}
+      </span>
+      <div className="foot-bottom">
+        <span>{full.copyright}</span>
+        <span>KUIX · {footer.line}</span>
+        <a href="#">Back to top</a>
+      </div>
+    </footer>
   );
 }

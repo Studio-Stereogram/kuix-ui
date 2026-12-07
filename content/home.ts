@@ -166,9 +166,15 @@ export const voices = {
   ],
 };
 
+// The full-screen footer: a line about the studio over the sitemap.
+export const footer = {
+  tagline: "Whether you’re building something new or improving what you already have, we’re here to help you make it work.",
+  copyright: "© 2026 KUIX. All rights reserved.",
+};
+
 export const contact = {
-  label: "KUIX / Start a project",
-  title: "[Talk to the studio leads.]",
+  label: "Get in touch",
+  title: "[Let’s build something] great together.",
   text: "A brief sent here reaches Barnabás, Péter and Lejla together. A new product, a stalled AI pilot or a platform that needs rethinking: start with a few lines.",
   small: "We reply within one working day.",
   email: "kuix@kuix.hu",

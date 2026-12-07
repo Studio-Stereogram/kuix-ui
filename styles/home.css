@@ -70,3 +70,106 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tiles .pillar-mark .mark { width: 48px; height: auto; }
 }
+
+/* ===== Variant 2: what carries over from kuix-wf2 ===== */
+
+/* The opening fills the first screen: the centred column, then the line of
+   trust and the client logos drifting along its foot. */
+.opening { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); }
+.opening .hero { flex: 1; min-height: 0; padding-bottom: var(--s6); }
+.hero-foot { display: flex; flex-direction: column; gap: var(--s4); padding-bottom: var(--s6); }
+.hero-foot .body-s { color: var(--muted); max-width: 44ch; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* It sits in the last 8% of the screen, under the reveal line, so it opens
+   on the page's build-up instead of on sight. */
+.marquee { clip-path: inset(0 0 100% 0); transition: clip-path var(--d-pop) var(--expo) 1.2s; }
+.page[data-ready] .marquee { clip-path: inset(-4px); }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item { display: inline-flex; align-items: center; gap: var(--s2); padding: 0 var(--s6); font-size: var(--t-h3); line-height: var(--l-h3); font-weight: var(--w-title); letter-spacing: var(--track-title); color: var(--soft); white-space: nowrap; }
+.marquee-item svg { color: var(--muted); flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* How we work: one screen held for half a screen of scrolling */
+.wave-pin { position: relative; z-index: 1; height: 150svh; }
+.wave { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.wave > .wrap { width: 100%; }
+.wave-head { position: relative; margin-bottom: 0; padding-top: var(--s7); border-top: 1px solid var(--line); }
+.wave-stage { position: relative; min-height: 0; }
+.wave-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wave-path { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-dasharray: 1 1; stroke-linecap: round; }
+.wave-faint { stroke: var(--line); stroke-width: 1; }
+.wave-step { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.wave-dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; background: var(--paper); border: 1px solid var(--muted); transition: background var(--d-hover) var(--expo), border-color var(--d-hover) var(--expo), transform var(--d-pop) var(--expo); }
+.wave-step[data-on] .wave-dot { background: var(--ink); border-color: var(--ink); transform: rotate(45deg); }
+/* The step sits under a low point and above a high one, and rises out of a
+   mask as the ink reaches it (text never fades). */
+.wave-text { position: absolute; left: -12px; top: var(--s5); width: min(240px, 18vw); display: flex; flex-direction: column; gap: 6px; clip-path: inset(0 0 100% 0); transform: translateY(16px); transition: clip-path var(--d-wipe) var(--expo), transform var(--d-line) var(--expo); }
+.wave-step[data-up] .wave-text { top: auto; bottom: var(--s5); }
+.wave-step:last-of-type .wave-text { left: auto; right: -12px; text-align: right; align-items: flex-end; }
+.wave-step:last-of-type .wave-text .title { flex-direction: row; }
+.wave-step[data-on] .wave-text { clip-path: inset(-8px -8px -8px -8px); transform: none; }
+.wave-text .micon { width: 72px; height: auto; color: var(--ink); }
+.wave-text .title { display: flex; gap: var(--s2); align-items: baseline; }
+.wave-text .body-s { color: var(--soft); }
+.wave-list { display: none; }
+
+/* Get in touch: the statement left, the brief right, a full screen of paper
+   over the footer */
+.close-screen { position: relative; z-index: 1; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.close-screen > .wrap { width: 100%; position: relative; z-index: 1; }
+.close-screen .close { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; gap: var(--s8); }
+.close-screen .close-head { align-items: flex-start; text-align: left; max-width: none; position: sticky; top: calc(var(--bar) + var(--s6)); }
+.close-screen .close-head .display { max-width: 11em; }
+.close-title { font-size: clamp(40px, 6.4vw, 88px); line-height: 0.98; }
+.close-who { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s2); }
+.close-who .faces { margin: 0; }
+.close-screen .brief { max-width: none; }
+
+/* The full-screen footer, in ink */
+.foot-full { position: relative; z-index: 0; min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s6); padding: calc(var(--bar) + var(--s6)) clamp(16px, 2.8vw, 40px) var(--s5); background: var(--ink); color: var(--paper); }
+.page:not([data-ready]) .foot-full { visibility: hidden; }
+.foot-full a { color: inherit; text-decoration: none; transition: opacity var(--d-hover) var(--expo); }
+.foot-full a:hover { opacity: 0.6; }
+.foot-full .meta { color: rgba(242, 241, 236, 0.5); }
+.foot-top { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)) ; gap: var(--s6); padding-top: var(--s6); border-top: 1px solid rgba(242, 241, 236, 0.16); }
+.foot-about { display: flex; flex-direction: column; gap: var(--s5); }
+.foot-about .body-s { color: rgba(242, 241, 236, 0.66); max-width: 36ch; }
+.foot-col { display: flex; flex-direction: column; gap: var(--s2); font-size: var(--t-small); line-height: var(--l-small); }
+.foot-col .meta { margin-bottom: var(--s2); }
+.foot-word { align-self: end; display: flex; justify-content: space-between; font-size: 25.5vw; line-height: 0.74; font-weight: var(--w-display); letter-spacing: -0.04em; color: rgba(242, 241, 236, 0.08); user-select: none; padding-top: 0.06em; }
+.foot-word > span { display: block; overflow: clip; padding-top: 0.08em; }
+.foot-word > span > span { display: block; transform: translateY(105%); transition: transform 1.4s var(--expo) calc(var(--i) * 90ms); }
+.foot-word[data-in] > span > span { transform: none; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); padding-top: var(--s4); border-top: 1px solid rgba(242, 241, 236, 0.16); font-size: var(--t-meta); line-height: var(--l-meta); color: rgba(242, 241, 236, 0.5); }
+
+/* Where the screen can hold it, the footer lies under the page and is
+   uncovered as the last section lifts away. */
+@media (min-width: 801px) and (min-height: 640px) {
+  .foot-full { position: sticky; bottom: 0; height: 100svh; }
+  /* The page is an opaque sheet over it, with its own grain. */
+  .page:has(.foot-full) main { z-index: 1; background: var(--paper); }
+  .page:has(.foot-full) main::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: multiply; background-image: var(--grain); }
+}
+
+@media (max-width: 800px) {
+  .marquee-item { font-size: var(--t-body); padding: 0 var(--s4); }
+  .wave-pin { height: auto; }
+  .wave { position: static; height: auto; display: block; }
+  .wave-head { padding-top: var(--section); }
+  .wave-stage { height: 46svh; }
+  .wave-text { display: none; }
+  .wave-list { display: grid; gap: var(--s4); padding-top: var(--s4); padding-bottom: var(--section); list-style: none; margin: 0 auto; }
+  .wave-list li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px var(--s3); }
+  .wave-list .body-s { grid-column: 2; color: var(--soft); }
+  .close-screen .close { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .close-screen .close-head { position: static; }
+  .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-about { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee { clip-path: none; transition: none; }
+  .wave-text, .foot-word > span > span { transition: none; }
+}

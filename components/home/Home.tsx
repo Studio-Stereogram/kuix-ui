@@ -4,7 +4,7 @@
 // visual language. One backdrop (the opening), sections on hairlines, panels
 // on an 8px grid, and a centred close with the brief.
 import { useState } from "react";
-import { approach, contact, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
+import { approach, contact, footer, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
 import { Mark } from "../brand/Mark";
 import { ServiceIcon } from "../brand/icons";
 import { Picture } from "../media/Picture";
@@ -13,7 +13,8 @@ import { Shell } from "../shell/Shell";
 import { Backdrop } from "../splats/Backdrop";
 import { Brief } from "./Brief";
 import { Chat } from "./Chat";
-import { Timeline } from "./Timeline";
+import { Marquee } from "./Marquee";
+import { MethodWave } from "./MethodWave";
 
 // Tints cycle in the language's order when several sit side by side.
 const tints = ["var(--mist)", "var(--sand)", "var(--sage)", "var(--apricot)", "var(--lilac)"];
@@ -40,10 +41,11 @@ export function Home() {
     <Shell
       nav={nav}
       cta={{ label: hero.cta, href: "#contact" }}
-      footer={{ line: "Design and development studio", email: contact.email, address: contact.address, mapUrl: contact.mapUrl, social: contact.social }}
+      footer={{ line: "Design and development studio", email: contact.email, address: contact.address, mapUrl: contact.mapUrl, social: contact.social, full: footer }}
     >
       {/* The opening: one centred column over the backdrop */}
       <Backdrop />
+      <div className="opening">
       <section className="hero">
         <div className="hero-mark">
           <Mark size={72} morph period={8} label="KUIX" />
@@ -70,17 +72,13 @@ export function Home() {
         </Rv>
       </section>
 
-      {/* The line of trust: who we've built for */}
-      <div className="wrap">
-        <section className="trust">
-          <Rv kind="rule" className="rule" />
-          <T as="p" text={trust.line} className="body-s" />
-          <Rv kind="pop" className="trust-names" delay={0.1}>
-            {trust.partners.map((p) => (
-              <span key={p}>{p}</span>
-            ))}
-          </Rv>
-        </section>
+      {/* The foot of the opening: who we've built for, their logos drifting by */}
+      <div className="hero-foot">
+        <div className="wrap">
+          <T as="p" text={trust.line} className="body-s" delay={1.1} />
+        </div>
+        <Marquee names={trust.partners} />
+      </div>
       </div>
 
       {/* Approach: the statement, and the three things that carry it */}
@@ -104,18 +102,8 @@ export function Home() {
         </section>
       </div>
 
-      {/* Method: a sticky column beside the timeline */}
-      <div className="wrap" id="method">
-        <section className="section split-wide">
-          <Rv kind="rule" className="rule" />
-          <div className="sticky" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <T text={method.label} className="eyebrow" />
-            <T as="h2" text={method.title} className="display display-s" delay={0.05} />
-            <T as="p" text={method.text} className="body" delay={0.15} />
-          </div>
-          <Timeline steps={method.steps} />
-        </section>
-      </div>
+      {/* Method: the line that finds its shape, on a short hold */}
+      <MethodWave label={method.label} title={method.title} text={method.text} steps={method.steps} />
 
       {/* Services: four cards */}
       <div className="wrap" id="services">
@@ -270,23 +258,28 @@ export function Home() {
         </section>
       </div>
 
-      {/* The close: the people who will answer, and the brief */}
-      <div className="wrap" id="contact">
-        <section className="section close">
-          <Rv kind="rule" className="rule" />
-          <div className="close-head">
-            <div className="faces">
-              {studio.people.map((p) => (
-                <Picture key={p.name} src={p.img} bg={p.bg} size={64} halftone />
-              ))}
+      {/* Get in touch: the statement on the left, the brief on the right.
+          A full screen of paper that lifts off the footer beneath it. */}
+      <div className="close-screen" id="contact">
+        <div className="wrap">
+          <section className="section close">
+            <Rv kind="rule" className="rule" />
+            <div className="close-head">
+              <T text={contact.label} className="eyebrow" />
+              <T as="h2" text={contact.title} className="display close-title" delay={0.05} />
+              <T as="p" text={contact.text} className="body" delay={0.15} />
+              <div className="close-who">
+                <div className="faces">
+                  {studio.people.map((p) => (
+                    <Picture key={p.name} src={p.img} bg={p.bg} size={48} halftone />
+                  ))}
+                </div>
+                <T as="p" text={contact.small} className="small" delay={0.2} />
+              </div>
             </div>
-            <T text={contact.label} className="eyebrow" />
-            <T as="h2" text={contact.title} className="display" delay={0.05} />
-            <T as="p" text={contact.text} className="body" delay={0.15} />
-            <T as="p" text={contact.small} className="small" delay={0.2} />
-          </div>
-          <Brief />
-        </section>
+            <Brief />
+          </section>
+        </div>
       </div>
     </Shell>
   );

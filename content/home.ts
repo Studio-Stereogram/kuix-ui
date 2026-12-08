@@ -42,7 +42,7 @@ export const approach = {
 
 export const method = {
   label: "How we work",
-  title: "[Every idea moves from unknown to known.]",
+  title: "[From unknown] to known.",
   text: "We make that path visible before anything is built: who it is for, how they move through it, and what ships first.",
   steps: [
     { key: "personas", title: "Personas", body: "Who it is for, what they need and what gets in their way." },
@@ -54,20 +54,20 @@ export const method = {
 
 export const services = {
   label: "Services",
-  title: "[One team from first question to long after launch,] so nothing is lost between stages.",
+  title: "[One team,] start to finish.",
   text: "Four stages, each with something you can hold at the end of it. You can stop after any of them.",
   items: [
-    { title: "Discovery", icon: "discovery", body: "We ask questions and challenge assumptions until the real problem is clear.", deliverables: ["Stakeholder workshops", "User research", "AI opportunity map", "Technical feasibility"] },
-    { title: "Planning", icon: "planning", body: "Personas, journeys and scope come together into one buildable plan.", deliverables: ["Personas and journeys", "Feature scope", "Architecture", "Roadmap and estimates"] },
-    { title: "Implementation", icon: "implementation", body: "We design, develop and test side by side, in short cycles, with a demo every Friday.", deliverables: ["Product and interface design", "Frontend and backend", "Model integration", "QA and launch"] },
-    { title: "Maintenance", icon: "maintenance", body: "After launch we keep improving the product as your business changes.", deliverables: ["Monitoring and evaluation", "Model updates", "Performance", "New features"] },
+    { title: "Discovery", icon: "discovery", body: "We ask questions until the real problem is clear.", deliverables: ["Stakeholder workshops", "User research", "AI opportunity map", "Technical feasibility"] },
+    { title: "Planning", icon: "planning", body: "Personas, journeys and scope in one buildable plan.", deliverables: ["Personas and journeys", "Feature scope", "Architecture", "Roadmap and estimates"] },
+    { title: "Implementation", icon: "implementation", body: "Design, build and test in short cycles, with a demo every Friday.", deliverables: ["Product and interface design", "Frontend and backend", "Model integration", "QA and launch"] },
+    { title: "Maintenance", icon: "maintenance", body: "We keep improving the product as your business changes.", deliverables: ["Monitoring and evaluation", "Model updates", "Performance", "New features"] },
   ],
 };
 
 // DRAFT: sample projects.
 export const work = {
   label: "Selected work",
-  title: "[What’s on the board right now.]",
+  title: "[On the board] right now.",
   text: "Three active, the rest delivered. The longest relationship is Northwind, since 2024.",
   status: { active: "Active", done: "Delivered" },
   items: [
@@ -84,7 +84,7 @@ export const work = {
 
 export const industries = {
   label: "Where we work",
-  title: "[Six sectors, one way of working.]",
+  title: "[Six sectors,] one method.",
   text: "What we learn about risk in fintech makes the next healthtech product safer, and the other way round.",
   items: [
     { name: "Fintech", count: 12, body: "Underwriting, onboarding and risk tools where accuracy and auditability matter." },
@@ -98,7 +98,7 @@ export const industries = {
 
 export const studio = {
   label: "The studio",
-  title: "[Eight of us in the studio,] and specialists we bring in when a project needs them.",
+  title: "[Eight of us,] plus specialists.",
   text: "Designers, developers and problem-solvers who enjoy turning something complex into something simple. Three of us lead it.",
   people: [
     { name: "Barnabás", role: "Strategy and method", img: "/people/barnabas.jpg", bg: "var(--sage)", tint: "#9FB06A" },
@@ -126,7 +126,7 @@ export const impact = [
 export type ChatMessage = { from: "us" | "them"; text: string };
 export const voices = {
   label: "What clients say",
-  title: "[We asked for testimonials.] Here is how that went.",
+  title: "[We asked for] testimonials.",
   text: "The rounding was not allowed.",
   chats: [
     {
@@ -174,7 +174,7 @@ export const footer = {
 
 export const contact = {
   label: "Get in touch",
-  title: "[Let’s build something] great together.",
+  title: "[Let’s build] together.",
   text: "A brief sent here reaches Barnabás, Péter and Lejla together. A new product, a stalled AI pilot or a platform that needs rethinking: start with a few lines.",
   small: "We reply within one working day.",
   email: "kuix@kuix.hu",

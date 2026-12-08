@@ -29,7 +29,7 @@ img { display: block; max-width: 100%; }
 .eyebrow { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--muted); letter-spacing: var(--track-eyebrow); }
 .display { font-size: var(--t-display); line-height: var(--l-display); font-weight: var(--w-display); letter-spacing: var(--track-display); color: var(--muted); text-wrap: balance; }
 /* In a headline the lead is set in full ink; the rest stays muted. */
-.display .lead { font-weight: inherit; color: var(--ink); }
+.display .lead { font-weight: inherit; color: var(--accent); }
 .title { font-size: var(--t-h3); line-height: var(--l-h3); font-weight: var(--w-title); letter-spacing: var(--track-title); }
 .body { color: var(--soft); max-width: 62ch; text-wrap: pretty; }
 .body-s { font-size: var(--t-small); line-height: var(--l-small); color: var(--soft); }

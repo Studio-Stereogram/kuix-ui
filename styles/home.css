@@ -138,8 +138,8 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .foot-col { display: flex; flex-direction: column; gap: var(--s2); font-size: var(--t-small); line-height: var(--l-small); color: var(--soft); }
 .foot-col .meta { margin-bottom: var(--s2); color: var(--ink); font-weight: var(--w-title); }
 /* The forms fill the lower part of the screen and bleed off its foot. */
-.foot-forms { position: relative; min-height: 52svh; margin: 0 calc(clamp(16px, 2.8vw, 40px) * -1); }
-.foot-forms .backdrop { top: auto; bottom: 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%); mask-image: linear-gradient(to bottom, transparent, #000 30%); }
+.foot-forms { position: relative; min-height: 66svh; margin: 0 calc(clamp(16px, 2.8vw, 40px) * -1); }
+.foot-forms .backdrop { top: auto; bottom: 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%); mask-image: linear-gradient(to bottom, transparent, #000 18%); }
 .foot-bottom { position: absolute; left: clamp(16px, 2.8vw, 40px); right: clamp(16px, 2.8vw, 40px); bottom: var(--s5); z-index: 2; display: flex; justify-content: space-between; gap: var(--s3); }
 .foot-chip { padding: 6px 12px; border-radius: var(--r-s); background: rgba(248, 248, 244, 0.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: var(--t-meta); line-height: var(--l-meta); color: var(--ink); }
 
@@ -227,15 +227,16 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 @media (max-width: 800px) { .contact-card { min-height: 0; padding: var(--s5); } }
 
 /* Services: four colour blocks, edge to edge, square corners */
+/* Services: the whole section fits one screen */
+.services-screen { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: var(--s7) 0; }
+.services-screen .section-head { margin-bottom: var(--s6); }
 .stages { --r: 0px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-.stage { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s7); min-height: clamp(440px, 52vw, 600px); padding: var(--s5); background: var(--bg); color: var(--ink); border-radius: 0; }
-.stage-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s3); }
-.stage .meta { color: var(--ink); }
-.stage-icon { width: 72px; flex: none; color: var(--ink); }
+.stage { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s5); height: clamp(280px, 44svh, 440px); padding: var(--s5); background: var(--bg); color: var(--ink); border-radius: 0; }
+.stage[data-dark] { color: var(--paper); }
+.stage-icon { width: 40px; flex: none; color: inherit; }
 .stage-icon svg { width: 100%; height: auto; display: block; }
-.stage-foot { display: flex; flex-direction: column; gap: var(--s3); }
-.stage-title { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; font-weight: var(--w-display); letter-spacing: var(--track-display); }
-.stage .body-s { color: var(--ink); max-width: 30ch; }
-.stage-list { list-style: none; margin: var(--s2) 0 0; padding: var(--s3) 0 0; border-top: 1px solid rgba(35, 38, 26, 0.2); display: flex; flex-direction: column; gap: 2px; font-size: var(--t-meta); line-height: var(--l-meta); }
-@media (max-width: 1000px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .stages { grid-template-columns: minmax(0, 1fr); } .stage { min-height: 360px; } }
+.stage-foot { display: flex; flex-direction: column; gap: var(--s2); }
+.stage-title { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.1; font-weight: var(--w-display); letter-spacing: var(--track-display); white-space: nowrap; }
+.stage .body-s { color: inherit; max-width: 32ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 1000px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } .services-screen { min-height: 0; } }
+@media (max-width: 600px) { .stages { grid-template-columns: minmax(0, 1fr); } .stage { height: auto; min-height: 240px; } }

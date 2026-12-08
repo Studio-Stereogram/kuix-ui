@@ -20,7 +20,8 @@ import { MethodWave } from "./MethodWave";
 // Tints cycle in the language's order when several sit side by side.
 const tints = ["var(--mist)", "var(--sand)", "var(--sage)", "var(--apricot)", "var(--lilac)"];
 // The service blocks: one colour from each 3D palette, warm to cool.
-const stageTints = ["#fec561", "#ff9058", "#b9e690", "#18bbab"];
+// A cool scale through the green and blue palettes of the 3D forms; the last is dark, so it takes paper text.
+const stageTints = ["#a9d37d", "#18bbab", "#1f9b97", "#0b6463"];
 const tintHex = ["#d0d9e1", "#e7dfcb", "#cdd6ae", "#f1cba6", "#dad0f3"];
 
 function Head({ label, title, text }: { label: string; title: string; text?: string }) {
@@ -82,29 +83,19 @@ export function Home() {
 
       {/* Services: four cards */}
       <div className="wrap" id="services">
-        <section className="section">
+        <section className="section services-screen">
           <Head label={services.label} title={services.title} text={services.text} />
           {/* Four colour blocks, edge to edge, no radius: a scale through the
               palettes of the 3D forms, warm to cool. */}
           <div className="stages">
             {services.items.map((s, n) => (
-              <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length] })} delay={n * 0.07}>
-                <div className="stage-top">
-                  <span className="meta">
-                    {String(n + 1).padStart(2, "0")} · {s.deliverables.length} deliverables
-                  </span>
-                  <span className="stage-icon">
-                    <ServiceIcon name={s.icon} />
-                  </span>
-                </div>
+              <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length] })} data-dark={n % stageTints.length === 3 ? "" : undefined} delay={n * 0.07}>
+                <span className="stage-icon">
+                  <ServiceIcon name={s.icon} />
+                </span>
                 <div className="stage-foot">
                   <T as="h3" text={s.title} className="stage-title" delay={0.15 + n * 0.07} />
                   <T as="p" text={s.body} className="body-s" delay={0.2 + n * 0.07} />
-                  <ul className="stage-list">
-                    {s.deliverables.map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
                 </div>
               </Rv>
             ))}

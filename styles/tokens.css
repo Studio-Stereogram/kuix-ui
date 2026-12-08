@@ -9,6 +9,7 @@
   --paper: #f2f1ec; /* the page; also the backdrop's background, and the colour far splats fade into */
   --panel: #f8f8f4; /* raised surfaces: panels, cards, inputs on paper */
   --ink: #23261a; /* text, primary buttons, active states */
+  --accent: #2f8f3c; /* the lead of a headline: a clean green, 3.6:1 on paper */
   --soft: #585856; /* body copy that is not the lead */
   --muted: #8a8a86; /* meta, captions, secondary headline text */
   --line: rgba(35, 38, 26, 0.14); /* every hairline and outline */

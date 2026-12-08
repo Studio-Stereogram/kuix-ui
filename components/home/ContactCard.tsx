@@ -1,5 +1,5 @@
 "use client";
-// Get in touch, as on kuix-wf2: the brief's first step as an ink card you
+// Get in touch, as on kuix-wf2: the brief's first step as a card you
 // can click straight into. Clicking or typing in a field (or Continue) opens
 // the whole brief over the page, grown out of the card, with what was typed
 // carried over and the same field in focus. Esc or Close shrinks it back.
@@ -97,7 +97,7 @@ export function ContactCard() {
   return (
     <>
       <Rv as="div" className="contact-card-wrap">
-        <form ref={card} className="contact-card on-ink" onSubmit={submit} aria-label="Start a project">
+        <form ref={card} className="contact-card" onSubmit={submit} aria-label="Start a project">
           <div className="contact-card-head meta">
             <span>Start a project</span>
             <span>01 / 03</span>
@@ -125,7 +125,7 @@ export function ContactCard() {
           </div>
           <div className="contact-card-foot">
             <span className="meta">{brief.note}</span>
-            <Cta type="submit" icon="right" soft>
+            <Cta type="submit" icon="right">
               Continue
             </Cta>
           </div>

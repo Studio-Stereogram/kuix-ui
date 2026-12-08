@@ -3,8 +3,8 @@
 // held while you scroll, with the line running edge to edge. It draws itself,
 // faint and shaky, as the section arrives; scrolling on inks it from left to
 // right, the inked part settling into a clean curve through four points, one
-// per step, and each step rises in as the ink reaches it. At the end the line
-// relaxes towards a baseline.
+// per step, and each step rises in as the ink reaches it. By the end of the
+// hold the line has straightened out completely.
 //
 // The hold is short (the pin is 150% of the screen, so about half a screen of
 // scrolling is spent on the line, against 80% on kuix-wf2) and the ink is
@@ -70,7 +70,7 @@ export function MethodWave({ label, title, text, steps }: { label: string; title
       // The ink starts as the screen pins and reaches the far edge halfway
       // through the hold; the line relaxes over the last stretch.
       const load = clamp(p / 0.5) * 1.14;
-      const flat = smooth(0.7, 1, p) * 0.6;
+      const flat = smooth(0.62, 0.96, p);
 
       const ax = ANCHORS.map((a) => a.x * w);
       const ay = ANCHORS.map((a) => base + a.y * amp * (1 - flat));
@@ -150,9 +150,7 @@ export function MethodWave({ label, title, text, steps }: { label: string; title
               <span className="wave-dot" aria-hidden />
               <div className="wave-text">
                 <MethodIcon name={s.key} />
-                <h3 className="title">
-                  <span className="meta">{String(k + 1).padStart(2, "0")}</span> {s.title}
-                </h3>
+                <h3 className="title">{s.title}</h3>
                 <p className="body-s">{s.body}</p>
               </div>
             </div>
@@ -161,7 +159,6 @@ export function MethodWave({ label, title, text, steps }: { label: string; title
         <ol className="wave-list wrap">
           {steps.map((s, k) => (
             <li key={s.key}>
-              <span className="meta">{String(k + 1).padStart(2, "0")}</span>
               <span className="title">{s.title}</span>
               <span className="body-s">{s.body}</span>
             </li>

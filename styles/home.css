@@ -127,31 +127,21 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .close-who .faces { margin: 0; }
 .close-screen .brief { max-width: none; }
 
-/* The full-screen footer, in ink */
-.foot-full { position: relative; z-index: 0; min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s6); padding: calc(var(--bar) + var(--s6)) clamp(16px, 2.8vw, 40px) var(--s5); background: var(--ink); color: var(--paper); }
+/* The full-screen footer: light, the details on top, the forms along the foot */
+.foot-full { position: relative; z-index: 1; min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: calc(var(--bar) + var(--s7)) clamp(16px, 2.8vw, 40px) 0; color: var(--ink); overflow: hidden; }
 .page:not([data-ready]) .foot-full { visibility: hidden; }
-.foot-full a { color: inherit; text-decoration: none; transition: opacity var(--d-hover) var(--expo); }
-.foot-full a:hover { opacity: 0.6; }
-.foot-full .meta { color: rgba(242, 241, 236, 0.5); }
-.foot-top { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)) ; gap: var(--s6); padding-top: var(--s6); border-top: 1px solid rgba(242, 241, 236, 0.16); }
+.foot-full a { color: inherit; text-decoration: none; transition: color var(--d-hover) var(--expo); }
+.foot-col a:hover { color: var(--ink); }
+.foot-top { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: var(--s6); }
 .foot-about { display: flex; flex-direction: column; gap: var(--s5); }
-.foot-about .body-s { color: rgba(242, 241, 236, 0.66); max-width: 36ch; }
-.foot-col { display: flex; flex-direction: column; gap: var(--s2); font-size: var(--t-small); line-height: var(--l-small); }
-.foot-col .meta { margin-bottom: var(--s2); }
-.foot-word { align-self: end; display: flex; justify-content: space-between; font-size: 25.5vw; line-height: 0.74; font-weight: var(--w-display); letter-spacing: -0.04em; color: rgba(242, 241, 236, 0.08); user-select: none; padding-top: 0.06em; }
-.foot-word > span { display: block; overflow: clip; padding-top: 0.08em; }
-.foot-word > span > span { display: block; transform: translateY(105%); transition: transform 1.4s var(--expo) calc(var(--i) * 90ms); }
-.foot-word[data-in] > span > span { transform: none; }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); padding-top: var(--s4); border-top: 1px solid rgba(242, 241, 236, 0.16); font-size: var(--t-meta); line-height: var(--l-meta); color: rgba(242, 241, 236, 0.5); }
-
-/* Where the screen can hold it, the footer lies under the page and is
-   uncovered as the last section lifts away. */
-@media (min-width: 801px) and (min-height: 640px) {
-  .foot-full { position: sticky; bottom: 0; height: 100svh; }
-  /* The page is an opaque sheet over it, with its own grain. */
-  .page:has(.foot-full) main { z-index: 1; background: var(--paper); }
-  .page:has(.foot-full) main::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: multiply; background-image: var(--grain); }
-}
+.foot-about .body-s { color: var(--soft); max-width: 36ch; }
+.foot-col { display: flex; flex-direction: column; gap: var(--s2); font-size: var(--t-small); line-height: var(--l-small); color: var(--soft); }
+.foot-col .meta { margin-bottom: var(--s2); color: var(--ink); font-weight: var(--w-title); }
+/* The forms fill the lower part of the screen and bleed off its foot. */
+.foot-forms { position: relative; min-height: 52svh; margin: 0 calc(clamp(16px, 2.8vw, 40px) * -1); }
+.foot-forms .backdrop { top: auto; bottom: 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%); mask-image: linear-gradient(to bottom, transparent, #000 30%); }
+.foot-bottom { position: absolute; left: clamp(16px, 2.8vw, 40px); right: clamp(16px, 2.8vw, 40px); bottom: var(--s5); z-index: 2; display: flex; justify-content: space-between; gap: var(--s3); }
+.foot-chip { padding: 6px 12px; border-radius: var(--r-s); background: rgba(248, 248, 244, 0.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: var(--t-meta); line-height: var(--l-meta); color: var(--ink); }
 
 @media (max-width: 800px) {
   .marquee-item { font-size: var(--t-body); padding: 0 var(--s4); }
@@ -161,24 +151,26 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
   .wave-stage { height: 46svh; }
   .wave-text { display: none; }
   .wave-list { display: grid; gap: var(--s4); padding-top: var(--s4); padding-bottom: var(--section); list-style: none; margin: 0 auto; }
-  .wave-list li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px var(--s3); }
-  .wave-list .body-s { grid-column: 2; color: var(--soft); }
+  .wave-list li { display: grid; gap: 2px; }
+  .wave-list .body-s { color: var(--soft); }
   .close-screen .close { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .close-screen .close-head { position: static; }
   .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-forms { min-height: 44svh; }
   .foot-about { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .marquee { clip-path: none; transition: none; }
-  .wave-text, .foot-word > span > span { transition: none; }
+  .wave-text { transition: none; }
 }
 
 /* ===== The button from kuix-wf2, in the backdrop's green ===== */
 .cta {
   --h: 48px; --r: 14px; --gap: 5px;
-  --fill: linear-gradient(115deg, var(--green-1) 0%, var(--green-2) 42%, var(--green-3) 72%, var(--green-4) 100%);
+  /* Sampled from the green donut in the backdrop, kept clean: no olive. */
+  --fill: linear-gradient(115deg, #d6f5b4 0%, #b9e690 45%, #92d58a 100%);
   position: relative; isolation: isolate; display: inline-flex; align-items: stretch; height: var(--h);
   font-size: var(--t-small); font-weight: var(--w-title); line-height: 1.1; letter-spacing: var(--track-title);
   white-space: nowrap; color: var(--ink); text-decoration: none; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit;
@@ -201,10 +193,8 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .cta:disabled { opacity: 0.6; cursor: default; }
 .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r); }
 /* The second button: a tint of the ink, solid for the filter. */
-.cta-soft { --fill: #dddcd5; }
-.cta-soft:hover { --fill: #d3d2ca; }
-/* On ink (the contact card): a light tint of the paper. */
-.on-ink .cta-soft { --fill: #3a3d31; color: var(--paper); }
+.cta-soft { --fill: linear-gradient(115deg, #e6e5df 0%, #d9d8d1 100%); }
+.cta-soft:hover { --fill: linear-gradient(115deg, #dedcd5 0%, #cfcec6 100%); }
 /* The label rolls up on hover, its copy rising in from below. */
 .roll { display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.25; height: 1.25em; }
 .roll-in { position: relative; display: block; transition: transform 0.6s var(--expo); }
@@ -212,22 +202,20 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 :is(a, button):hover > .cta-label .roll-in, :is(a, button):focus-visible > .cta-label .roll-in { transform: translate3d(0, -100%, 0); }
 @media (prefers-reduced-motion: reduce) { .roll-in, .cta-glyph, .cta-a { transition: none; } }
 
-/* The bar: contact left, links centred, the morphing mark right */
+/* The bar: the morphing mark left, links centred, the call to action right */
 .bar-3 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); height: calc(var(--bar) + 8px); }
 .bar-3 .bar-start { justify-self: start; display: flex; align-items: center; }
+.bar-3 .bar-end-cta { justify-self: end; display: flex; align-items: center; }
 .bar-3 .bar-nav { justify-self: center; gap: var(--s6); font-size: var(--t-small); }
-.bar-3 .bar-end-mark { justify-self: end; }
 @media (max-width: 800px) { .bar-3 { grid-template-columns: 1fr auto; } }
 
 /* Get in touch: the card you click into, and the brief it opens */
 .contact-card-wrap { width: 100%; }
-.contact-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s6); min-height: min(64svh, 600px); padding: var(--s6); border-radius: var(--r); background: var(--ink); color: var(--paper); box-shadow: 0 40px 80px -40px rgba(35, 38, 26, 0.5); }
-.contact-card .meta { color: rgba(242, 241, 236, 0.56); }
-.contact-card-head { display: flex; justify-content: space-between; padding-bottom: var(--s4); border-bottom: 1px solid rgba(242, 241, 236, 0.16); }
+.contact-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s6); min-height: min(64svh, 600px); padding: var(--s6); border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 40px 80px -48px rgba(35, 38, 26, 0.28); }
+.contact-card .meta { color: var(--muted); }
+.contact-card-head { display: flex; justify-content: space-between; padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
 .contact-card-fields { display: grid; gap: var(--s5); align-content: center; }
-.contact-card .field { width: 100%; height: 48px; color: var(--paper); background: rgba(242, 241, 236, 0.05); border-color: rgba(242, 241, 236, 0.14); cursor: text; }
-.contact-card .field:hover { border-color: rgba(242, 241, 236, 0.4); }
-.contact-card .field:focus { border-color: var(--paper); }
+.contact-card .field { width: 100%; height: 48px; background: var(--paper); cursor: text; }
 .contact-card-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap; }
 .brief-layer { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); transition: clip-path 0.8s var(--expo); }
 .brief-layer-inner { min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--s7); padding: var(--s5) var(--gutter) var(--s8); opacity: 0; transition: opacity 0.3s var(--expo); }

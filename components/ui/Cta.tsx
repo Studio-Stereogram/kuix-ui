@@ -20,7 +20,7 @@ export function Cta({
   href,
   onClick,
   type = "button",
-  icon = "up-right",
+  icon,
   soft,
   small,
   disabled,
@@ -30,6 +30,7 @@ export function Cta({
   href?: string;
   onClick?: MouseEventHandler<HTMLElement>;
   type?: "button" | "submit";
+  /** The icon pill. Only the primary button carries one. */
   icon?: CtaIcon;
   soft?: boolean;
   small?: boolean;
@@ -41,7 +42,7 @@ export function Cta({
     <>
       <span className="cta-shape" aria-hidden>
         <span className="cta-a" />
-        <span className="cta-b" />
+        {icon && <span className="cta-b" />}
       </span>
       <span className="cta-label">
         <span className="roll">
@@ -50,11 +51,13 @@ export function Cta({
           </span>
         </span>
       </span>
-      <span className="cta-icon" aria-hidden>
-        <svg className="cta-glyph" data-icon={icon} width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4">
-          {glyphs[icon]}
-        </svg>
-      </span>
+      {icon && (
+        <span className="cta-icon" aria-hidden>
+          <svg className="cta-glyph" data-icon={icon} width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4">
+            {glyphs[icon]}
+          </svg>
+        </span>
+      )}
     </>
   );
   return href ? (

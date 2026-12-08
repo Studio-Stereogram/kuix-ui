@@ -3,10 +3,12 @@
 // in the middle of the paper while the type loads (at least 1.4s), then the
 // top bar drops in, the mark in it folds up layer by layer, and the page
 // starts arriving (everything under <Reveal> waits for this moment).
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Mark } from "../brand/Mark";
-import { reducedMotion, Reveal, useSeen } from "../motion/reveal";
+import { reducedMotion, Reveal } from "../motion/reveal";
 import { Cta, GooFilter } from "../ui/Cta";
+import { Backdrop } from "../splats/Backdrop";
+import { footerRow } from "@/lib/splats/presets";
 
 export type NavLink = { href: string; label: string };
 
@@ -45,10 +47,22 @@ export function Shell({
         </div>
 
         <GooFilter />
-        {/* The bar: the contact button on the left, the page links in the
-            middle, the morphing mark on the right. */}
+        {/* The bar: the morphing mark on the left, the page links in the
+            middle, the one call to action on the right. */}
         <header className="bar bar-3">
-          <div className="bar-start">
+          <a href="/" className="bar-mark bar-start" aria-label="KUIX, home">
+            <Mark size={28} morph period={8} label="KUIX" />
+          </a>
+          {nav.length > 0 && (
+            <nav className="bar-nav" aria-label="Pages">
+              {nav.map((l) => (
+                <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          )}
+          <div className="bar-end-cta">
             {cta &&
               (cta.href ? (
                 <Cta small icon="chat" href={cta.href}>
@@ -60,18 +74,6 @@ export function Shell({
                 </Cta>
               ))}
           </div>
-          {nav.length > 0 && (
-            <nav className="bar-nav" aria-label="Pages">
-              {nav.map((l) => (
-                <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
-                  {l.label}
-                </a>
-              ))}
-            </nav>
-          )}
-          <a href="/" className="bar-mark bar-end-mark" aria-label="KUIX, home">
-            <Mark size={28} morph period={8} label="KUIX" />
-          </a>
         </header>
 
         <main style={{ position: "relative" }}>{children}</main>
@@ -117,20 +119,17 @@ export function Shell({
 
 type FooterProps = NonNullable<Parameters<typeof Shell>[0]["footer"]>;
 
-// The full-screen footer from kuix-wf2, in ink: the mark and a line about the
-// studio, the sitemap, social links and studio details, the name as wide as
-// the screen, and the small print. On a screen tall enough to hold it, it
-// lies under the page and is uncovered as the last section scrolls away
-// (home.css .foot-full); the letters of the name rise in one after another.
+// The full-screen footer: the mark and a line about the studio, the
+// sitemap, social links and studio details along the top, and the 3D forms
+// in a row along the foot of the screen, bleeding off its bottom edge, with
+// the small print laid over them in two frosted pills.
 function FullFooter({ nav, footer, full }: { nav: NavLink[]; footer: FooterProps; full: { tagline: string; copyright: string } }) {
-  const word = useRef<HTMLSpanElement>(null);
-  const seen = useSeen(word);
   return (
     <footer className="foot-full">
       <div className="foot-top">
         <div className="foot-about">
           <a href="#" aria-label="KUIX, back to top">
-            <Mark size={36} bg="#23261a" ink="#f2f1ec" />
+            <Mark size={36} />
           </a>
           <p className="body-s">{full.tagline}</p>
         </div>
@@ -167,17 +166,14 @@ function FullFooter({ nav, footer, full }: { nav: NavLink[]; footer: FooterProps
           {footer.email && <a href={`mailto:${footer.email}`}>{footer.email}</a>}
         </div>
       </div>
-      <span ref={word} className="foot-word" data-in={seen || undefined} aria-hidden>
-        {"KUIX".split("").map((c, i) => (
-          <span key={c} style={{ "--i": i } as CSSProperties}>
-            <span>{c}</span>
-          </span>
-        ))}
-      </span>
+      <div className="foot-forms">
+        <Backdrop scene={footerRow} height="100%" />
+      </div>
       <div className="foot-bottom">
-        <span>{full.copyright}</span>
-        <span>KUIX · {footer.line}</span>
-        <a href="#">Back to top</a>
+        <span className="foot-chip">{full.copyright}</span>
+        <a className="foot-chip" href="#">
+          Back to top
+        </a>
       </div>
     </footer>
   );

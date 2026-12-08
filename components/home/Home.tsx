@@ -63,7 +63,7 @@ export function Home() {
           <Cta href="#contact" icon="chat">
             {hero.cta}
           </Cta>
-          <Cta href="#work" icon="grid" soft>
+          <Cta href="#work" soft>
             {hero.more}
           </Cta>
         </Rv>
@@ -218,7 +218,7 @@ export function Home() {
       {/* What clients say: the threads behind two testimonials */}
       <div className="wrap" id="voices">
         <section className="section">
-          <Head label={voices.label} title={voices.title} text={voices.text} />
+          <Head label={voices.label} title={voices.title} />
           <div className="grid grid-2">
             {voices.chats.map((c, n) => (
               <Chat key={c.them} {...c} delay={n * 0.07} />

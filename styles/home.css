@@ -5,7 +5,8 @@
 .display-s { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; }
 
 /* The newest case study, in the frosted pill at the foot of the opening */
-.hero-latest { margin-top: var(--s6); }
+.hero-latest { margin-top: var(--s2); }
+.hero-ctas { gap: var(--s3); }
 .hero-latest .pill { text-decoration: none; transition: border-color 0.3s; }
 .hero-latest .pill:hover { border-color: var(--ink); }
 
@@ -94,7 +95,7 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .wave-pin { position: relative; z-index: 1; height: 150svh; }
 .wave { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
 .wave > .wrap { width: 100%; }
-.wave-head { position: relative; margin-bottom: 0; padding-top: var(--s7); border-top: 1px solid var(--line); }
+.wave-head { position: relative; margin-bottom: 0; padding-top: var(--s7); }
 .wave-stage { position: relative; min-height: 0; }
 .wave-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .wave-path { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-dasharray: 1 1; stroke-linecap: round; }
@@ -173,3 +174,66 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
   .marquee { clip-path: none; transition: none; }
   .wave-text, .foot-word > span > span { transition: none; }
 }
+
+/* ===== The button from kuix-wf2, in the backdrop's green ===== */
+.cta {
+  --h: 48px; --r: 14px; --gap: 5px;
+  --fill: linear-gradient(115deg, var(--green-1) 0%, var(--green-2) 42%, var(--green-3) 72%, var(--green-4) 100%);
+  position: relative; isolation: isolate; display: inline-flex; align-items: stretch; height: var(--h);
+  font-size: var(--t-small); font-weight: var(--w-title); line-height: 1.1; letter-spacing: var(--track-title);
+  white-space: nowrap; color: var(--ink); text-decoration: none; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit;
+}
+.cta-s { --h: 40px; --r: 12px; --gap: 4px; }
+.cta-shape { position: absolute; inset: -16px; padding: 16px; display: flex; gap: var(--gap); filter: url(#kuix-goo); z-index: -1; pointer-events: none; }
+.cta-a, .cta-b { background: var(--fill); border-radius: var(--r); transition: transform 0.6s var(--expo); }
+.cta-a { flex: 1 1 auto; background-size: 160% 100%; background-position: 0 0; transition: transform 0.6s var(--expo), background-position 0.8s var(--expo); }
+.cta-b { flex: none; width: var(--h); background-position: 100% 0; background-size: 400% 100%; }
+.cta:hover .cta-a { background-position: 60% 0; }
+.cta-label { display: inline-flex; align-items: center; padding: 0 calc(var(--h) * 0.46); }
+.cta-icon { display: grid; place-items: center; width: var(--h); margin-left: var(--gap); overflow: hidden; }
+.cta-glyph { transition: transform 0.55s var(--expo); }
+.cta:hover .cta-glyph[data-icon="up-right"] { transform: rotate(45deg); }
+.cta:hover .cta-glyph[data-icon="right"] { transform: rotate(-45deg); }
+.cta:hover .cta-glyph[data-icon="grid"] { transform: rotate(90deg) scale(0.86); }
+.cta:hover .cta-glyph[data-icon="chat"] { animation: cta-wiggle 0.6s var(--expo); transform-origin: 30% 90%; }
+@keyframes cta-wiggle { 0%, 100% { transform: none; } 25% { transform: rotate(-14deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
+.cta:active .cta-a { transform: scaleX(0.985); }
+.cta:disabled { opacity: 0.6; cursor: default; }
+.cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r); }
+/* The second button: a tint of the ink, solid for the filter. */
+.cta-soft { --fill: #dddcd5; }
+.cta-soft:hover { --fill: #d3d2ca; }
+/* On ink (the contact card): a light tint of the paper. */
+.on-ink .cta-soft { --fill: #3a3d31; color: var(--paper); }
+/* The label rolls up on hover, its copy rising in from below. */
+.roll { display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.25; height: 1.25em; }
+.roll-in { position: relative; display: block; transition: transform 0.6s var(--expo); }
+.roll-in::after { content: attr(data-text); position: absolute; left: 0; top: 100%; }
+:is(a, button):hover > .cta-label .roll-in, :is(a, button):focus-visible > .cta-label .roll-in { transform: translate3d(0, -100%, 0); }
+@media (prefers-reduced-motion: reduce) { .roll-in, .cta-glyph, .cta-a { transition: none; } }
+
+/* The bar: contact left, links centred, the morphing mark right */
+.bar-3 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); height: calc(var(--bar) + 8px); }
+.bar-3 .bar-start { justify-self: start; display: flex; align-items: center; }
+.bar-3 .bar-nav { justify-self: center; gap: var(--s6); font-size: var(--t-small); }
+.bar-3 .bar-end-mark { justify-self: end; }
+@media (max-width: 800px) { .bar-3 { grid-template-columns: 1fr auto; } }
+
+/* Get in touch: the card you click into, and the brief it opens */
+.contact-card-wrap { width: 100%; }
+.contact-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s6); min-height: min(64svh, 600px); padding: var(--s6); border-radius: var(--r); background: var(--ink); color: var(--paper); box-shadow: 0 40px 80px -40px rgba(35, 38, 26, 0.5); }
+.contact-card .meta { color: rgba(242, 241, 236, 0.56); }
+.contact-card-head { display: flex; justify-content: space-between; padding-bottom: var(--s4); border-bottom: 1px solid rgba(242, 241, 236, 0.16); }
+.contact-card-fields { display: grid; gap: var(--s5); align-content: center; }
+.contact-card .field { width: 100%; height: 48px; color: var(--paper); background: rgba(242, 241, 236, 0.05); border-color: rgba(242, 241, 236, 0.14); cursor: text; }
+.contact-card .field:hover { border-color: rgba(242, 241, 236, 0.4); }
+.contact-card .field:focus { border-color: var(--paper); }
+.contact-card-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+.brief-layer { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); transition: clip-path 0.8s var(--expo); }
+.brief-layer-inner { min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--s7); padding: var(--s5) var(--gutter) var(--s8); opacity: 0; transition: opacity 0.3s var(--expo); }
+.brief-layer[data-open] .brief-layer-inner { opacity: 1; transition-delay: 0.25s; }
+.brief-layer-top { width: 100%; max-width: 832px; display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+.brief-layer-top .btn .meta { color: var(--muted); }
+.brief-layer .brief { max-width: 832px; margin-top: auto; margin-bottom: auto; }
+@media (prefers-reduced-motion: reduce) { .brief-layer, .brief-layer-inner { transition: none; } }
+@media (max-width: 800px) { .contact-card { min-height: 0; padding: var(--s5); } }

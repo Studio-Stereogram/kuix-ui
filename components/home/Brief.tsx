@@ -6,7 +6,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { brief } from "@/content/home";
 import { Rv, T } from "../motion/reveal";
 
-export function Brief() {
+export type Contact = Record<string, string>;
+
+/** contact and setContact: the first step's fields, shared with the card
+ *  the brief opens from (ContactCard), so what was typed there carries on. */
+export function Brief({ contact, setContact }: { contact: Contact; setContact: (c: Contact) => void }) {
   const [step, setStep] = useState(0);
   const [services, setServices] = useState<string[]>([]);
   const [engagement, setEngagement] = useState("");
@@ -109,7 +113,7 @@ export function Brief() {
   );
 
   return (
-    <Rv as="div" className="panel brief">
+    <Rv as="div" className="panel brief" play>
       {done}
       <form onSubmit={next} method="post" hidden={!!sent}>
         <div className="rows-head brief-head">
@@ -133,7 +137,15 @@ export function Brief() {
                   {f.label}
                   {f.required && " *"}
                 </span>
-                <input className="field" name={f.name} type={f.type} autoComplete={f.auto} required={step === 0 && f.required} />
+                <input
+                  className="field"
+                  name={f.name}
+                  type={f.type}
+                  autoComplete={f.auto}
+                  required={step === 0 && f.required}
+                  value={contact[f.name] ?? ""}
+                  onChange={(e) => setContact({ ...contact, [f.name]: e.target.value })}
+                />
               </label>
             ))}
           </div>

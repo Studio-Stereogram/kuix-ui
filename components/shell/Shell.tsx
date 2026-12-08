@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Mark } from "../brand/Mark";
 import { reducedMotion, Reveal, useSeen } from "../motion/reveal";
+import { Cta, GooFilter } from "../ui/Cta";
 
 export type NavLink = { href: string; label: string };
 
@@ -43,32 +44,34 @@ export function Shell({
           <Mark size={48} morph period={2.4} hold={0.1} />
         </div>
 
-        <header className="bar">
-          <a href="/" className="bar-mark" aria-label="KUIX, home">
-            <Mark size={24} className="fold-mark" label="KUIX" />
-            <span>KUIX</span>
-          </a>
-          <div className="bar-end">
-            {nav.length > 0 && (
-              <nav className="bar-nav" aria-label="Pages">
-                {nav.map((l) => (
-                  <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
-                    {l.label}
-                  </a>
-                ))}
-              </nav>
-            )}
+        <GooFilter />
+        {/* The bar: the contact button on the left, the page links in the
+            middle, the morphing mark on the right. */}
+        <header className="bar bar-3">
+          <div className="bar-start">
             {cta &&
               (cta.href ? (
-                <a className="btn btn-s" href={cta.href}>
+                <Cta small icon="chat" href={cta.href}>
                   {cta.label}
-                </a>
+                </Cta>
               ) : (
-                <button type="button" className="btn btn-s" onClick={cta.onClick}>
+                <Cta small icon="chat" onClick={cta.onClick}>
                   {cta.label}
-                </button>
+                </Cta>
               ))}
           </div>
+          {nav.length > 0 && (
+            <nav className="bar-nav" aria-label="Pages">
+              {nav.map((l) => (
+                <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          )}
+          <a href="/" className="bar-mark bar-end-mark" aria-label="KUIX, home">
+            <Mark size={28} morph period={8} label="KUIX" />
+          </a>
         </header>
 
         <main style={{ position: "relative" }}>{children}</main>

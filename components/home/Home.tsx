@@ -1,17 +1,18 @@
 "use client";
-// The homepage: the kuix-wf site's sections (hero, approach, method,
+// The homepage: the kuix-wf site's sections (hero, method,
 // services, work, industries, studio, testimonials, contact) set in the KUIX
 // visual language. One backdrop (the opening), sections on hairlines, panels
 // on an 8px grid, and a centred close with the brief.
 import { useState } from "react";
-import { approach, contact, footer, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
+import { contact, footer, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
 import { Mark } from "../brand/Mark";
 import { ServiceIcon } from "../brand/icons";
 import { Picture } from "../media/Picture";
 import { Counter, Rv, T, vars } from "../motion/reveal";
 import { Shell } from "../shell/Shell";
 import { Backdrop } from "../splats/Backdrop";
-import { Brief } from "./Brief";
+import { Cta } from "../ui/Cta";
+import { ContactCard } from "./ContactCard";
 import { Chat } from "./Chat";
 import { Marquee } from "./Marquee";
 import { MethodWave } from "./MethodWave";
@@ -47,21 +48,9 @@ export function Home() {
       <Backdrop />
       <div className="opening">
       <section className="hero">
-        <div className="hero-mark">
-          <Mark size={72} morph period={8} label="KUIX" />
-        </div>
-        <T text={hero.label} className="eyebrow" delay={0.25} />
         <T as="h1" text={hero.title} className="display" delay={0.3} />
         <T as="p" text={hero.text} className="body" delay={0.5} />
-        <Rv kind="pop" className="row" delay={0.9}>
-          <a className="btn" href="#contact">
-            {hero.cta}
-          </a>
-          <a className="btn btn-line" href="#work">
-            {hero.more}
-          </a>
-        </Rv>
-        <Rv kind="pop" className="hero-latest" delay={1.2}>
+        <Rv kind="pop" className="hero-latest" delay={0.7}>
           <a className="pill" href="#work">
             <span>
               <span className="meta">{hero.latest.label} · </span>
@@ -70,36 +59,20 @@ export function Home() {
             <span className="btn btn-s">Read it</span>
           </a>
         </Rv>
+        <Rv kind="pop" className="row hero-ctas" delay={0.9}>
+          <Cta href="#contact" icon="chat">
+            {hero.cta}
+          </Cta>
+          <Cta href="#work" icon="grid" soft>
+            {hero.more}
+          </Cta>
+        </Rv>
       </section>
 
       {/* The foot of the opening: who we've built for, their logos drifting by */}
       <div className="hero-foot">
-        <div className="wrap">
-          <T as="p" text={trust.line} className="body-s" delay={1.1} />
-        </div>
         <Marquee names={trust.partners} />
       </div>
-      </div>
-
-      {/* Approach: the statement, and the three things that carry it */}
-      <div className="wrap" id="approach">
-        <section className="section">
-          <Rv kind="rule" className="rule" />
-          <Head label={approach.label} title={approach.title} text={approach.text} />
-          <div className="grid grid-3">
-            {approach.pillars.map((p, n) => (
-              <Rv key={p.title} as="figure" className="photo pillar" style={vars({ "--bg": tints[n] })} delay={n * 0.07}>
-                <span className="pillar-mark">
-                  <Mark size={96} bg={tintHex[n]} morph period={9} phase={n * 1.3} />
-                </span>
-                <figcaption>
-                  <T as="span" text={p.title} className="title" delay={0.2 + n * 0.07} />
-                  <T as="span" text={p.body} className="body-s" delay={0.25 + n * 0.07} />
-                </figcaption>
-              </Rv>
-            ))}
-          </div>
-        </section>
       </div>
 
       {/* Method: the line that finds its shape, on a short hold */}
@@ -108,7 +81,6 @@ export function Home() {
       {/* Services: four cards */}
       <div className="wrap" id="services">
         <section className="section">
-          <Rv kind="rule" className="rule" />
           <Head label={services.label} title={services.title} text={services.text} />
           <div className="grid grid-4">
             {services.items.map((s, n) => (
@@ -135,11 +107,11 @@ export function Home() {
       {/* Work: the project board, with the numbers under it */}
       <div className="wrap" id="work">
         <section className="section split-wide">
-          <Rv kind="rule" className="rule" />
           <div className="sticky" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <T text={work.label} className="eyebrow" />
             <T as="h2" text={work.title} className="display display-s" delay={0.05} />
             <T as="p" text={work.text} className="body" delay={0.15} />
+            <T as="p" text={trust.line} className="body-s" delay={0.2} />
             <Rv kind="pop" className="tabs" role="group" aria-label="Filter projects" delay={0.2}>
               {(["all", "active", "done"] as const).map((f) => (
                 <button key={f} type="button" className="tab" aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -184,7 +156,6 @@ export function Home() {
       {/* Industries: six panels, each with its count as a row of squares */}
       <div className="wrap" id="industries">
         <section className="section">
-          <Rv kind="rule" className="rule" />
           <Head label={industries.label} title={industries.title} text={industries.text} />
           <div className="grid grid-3">
             {industries.items.map((d, n) => (
@@ -208,7 +179,6 @@ export function Home() {
       {/* The studio: the leads, the values, and placeholder tiles for photos */}
       <div className="wrap" id="studio">
         <section className="section">
-          <Rv kind="rule" className="rule" />
           <Head label={studio.label} title={studio.title} text={studio.text} />
           <div className="grid grid-3 leads">
             {studio.people.map((p, n) => (
@@ -248,7 +218,6 @@ export function Home() {
       {/* What clients say: the threads behind two testimonials */}
       <div className="wrap" id="voices">
         <section className="section">
-          <Rv kind="rule" className="rule" />
           <Head label={voices.label} title={voices.title} text={voices.text} />
           <div className="grid grid-2">
             {voices.chats.map((c, n) => (
@@ -263,7 +232,6 @@ export function Home() {
       <div className="close-screen" id="contact">
         <div className="wrap">
           <section className="section close">
-            <Rv kind="rule" className="rule" />
             <div className="close-head">
               <T text={contact.label} className="eyebrow" />
               <T as="h2" text={contact.title} className="display close-title" delay={0.05} />
@@ -277,7 +245,7 @@ export function Home() {
                 <T as="p" text={contact.small} className="small" delay={0.2} />
               </div>
             </div>
-            <Brief />
+            <ContactCard />
           </section>
         </div>
       </div>

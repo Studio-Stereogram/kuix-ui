@@ -23,7 +23,6 @@ export function Cta({
   icon,
   soft,
   ghost,
-  small,
   disabled,
   className,
 }: {
@@ -37,11 +36,10 @@ export function Cta({
   soft?: boolean;
   /** Tertiary: no fill until hover, no icon. */
   ghost?: boolean;
-  small?: boolean;
   disabled?: boolean;
   className?: string;
 }) {
-  const cls = `cta${soft ? " cta-soft" : ""}${ghost ? " cta-ghost" : ""}${small ? " cta-s" : ""}${className ? ` ${className}` : ""}`;
+  const cls = `cta${soft ? " cta-soft" : ""}${ghost ? " cta-ghost" : ""}${className ? ` ${className}` : ""}`;
   const body = (
     <>
       <span className="cta-shape" aria-hidden>

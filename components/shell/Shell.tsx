@@ -65,11 +65,11 @@ export function Shell({
           <div className="bar-end-cta">
             {cta &&
               (cta.href ? (
-                <Cta small icon="chat" href={cta.href}>
+                <Cta icon="chat" href={cta.href}>
                   {cta.label}
                 </Cta>
               ) : (
-                <Cta small icon="chat" onClick={cta.onClick}>
+                <Cta icon="chat" onClick={cta.onClick}>
                   {cta.label}
                 </Cta>
               ))}

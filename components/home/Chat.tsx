@@ -35,7 +35,7 @@ export function Chat({
         <span className="faces">
           <Picture src={usImg} bg={usBg} size={24} play={seen} />
           <Picture bg={themBg} size={24} play={seen}>
-            <span className="av-text" style={{ fontSize: 10 }}>
+            <span className="av-text">
               {them[0]}
             </span>
           </Picture>

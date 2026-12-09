@@ -22,6 +22,7 @@ export function Cta({
   type = "button",
   icon,
   soft,
+  ghost,
   small,
   disabled,
   className,
@@ -32,12 +33,15 @@ export function Cta({
   type?: "button" | "submit";
   /** The icon pill. Only the primary button carries one. */
   icon?: CtaIcon;
+  /** Secondary: the grey gradient, no icon. */
   soft?: boolean;
+  /** Tertiary: no fill until hover, no icon. */
+  ghost?: boolean;
   small?: boolean;
   disabled?: boolean;
   className?: string;
 }) {
-  const cls = `cta${soft ? " cta-soft" : ""}${small ? " cta-s" : ""}${className ? ` ${className}` : ""}`;
+  const cls = `cta${soft ? " cta-soft" : ""}${ghost ? " cta-ghost" : ""}${small ? " cta-s" : ""}${className ? ` ${className}` : ""}`;
   const body = (
     <>
       <span className="cta-shape" aria-hidden>

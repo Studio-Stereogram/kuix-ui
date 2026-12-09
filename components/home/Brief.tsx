@@ -133,7 +133,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
           <div className="brief-grid" hidden={step !== 0}>
             {brief.contact.map((f) => (
               <label key={f.name} className="brief-field">
-                <span className="meta">
+                <span className="caption">
                   {f.label}
                   {f.required && " *"}
                 </span>
@@ -153,7 +153,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
           {/* Step 2: your project */}
           <div className="brief-stack" hidden={step !== 1}>
             <fieldset className="brief-set">
-              <legend className="meta">{brief.services.title} *</legend>
+              <legend className="caption">{brief.services.title} *</legend>
               <div className="tabs">
                 {brief.services.options.map((o) => (
                   <button key={o} type="button" className="tab" aria-pressed={services.includes(o)} onClick={() => toggle(services, setServices, o)}>
@@ -163,7 +163,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
               </div>
             </fieldset>
             <fieldset className="brief-set">
-              <legend className="meta">{brief.engagement.title}</legend>
+              <legend className="caption">{brief.engagement.title}</legend>
               <div className="tabs">
                 {brief.engagement.options.map((o) => (
                   <button key={o} type="button" className="tab" aria-pressed={engagement === o} onClick={() => setEngagement(o)}>
@@ -174,7 +174,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
             </fieldset>
             <div className="brief-grid">
               <label className="brief-field">
-                <span className="meta">{brief.budget.label}</span>
+                <span className="caption">{brief.budget.label}</span>
                 <select className="field" name="budget" defaultValue="">
                   <option value="" disabled>
                     {brief.budget.placeholder}
@@ -185,7 +185,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
                 </select>
               </label>
               <label className="brief-field">
-                <span className="meta">{brief.deadline.label}</span>
+                <span className="caption">{brief.deadline.label}</span>
                 <input className="field" name="deadline" placeholder={brief.deadline.placeholder} />
               </label>
             </div>
@@ -194,7 +194,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
           {/* Step 3: a few more things */}
           <div className="brief-stack" hidden={step !== 2}>
             <fieldset className="brief-set">
-              <legend className="meta">{brief.heard.title}</legend>
+              <legend className="caption">{brief.heard.title}</legend>
               <div className="tabs">
                 {brief.heard.options.map((o) => (
                   <button key={o} type="button" className="tab" aria-pressed={heard.includes(o)} onClick={() => toggle(heard, setHeard, o)}>
@@ -204,7 +204,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
               </div>
             </fieldset>
             <label className="brief-field">
-              <span className="meta">
+              <span className="caption">
                 {brief.notes.label} · {notes.length}/{brief.notes.max}
               </span>
               <textarea className="field" name="notes" rows={4} maxLength={brief.notes.max} placeholder={brief.notes.placeholder} value={notes} onChange={(e) => setNotes(e.target.value)} />
@@ -214,7 +214,7 @@ export function Brief({ contact, setContact }: { contact: Contact; setContact: (
 
         <div className="brief-foot">
           {error ? (
-            <span className="status meta" role="alert">
+            <span className="field-hint" data-tone="error" role="alert">
               {error}
             </span>
           ) : (

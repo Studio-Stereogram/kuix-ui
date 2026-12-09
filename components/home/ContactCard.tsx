@@ -105,7 +105,7 @@ export function ContactCard() {
           <div className="contact-card-fields">
             {brief.contact.map((f) => (
               <label key={f.name} className="brief-field">
-                <span className="meta">
+                <span className="caption">
                   {f.label}
                   {f.required && " *"}
                 </span>

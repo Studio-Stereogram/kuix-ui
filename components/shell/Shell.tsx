@@ -32,6 +32,31 @@ export function Shell({
   const [ready, setReady] = useState(false);
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  // The bar takes the colour of the section under it (paper or white), with no rule.
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = bar.current;
+      if (!el) return;
+      const y = el.getBoundingClientRect().bottom + 1;
+      const hit = document.elementsFromPoint(window.innerWidth / 2, y).find((n) => n !== el && !el.contains(n) && (n as HTMLElement).closest("[data-bg]"));
+      const bg = (hit as HTMLElement | undefined)?.closest<HTMLElement>("[data-bg]")?.dataset.bg ?? "paper";
+      el.dataset.bg = bg;
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
   // The phone menu: Esc closes it and hands focus back; the page under it stays put.
   useEffect(() => {
     if (!menu) return;
@@ -71,9 +96,9 @@ export function Shell({
             page links in the middle, the primary button (no icon) on the
             right. On phones: logo and wordmark, and a 44px menu button; the
             links and the button move into the menu. */}
-        <header className="bar bar-3" data-menu={menu || undefined}>
+        <header ref={bar} className="bar bar-3" data-menu={menu || undefined}>
           <a href="/" className="bar-mark bar-start" aria-label="KUIX, home">
-            <Mark size={28} morph period={8} label="KUIX" />
+            <Mark size={28} label="KUIX" />
             <span className="bar-word" aria-hidden>KUIX</span>
           </a>
           {nav.length > 0 && (

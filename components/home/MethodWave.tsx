@@ -64,8 +64,8 @@ export function MethodWave({ label, title, steps }: { label: string; title: stri
       last = key;
 
       svg.current.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      const base = h * 0.5;
-      const amp = h * 0.24;
+      const base = h * 0.52;
+      const amp = h * 0.2;
       const draw = smooth(0.25, 0.9, enter);
       // The ink starts as the screen pins and reaches the far edge halfway
       // through the hold; the line relaxes over the last stretch.
@@ -123,7 +123,7 @@ export function MethodWave({ label, title, steps }: { label: string; title: stri
   }, []);
 
   return (
-    <div ref={pin} className="wave-pin" id="method">
+    <div ref={pin} className="wave-pin" id="method" data-bg="white">
       <section className="wave">
         <div className="wrap">
           <div className="section-head wave-head">
@@ -136,7 +136,14 @@ export function MethodWave({ label, title, steps }: { label: string; title: stri
         <div ref={stage} className="wave-stage">
           <svg ref={svg} className="wave-line" aria-hidden>
             <path ref={faint} pathLength={1} className="wave-path wave-faint" />
-            <path ref={line} pathLength={1} className="wave-path" />
+            <defs>
+              {/* The ink: the primary gradient of the design system, Green 300 to 500 */}
+              <linearGradient id="wave-ink" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="var(--green-300)" />
+                <stop offset="1" stopColor="var(--green-500)" />
+              </linearGradient>
+            </defs>
+            <path ref={line} pathLength={1} className="wave-path" stroke="url(#wave-ink)" />
           </svg>
           {steps.map((s, k) => (
             <div

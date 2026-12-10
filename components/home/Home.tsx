@@ -26,6 +26,8 @@ const tints = ["var(--mist)", "var(--sand)", "var(--sage)", "var(--apricot)", "v
 const stageTints = ["var(--blue-500)", "var(--ruby-500)", "var(--orange-500)", "var(--green-500)"];
 // The icon frame: one step darker in the same palette.
 const stageLines = ["var(--blue-700)", "var(--ruby-700)", "var(--orange-700)", "var(--green-700)"];
+// The icon itself: the lightest step of the same palette.
+const stageIcons = ["var(--blue-100)", "var(--ruby-100)", "var(--orange-100)", "var(--green-100)"];
 // The impact numbers: the 300 of three form palettes, ink on top.
 const statTints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)"];
 
@@ -84,12 +86,9 @@ export function Home() {
         <T as="h1" text={hero.title} className="display" delay={0.3} />
         <T as="p" text={hero.text} className="body" delay={0.5} />
         <Rv kind="pop" className="hero-prompt" delay={0.7}>
-          <HeroPrompt question={hero.prompt.question} prompt={hero.prompt.text} />
+          <HeroPrompt lead={hero.prompt.lead} line={hero.prompt.line} prompt={hero.prompt.text} />
         </Rv>
         <Rv kind="pop" className="row hero-ctas" delay={0.9}>
-          <Cta href="#contact" icon="chat">
-            {hero.cta}
-          </Cta>
           <Cta href="#work" soft>
             {hero.more}
           </Cta>
@@ -98,17 +97,12 @@ export function Home() {
           <span className="hero-leads-faces">
             {studio.people.map((p) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.name} src={p.img} alt={p.name} width={64} height={80} />
+              <img key={p.name} src={p.img} alt="" width={48} height={48} />
             ))}
           </span>
           <span className="hero-leads-text">
-            <span className="body-s">{hero.leads.text}</span>
-            <a className="link-arrow" href="#studio">
-              {hero.leads.link}
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.15" aria-hidden>
-                <path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" />
-              </svg>
-            </a>
+            <span className="title">{hero.leads.title}</span>
+            <span className="body-s">{studio.people.map((p) => p.name).join(", ")}</span>
           </span>
         </Rv>
       </section>
@@ -131,7 +125,7 @@ export function Home() {
                 palettes of the 3D forms, warm to cool. */}
             <div className="stages">
               {services.items.map((s, n) => (
-                <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length], "--edge": stageLines[n % stageLines.length] })} delay={n * 0.07}>
+                <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length], "--edge": stageLines[n % stageLines.length], "--icon": stageIcons[n % stageIcons.length] })} delay={n * 0.07}>
                   <span className="stage-icon">
                     <ServiceIcon name={s.icon} />
                   </span>
@@ -257,7 +251,7 @@ export function Home() {
       </div>
 
       {/* What clients say: the threads behind two testimonials */}
-      <div className="band" data-bg="paper"><div className="voices-box" id="voices">
+      <div className="band" data-bg="white"><div className="voices-box" id="voices">
         <div className="wrap">
           <section className="section screen">
             <Head label={voices.label} title={voices.title} />

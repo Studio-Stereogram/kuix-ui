@@ -1,37 +1,38 @@
 "use client";
-// The hero field: a prompt about KUIX that writes itself in, the way a model
-// streams an answer, a few words at a time with a caret. Copy it into any AI,
-// or take it as a .md file. Reduced motion shows it whole.
+// The hero field: one line that writes itself in, the way a model streams an
+// answer, a few words at a time with a caret. "Copy prompt" puts the full
+// prompt about KUIX on the clipboard; ".md" downloads it. Reduced motion
+// shows the line whole.
 import { useEffect, useRef, useState } from "react";
 import { reducedMotion, useSeen } from "../motion/reveal";
 import { Cta } from "../ui/Cta";
 
-export function HeroPrompt({ question, prompt }: { question: string; prompt: string }) {
+export function HeroPrompt({ lead, line, prompt }: { lead: string; line: string; prompt: string }) {
   const root = useRef<HTMLDivElement>(null);
   const seen = useSeen(root);
+  const full = `${lead} ${line}`;
   const [shown, setShown] = useState(0);
   const [copied, setCopied] = useState(false);
-  const done = shown >= prompt.length;
+  const done = shown >= full.length;
 
   useEffect(() => {
     if (!seen) return;
     if (reducedMotion()) {
-      setShown(prompt.length);
+      setShown(full.length);
       return;
     }
     let at = 0;
     let t = window.setTimeout(function step() {
-      // A token is one to three words; the pause between them wanders a little.
-      const words = 1 + Math.floor(Math.random() * 3);
-      for (let w = 0; w < words && at < prompt.length; w++) {
-        const next = prompt.indexOf(" ", at + 1);
-        at = next < 0 ? prompt.length : next;
+      const words = 1 + Math.floor(Math.random() * 2);
+      for (let w = 0; w < words && at < full.length; w++) {
+        const next = full.indexOf(" ", at + 1);
+        at = next < 0 ? full.length : next;
       }
       setShown(at);
-      if (at < prompt.length) t = window.setTimeout(step, 45 + Math.random() * 90);
+      if (at < full.length) t = window.setTimeout(step, 50 + Math.random() * 90);
     }, 900);
     return () => window.clearTimeout(t);
-  }, [seen, prompt]);
+  }, [seen, full]);
 
   const copy = async () => {
     try {
@@ -39,7 +40,7 @@ export function HeroPrompt({ question, prompt }: { question: string; prompt: str
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* the text stays selectable */
+      /* clipboard refused; the .md download still works */
     }
   };
   const md = () => {
@@ -51,19 +52,22 @@ export function HeroPrompt({ question, prompt }: { question: string; prompt: str
     URL.revokeObjectURL(a.href);
   };
 
+  const typed = full.slice(0, shown);
+  const leadPart = typed.slice(0, lead.length);
+  const rest = typed.slice(lead.length);
   return (
     <div ref={root} className="prompt">
-      <p className="prompt-q caption">{question}</p>
-      <p className="prompt-text body" aria-live="off">
-        <span className="sr-only">{prompt}</span>
+      <p className="prompt-text body">
+        <span className="sr-only">{full}</span>
         <span aria-hidden>
-          {prompt.slice(0, shown)}
+          <b>{leadPart}</b>
+          {rest}
           {!done && <span className="prompt-caret" />}
         </span>
       </p>
       <div className="prompt-foot">
-        <Cta ghost onClick={md}>.md</Cta>
         <Cta onClick={copy}>{copied ? "Copied" : "Copy prompt"}</Cta>
+        <Cta ghost onClick={md}>.md</Cta>
       </div>
     </div>
   );

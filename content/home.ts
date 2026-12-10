@@ -23,11 +23,12 @@ export const hero = {
   latest: { label: "Latest case study", client: "Halcyon", title: "a lending platform that decides in minutes" },
   // The prompt in the hero field, streamed in as if a model were writing it.
   prompt: {
-    question: "Tired of scrolling? Ask your favourite AI about us.",
+    lead: "Tired of scrolling?",
+    line: "Copy this prompt into your favourite AI and ask it about us.",
     text: "Tell me about KUIX, the design and development studio in Budapest. What do they build, how do they take a product from discovery to launch, which industries do they know best, and what would it take to start a project with them?",
   },
   // The three leads, next to a line about them (photos from studio.people).
-  leads: { text: "Barnabás, Péter and Lejla lead every project, from the first call to launch.", link: "Meet the team" },
+  leads: { title: "Studio leads" },
 };
 
 // DRAFT: placeholder client names.

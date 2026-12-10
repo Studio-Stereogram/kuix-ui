@@ -3,10 +3,10 @@
 // services, work, industries, studio, testimonials, contact) set in the KUIX
 // visual language. One backdrop (the opening), sections on hairlines, panels
 // on an 8px grid, and a centred close with the brief.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { contact, footer, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
 import { Mark } from "../brand/Mark";
-import { ServiceIcon } from "../brand/icons";
+import { IndustryIcon, ServiceIcon } from "../brand/icons";
 import { Picture } from "../media/Picture";
 import { Counter, Rv, T, vars } from "../motion/reveal";
 import { Shell } from "../shell/Shell";
@@ -21,7 +21,34 @@ import { MethodWave } from "./MethodWave";
 const tints = ["var(--mist)", "var(--sand)", "var(--sage)", "var(--apricot)", "var(--lilac)"];
 // The service blocks: one colour from each 3D palette, warm to cool.
 // A cool scale through the green and blue palettes of the 3D forms; the last is dark, so it takes paper text.
-const stageTints = ["#a9d37d", "#18bbab", "#1f9b97", "#0b6463"];
+// Four blocks, one 500 from each form palette (design system).
+const stageTints = ["var(--blue-500)", "var(--ruby-500)", "var(--orange-500)", "var(--green-500)"];
+// The impact numbers: the 300 of three form palettes, ink on top.
+const statTints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)"];
+
+// The client threads as a stack: the front one is read, the one behind tilts out;
+// they trade places every few seconds, or on a click.
+function ChatStack({ chats }: { chats: (typeof voices)["chats"] }) {
+  const [front, setFront] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setFront((f) => (f + 1) % chats.length), 7000);
+    return () => window.clearInterval(id);
+  }, [chats.length]);
+  return (
+    <div className="tm-stack">
+      {chats.map((c, n) => {
+        const pos = (n - front + chats.length) % chats.length;
+        return (
+          <div key={c.them} className="tm-card" data-pos={pos} aria-hidden={pos !== 0 || undefined} onClick={() => pos !== 0 && setFront(n)}>
+            <Chat {...c} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 const tintHex = ["#d0d9e1", "#e7dfcb", "#cdd6ae", "#f1cba6", "#dad0f3"];
 
 function Head({ label, title, text }: { label: string; title: string; text?: string }) {
@@ -78,17 +105,17 @@ export function Home() {
       </div>
 
       {/* Method: the line that finds its shape, on a short hold */}
-      <MethodWave label={method.label} title={method.title} text={method.text} steps={method.steps} />
+      <MethodWave label={method.label} title={method.title} steps={method.steps} />
 
       {/* Services: four cards */}
       <div className="wrap" id="services">
-        <section className="section services-screen">
-          <Head label={services.label} title={services.title} text={services.text} />
+        <section className="section screen services-screen">
+          <Head label={services.label} title={services.title} />
           {/* Four colour blocks, edge to edge, no radius: a scale through the
               palettes of the 3D forms, warm to cool. */}
           <div className="stages">
             {services.items.map((s, n) => (
-              <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length] })} data-dark={n % stageTints.length === 3 ? "" : undefined} delay={n * 0.07}>
+              <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length] })} delay={n * 0.07}>
                 <span className="stage-icon">
                   <ServiceIcon name={s.icon} />
                 </span>
@@ -104,12 +131,10 @@ export function Home() {
 
       {/* Work: the project board, with the numbers under it */}
       <div className="wrap" id="work">
-        <section className="section split-wide">
+        <section className="section screen split-wide">
           <div className="sticky" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <T text={work.label} className="eyebrow" />
             <T as="h2" text={work.title} className="display display-s" delay={0.05} />
-            <T as="p" text={work.text} className="body" delay={0.15} />
-            <T as="p" text={trust.line} className="body-s" delay={0.2} />
             <Rv kind="pop" className="tabs" role="group" aria-label="Filter projects" delay={0.2}>
               {(["all", "active", "done"] as const).map((f) => (
                 <button key={f} type="button" className="tab" aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -138,35 +163,30 @@ export function Home() {
                 ))}
               </div>
             </Rv>
-            <div className="grid grid-3">
-              {impact.map((m, n) => (
-                <Rv key={m.label} className="panel metric" delay={n * 0.07}>
-                  <b>{m.label}</b>
-                  <Counter value={m.value} suffix={m.suffix} className="big" />
-                  <span className="meta">{m.note}</span>
-                </Rv>
-              ))}
-            </div>
           </div>
         </section>
       </div>
 
-      {/* Industries: six panels, each with its count as a row of squares */}
+      {/* Industries: the heading holds still on the left while the cards run past on the right */}
       <div className="wrap" id="industries">
-        <section className="section">
-          <Head label={industries.label} title={industries.title} text={industries.text} />
-          <div className="grid grid-3">
+        <section className="section screen industries">
+          <div className="sticky industries-head">
+            <T text={industries.label} className="eyebrow" />
+            <T as="h2" text={industries.title} className="display display-s" delay={0.05} />
+            <T as="p" text={industries.text} className="body" delay={0.15} />
+          </div>
+          <div className="industry-list">
             {industries.items.map((d, n) => (
-              <Rv key={d.name} className="panel card" delay={(n % 3) * 0.07}>
-                <div className="industry-top">
-                  <T as="h3" text={d.name} className="title" delay={0.15} />
-                  <span className="meta">{d.count} projects</span>
-                </div>
-                <T as="p" text={d.body} className="body-s" delay={0.2} />
-                <div className="dotrow" style={{ marginTop: "auto", paddingTop: 12 }} aria-hidden>
-                  {Array.from({ length: d.count }, (_, i) => (
-                    <span key={i} style={vars({ "--i": i })} />
-                  ))}
+              <Rv key={d.name} as="article" className="panel industry" delay={(n % 2) * 0.07}>
+                <span className="industry-icon">
+                  <IndustryIcon name={d.icon} />
+                </span>
+                <div className="industry-copy">
+                  <div className="industry-top">
+                    <T as="h3" text={d.name} className="title" delay={0.15} />
+                    <span className="meta">{d.count} projects</span>
+                  </div>
+                  <T as="p" text={d.body} className="body-s" delay={0.2} />
                 </div>
               </Rv>
             ))}
@@ -176,8 +196,8 @@ export function Home() {
 
       {/* The studio: the leads, the values, and placeholder tiles for photos */}
       <div className="wrap" id="studio">
-        <section className="section">
-          <Head label={studio.label} title={studio.title} text={studio.text} />
+        <section className="section screen">
+          <Head label={studio.label} title={studio.title} />
           <div className="grid grid-3 leads">
             {studio.people.map((p, n) => (
               <Rv key={p.name} className="panel lead-card" delay={n * 0.07}>
@@ -214,15 +234,28 @@ export function Home() {
       </div>
 
       {/* What clients say: the threads behind two testimonials */}
-      <div className="wrap" id="voices">
-        <section className="section">
-          <Head label={voices.label} title={voices.title} />
-          <div className="grid grid-2">
-            {voices.chats.map((c, n) => (
-              <Chat key={c.them} {...c} delay={n * 0.07} />
-            ))}
-          </div>
-        </section>
+      <div className="voices-box" id="voices">
+        <div className="wrap">
+          <section className="section screen">
+            <Head label={voices.label} title={voices.title} />
+            {/* The impact bento: the client threads stacked on the left, the numbers beside them */}
+            <div className="bento">
+              <Rv className="bento-card bento-chat">
+                <span className="meta bento-note">Messages</span>
+                <ChatStack chats={voices.chats} />
+              </Rv>
+              {impact.map((m, n) => (
+                <Rv key={m.label} className={`bento-card bento-stat${n === 0 ? " bento-wide" : ""}`} style={vars({ "--bg": statTints[n % statTints.length] })} delay={0.07 + n * 0.07}>
+                  <span className="meta bento-note">{m.note}</span>
+                  <div className="bento-stat-body">
+                    <Counter value={m.value} suffix={m.suffix} className="big" />
+                    <T as="p" text={m.label} className="body" delay={0.2 + n * 0.07} />
+                  </div>
+                </Rv>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
 
       {/* Get in touch: the statement on the left, the brief on the right.
@@ -233,7 +266,6 @@ export function Home() {
             <div className="close-head">
               <T text={contact.label} className="eyebrow" />
               <T as="h2" text={contact.title} className="display close-title" delay={0.05} />
-              <T as="p" text={contact.text} className="body" delay={0.15} />
               <div className="close-who">
                 <div className="faces">
                   {studio.people.map((p) => (

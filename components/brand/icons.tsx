@@ -144,5 +144,92 @@ export function MethodIcon({ name, className }: { name: string; className?: stri
   );
 }
 
+
+// ---------- Industry icons ----------
+// Same parts as the method icons: one main figure, one dotted context
+// figure, square nodes, the ground line.
+const industryIcons: Record<string, ReactNode> = {
+  // Fintech: a card, and the line of approvals it passes through.
+  fintech: (
+    <>
+      <rect x="14" y="12" width="48" height="32" />
+      <path d="M14 22h48" style={dim} />
+      <rect x="20" y="30" width="10" height="7" fill="currentColor" stroke="none" />
+      <path d="M62 28h10l6-10 6 20 4-10" style={dim} {...dots} />
+      {sq(88, 28, 6, false)}
+      <path d="M4 62h88" style={dim} />
+      {sq(38, 62)}
+    </>
+  ),
+  // Healthtech: a cross held inside a steady pulse.
+  healthtech: (
+    <>
+      <path d="M42 14h12v12h12v12H54v12H42V38H30V26h12z" />
+      <path d="M6 32h14l4-8 6 16" style={dim} {...dots} />
+      <path d="M66 32h8l4-8 6 16 4-8" style={dim} {...dots} />
+      {sq(48, 32, 5)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // Retail and commerce: a bag, with the shelf of what is around it.
+  retail: (
+    <>
+      <path d="M32 24h32l4 32H28z" />
+      <path d="M40 24v-4a8 8 0 0 1 16 0v4" />
+      <g style={dim} {...dots}>
+        <rect x="6" y="34" width="14" height="22" />
+        <rect x="76" y="28" width="14" height="28" />
+      </g>
+      {sq(48, 38, 6)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // SaaS: a window of the product, with the modules plugged into it.
+  saas: (
+    <>
+      <rect x="16" y="8" width="56" height="40" />
+      <path d="M16 18h56" style={dim} />
+      <rect x="22" y="24" width="18" height="18" fill="currentColor" stroke="none" />
+      <path d="M46 26h20M46 33h14M46 40h18" style={dim} {...dots} />
+      <path d="M72 28h12v20H72" style={dim} {...dots} />
+      {sq(84, 28, 5, false)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // Logistics: a route between two depots, with the parcel on its way.
+  logistics: (
+    <>
+      <rect x="6" y="40" width="16" height="16" />
+      <rect x="74" y="30" width="16" height="26" />
+      <path d="M22 48c16 0 18-24 34-24h18" style={dim} {...dots} />
+      <rect x="42" y="26" width="10" height="10" fill="currentColor" stroke="none" />
+      {sq(14, 48, 5, false)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // Public sector: columns under a roof, open to everyone in front of it.
+  public: (
+    <>
+      <path d="M18 22 48 8l30 14z" />
+      <path d="M26 26v26M40 26v26M56 26v26M70 26v26" />
+      <path d="M14 56h68" />
+      <g style={dim} {...dots}>
+        <circle cx="8" cy="44" r="3" />
+        <circle cx="88" cy="44" r="3" />
+      </g>
+      {sq(48, 17, 4)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+};
+
+export function IndustryIcon({ name, className }: { name: string; className?: string }) {
+  return (
+    <svg className={`micon ${className ?? ""}`} viewBox="0 0 96 68" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
+      {industryIcons[name]}
+    </svg>
+  );
+}
+
 export const serviceIconNames = Object.keys(serviceIcons);
 export const methodIconNames = Object.keys(methodIcons);

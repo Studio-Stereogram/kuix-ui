@@ -31,7 +31,7 @@ const ANCHORS = [
 ];
 const SAMPLES = 200;
 
-export function MethodWave({ label, title, text, steps }: { label: string; title: string; text: string; steps: Step[] }) {
+export function MethodWave({ label, title, steps }: { label: string; title: string; text?: string; steps: Step[] }) {
   const pin = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
@@ -131,7 +131,6 @@ export function MethodWave({ label, title, text, steps }: { label: string; title
               <T text={label} className="eyebrow" />
               <T as="h2" text={title} className="display" delay={0.05} />
             </div>
-            <T as="p" text={text} className="body" delay={0.15} />
           </div>
         </div>
         <div ref={stage} className="wave-stage">

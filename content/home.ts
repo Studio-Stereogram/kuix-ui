@@ -87,12 +87,12 @@ export const industries = {
   title: "[Six sectors,] one method.",
   text: "What we learn about risk in fintech makes the next healthtech product safer, and the other way round.",
   items: [
-    { name: "Fintech", count: 12, body: "Underwriting, onboarding and risk tools where accuracy and auditability matter." },
-    { name: "Healthtech", count: 8, body: "Patient-facing flows and clinical tooling, built with privacy from day one." },
-    { name: "Retail and commerce", count: 14, body: "Catalogue, search and merchandising systems that learn from every visit." },
-    { name: "SaaS", count: 17, body: "Onboarding, growth and AI features inside platforms that already work." },
-    { name: "Logistics", count: 6, body: "Planning and operations dashboards that turn data into decisions." },
-    { name: "Public sector", count: 4, body: "Accessible digital services for everyone who needs them." },
+    { name: "Fintech", icon: "fintech", count: 12, body: "Underwriting, onboarding and risk tools where accuracy and auditability matter." },
+    { name: "Healthtech", icon: "healthtech", count: 8, body: "Patient-facing flows and clinical tooling, built with privacy from day one." },
+    { name: "Retail and commerce", icon: "retail", count: 14, body: "Catalogue, search and merchandising systems that learn from every visit." },
+    { name: "SaaS", icon: "saas", count: 17, body: "Onboarding, growth and AI features inside platforms that already work." },
+    { name: "Logistics", icon: "logistics", count: 6, body: "Planning and operations dashboards that turn data into decisions." },
+    { name: "Public sector", icon: "public", count: 4, body: "Accessible digital services for everyone who needs them." },
   ],
 };
 
@@ -126,7 +126,7 @@ export const impact = [
 export type ChatMessage = { from: "us" | "them"; text: string };
 export const voices = {
   label: "What clients say",
-  title: "[We asked for] testimonials.",
+  title: "[Our] impact.",
   text: "The rounding was not allowed.",
   chats: [
     {

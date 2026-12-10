@@ -236,3 +236,16 @@ textarea.field { height: auto; padding: 12px 14px; resize: none; }
 .typing i:nth-child(2) { animation-delay: 0.15s; }
 .typing i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes blink { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-3px); } }
+
+/* ---- Links (design system) ----
+   Inline: ink, 1px underline 2px below; hover Grey 600, pressed Grey 500; focus 2px ink ring.
+   Arrow: Caption, ink, the arrow steps right on hover.
+   Nav and footer links follow the same states in Grey 600 → ink. */
+.link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; transition: color var(--d-hover) var(--expo); }
+.link:hover { color: var(--grey-600); }
+.link:active { color: var(--grey-500); }
+.link:focus-visible, .link-arrow:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.link-arrow { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ink); font-size: var(--t-caption); line-height: var(--l-caption); font-weight: var(--w-regular); text-decoration: none; }
+.link-arrow svg { width: 16px; height: 16px; transition: transform var(--d-hover) var(--expo); }
+.link-arrow:hover svg { transform: translateX(4px); }
+.link-arrow:active { color: var(--grey-600); }

@@ -69,7 +69,7 @@
   --t-small: 14px;   --l-small: 20px;   /* Small, Light */
   --t-caption: 14px; --l-caption: 20px; /* Caption, Regular: buttons, tabs, labels */
   --t-meta: 12px;    --l-meta: 16px;    --track-meta: 0.08em; /* Meta, Regular, all caps */
-  --t-number: 96px;  --l-number: 92px;  --track-number: -0.03em;   /* Number */
+  --t-number: 64px;  --l-number: 64px;  --track-number: -0.028em;  /* Number */
 
   /* ---- Space: one scale ---- */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;

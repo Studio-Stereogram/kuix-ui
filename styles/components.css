@@ -160,7 +160,9 @@ textarea.field { height: auto; padding: 12px 14px; resize: none; }
 /* proposed: page links in the bar */
 .bar-nav { display: flex; gap: var(--s5); font-size: var(--t-caption); line-height: var(--l-caption); font-weight: var(--w-caption); }
 .bar-nav a { text-decoration: none; color: var(--soft); transition: color 0.3s; }
-.bar-nav a:hover, .bar-nav a[aria-current="page"] { color: var(--ink); }
+.bar-nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.bar-nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+.bar-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 .bar-end { display: flex; align-items: center; gap: var(--s5); }
 
 /* The mark in the bar folds up layer by layer once the page is ready */

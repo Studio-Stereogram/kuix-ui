@@ -11,31 +11,39 @@
 *::before,
 *::after { box-sizing: border-box; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 24px); }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--t-body); line-height: var(--l-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--t-body); line-height: var(--l-body); font-weight: var(--w-light); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 /* The paper grain, fixed over everything, multiplied in. */
 body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: multiply; background-image: var(--grain); }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
 p, h1, h2, h3, h4, figure, ul, ol { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
-b, strong { font-weight: var(--w-lead); }
+b, strong { font-weight: var(--w-regular); }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 ::placeholder { color: var(--muted); opacity: 1; }
 ::selection { background: var(--sage); color: var(--ink); }
 
-/* ---- Type ---- */
-.meta, .small { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
-.eyebrow { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--muted); letter-spacing: var(--track-eyebrow); }
-.display { font-size: var(--t-display); line-height: var(--l-display); font-weight: var(--w-display); letter-spacing: var(--track-display); color: var(--muted); text-wrap: balance; }
-/* In a headline the lead is set in full ink; the rest stays muted. */
-.display .lead { font-weight: inherit; color: var(--ink); }
-.title { font-size: var(--t-h3); line-height: var(--l-h3); font-weight: var(--w-title); letter-spacing: var(--track-title); }
-.body { color: var(--soft); max-width: 62ch; text-wrap: pretty; }
-.body-s { font-size: var(--t-small); line-height: var(--l-small); color: var(--soft); }
-.big { font-size: var(--t-big); line-height: var(--l-big); font-weight: var(--w-display); letter-spacing: var(--track-big); font-variant-numeric: tabular-nums; }
-/* [Brackets] in copy become .lead: full ink, heavier. */
-.lead { color: var(--ink); font-weight: var(--w-lead); }
+/* ---- Type: the design system scale, nothing else ---- */
+/* Meta: 12 / 16, Regular, all caps, +0.08em */
+.meta, .small, .eyebrow { font-size: var(--t-meta); line-height: var(--l-meta); font-weight: var(--w-regular); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--meta); font-variant-numeric: tabular-nums; }
+/* Caption: 14 / 20, Regular. Buttons, tabs, labels, nav */
+.caption { font-size: var(--t-caption); line-height: var(--l-caption); font-weight: var(--w-caption); }
+/* Display: 64 / 64. Section head: 48 / 50. Display XL: 96 / 92 */
+.display { font-size: var(--t-display); line-height: var(--l-display); font-weight: var(--w-regular); letter-spacing: var(--track-display); color: var(--muted); text-wrap: balance; }
+.section-head .display, .display-s { font-size: var(--t-section); line-height: var(--l-section); letter-spacing: var(--track-section); }
+.display-xl { font-size: var(--t-xl); line-height: var(--l-xl); letter-spacing: var(--track-xl); }
+/* In a headline the lead is set in ink; the rest stays muted. */
+.display .lead { font-weight: inherit; color: var(--accent); }
+/* Title: 24 / 30, Regular */
+.title { font-size: var(--t-title); line-height: var(--l-title); font-weight: var(--w-regular); letter-spacing: var(--track-title); }
+/* Body: 16 / 24, Light. Small: 14 / 20, Light */
+.body { font-size: var(--t-body); line-height: var(--l-body); font-weight: var(--w-light); color: var(--soft); max-width: 62ch; text-wrap: pretty; }
+.body-s { font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-light); color: var(--soft); }
+/* Number: 64 / 64, Regular */
+.big { font-size: var(--t-number); line-height: var(--l-number); font-weight: var(--w-light); letter-spacing: var(--track-number); font-variant-numeric: tabular-nums; }
+/* [Brackets] in copy become .lead: ink, Regular against the Light body. */
+.lead { color: var(--ink); font-weight: var(--w-regular); }
 .row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 
 /* ---- Text: lines rising out of their own boxes (see components/motion) ---- */

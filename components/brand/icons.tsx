@@ -15,122 +15,83 @@ const sq = (x: number, y: number, s = 5, filled = true) => (
   <rect x={x - s / 2} y={y - s / 2} width={s} height={s} fill={filled ? "currentColor" : "none"} stroke={filled ? "none" : "currentColor"} />
 );
 
+// Simplified (design review): one main figure and one square node each, no
+// dotted context lines, so they hold up at a glance.
 const methodIcons: Record<string, ReactNode> = {
-  // Personas: one person in focus, two more sketched in beside them.
+  // Personas: one person.
   personas: (
     <>
-      <circle cx="48" cy="22" r="8" />
-      <path d="M30 54c0-10 8-17 18-17s18 7 18 17" />
-      <g style={dim} {...dots}>
-        <circle cx="19" cy="29" r="6" />
-        <path d="M7 54c0-7 5-12 12-12" />
-        <circle cx="77" cy="29" r="6" />
-        <path d="M89 54c0-7-5-12-12-12" />
-      </g>
-      <path d="M4 62h88" style={dim} />
-      {sq(48, 62)}
+      <circle cx="48" cy="20" r="9" />
+      <path d="M28 56c0-12 9-20 20-20s20 8 20 20" />
+      {sq(48, 56, 6)}
     </>
   ),
-  // User journeys: a route from start to finish through a few stops.
+  // User journeys: one route from start to finish.
   journeys: (
     <>
-      <path d="M10 52h14c11 0 11-30 22-30h4c11 0 11 22 22 22h12" />
-      <path d="M10 52 84 44" style={dim} {...dots} />
-      {sq(10, 52, 6)}
-      <circle cx="24" cy="52" r="2.5" fill="currentColor" stroke="none" />
-      <circle cx="48" cy="22" r="2.5" fill="currentColor" stroke="none" />
-      <circle cx="72" cy="44" r="2.5" fill="currentColor" stroke="none" />
-      {sq(86, 44, 6, false)}
-      <path d="M4 62h88" style={dim} />
+      <path d="M12 52h12c12 0 12-34 24-34s12 34 24 34h12" />
+      {sq(12, 52, 6)}
+      {sq(84, 52, 6, false)}
     </>
   ),
-  // Scoping: everything that could be built, with a frame drawn round what
-  // goes in. The rest waits outside it.
+  // Scoping: a frame round what goes in.
   scoping: (
     <>
-      <rect x="8" y="5" width="80" height="50" style={dim} {...dots} />
-      <rect x="20" y="15" width="40" height="30" />
-      {sq(20, 15)}
-      {sq(60, 15)}
-      {sq(20, 45)}
-      {sq(60, 45)}
-      <rect x="28" y="23" width="10" height="10" fill="currentColor" stroke="none" />
-      <rect x="42" y="23" width="10" height="10" />
-      <path d="M28 38.5h24" />
-      <g style={dim}>
-        <rect x="70" y="23" width="10" height="10" strokeDasharray="2 2" />
-        <path d="M70 38.5h10" {...dots} />
-      </g>
-      <path d="M4 62h88" style={dim} />
+      <rect x="18" y="10" width="60" height="44" />
+      <rect x="30" y="22" width="14" height="14" fill="currentColor" stroke="none" />
+      <path d="M52 29h14M30 44h36" />
     </>
   ),
-  // Clear plan: staggered stages on a timeline with a milestone.
+  // A clear plan: three staggered stages.
   plan: (
     <>
-      <path d="M10 18h28M30 34h28M50 50h28" />
-      {sq(10, 18)}
-      {sq(30, 34)}
-      {sq(50, 50)}
-      {sq(80, 50, 6, false)}
-      <path d="M58 8v54" style={dim} {...dots} />
-      <path d="M55 8h6M58 5v6" />
-      <path d="M4 62h88" style={dim} />
+      <path d="M12 16h32M32 34h32M52 52h32" />
+      {sq(12, 16, 6)}
+      {sq(32, 34, 6)}
+      {sq(84, 52, 6, false)}
     </>
   ),
 };
 
 // ---------- Service icons ----------
-// One per service, in the same manner as the method icons.
 const serviceIcons: Record<string, ReactNode> = {
-  // Discovery: a lens over the field, with the point it has found.
+  // Discovery: a lens.
   discovery: (
     <>
-      <circle cx="42" cy="30" r="15" />
-      <path d="M53 41 68 56" />
-      <circle cx="42" cy="30" r="25" style={dim} {...dots} />
-      <path d="M42 9v7M42 44v7M21 30h7M56 30h7" style={dim} />
-      {sq(42, 30)}
-      {sq(70, 58, 6, false)}
-      <path d="M4 62h60" style={dim} />
+      <circle cx="42" cy="28" r="18" />
+      <path d="M55 41 72 58" />
+      {sq(42, 28, 6)}
     </>
   ),
-  // Planning: a board laid out in parts, one of them placed.
+  // Planning: a board with one part placed.
   planning: (
     <>
-      <rect x="14" y="8" width="68" height="46" />
-      <path d="M14 20h68M38 20v34" style={dim} />
-      <path d="M46 30h28M46 38h20M46 46h24" style={dim} {...dots} />
-      <rect x="20" y="27" width="12" height="12" fill="currentColor" stroke="none" />
-      <rect x="20" y="43" width="12" height="6" style={dim} />
-      {sq(82, 8, 5)}
-      <path d="M4 62h88" style={dim} />
+      <rect x="14" y="8" width="68" height="50" />
+      <path d="M14 22h68" />
+      <rect x="24" y="32" width="16" height="16" fill="currentColor" stroke="none" />
+      <path d="M50 36h22M50 44h14" />
     </>
   ),
-  // Implementation: code brackets around the part being built.
+  // Implementation: code brackets round the part being built.
   implementation: (
     <>
-      <path d="M30 16 12 34l18 18M66 16l18 18-18 18" />
-      <path d="M56 10 40 58" style={dim} {...dots} />
-      {sq(48, 34, 7)}
-      <path d="M22 34h16M58 34h16" style={dim} />
-      <path d="M4 62h88" style={dim} />
+      <path d="M32 14 12 34l20 20M64 14l20 20-20 20" />
+      {sq(48, 34, 8)}
     </>
   ),
-  // Maintenance: a loop that keeps running, with a steady pulse inside.
+  // Maintenance: a loop that keeps running.
   maintenance: (
     <>
       <path d="M70 34a22 22 0 1 1-6.5-15.6" />
       <path d="M64.5 7.5v11h-11" />
-      <circle cx="48" cy="34" r="30" style={dim} {...dots} />
-      <path d="M33 34h7l4-8 5 16 4-8h8" style={dim} />
-      {sq(70, 34)}
+      {sq(48, 34, 8)}
     </>
   ),
 };
 
 export function ServiceIcon({ name, className }: { name: string; className?: string }) {
   return (
-    <svg className={`micon ${className ?? ""}`} viewBox="0 0 96 68" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
+    <svg className={`micon ${className ?? ""}`} viewBox="0 0 96 68" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
       {serviceIcons[name]}
     </svg>
   );
@@ -138,8 +99,95 @@ export function ServiceIcon({ name, className }: { name: string; className?: str
 
 export function MethodIcon({ name, className }: { name: string; className?: string }) {
   return (
-    <svg className={`micon ${className ?? ""}`} viewBox="0 0 96 68" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
+    <svg className={`micon ${className ?? ""}`} viewBox="0 0 96 68" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
       {methodIcons[name]}
+    </svg>
+  );
+}
+
+
+// ---------- Industry icons ----------
+// Same parts as the method icons: one main figure, one dotted context
+// figure, square nodes, the ground line.
+const industryIcons: Record<string, ReactNode> = {
+  // Fintech: a card, and the line of approvals it passes through.
+  fintech: (
+    <>
+      <rect x="14" y="12" width="48" height="32" />
+      <path d="M14 22h48" style={dim} />
+      <rect x="20" y="30" width="10" height="7" fill="currentColor" stroke="none" />
+      <path d="M62 28h10l6-10 6 20 4-10" style={dim} {...dots} />
+      {sq(88, 28, 6, false)}
+      <path d="M4 62h88" style={dim} />
+      {sq(38, 62)}
+    </>
+  ),
+  // Healthtech: a cross held inside a steady pulse.
+  healthtech: (
+    <>
+      <path d="M42 14h12v12h12v12H54v12H42V38H30V26h12z" />
+      <path d="M6 32h14l4-8 6 16" style={dim} {...dots} />
+      <path d="M66 32h8l4-8 6 16 4-8" style={dim} {...dots} />
+      {sq(48, 32, 5)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // Retail and commerce: a bag, with the shelf of what is around it.
+  retail: (
+    <>
+      <path d="M32 24h32l4 32H28z" />
+      <path d="M40 24v-4a8 8 0 0 1 16 0v4" />
+      <g style={dim} {...dots}>
+        <rect x="6" y="34" width="14" height="22" />
+        <rect x="76" y="28" width="14" height="28" />
+      </g>
+      {sq(48, 38, 6)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // SaaS: a window of the product, with the modules plugged into it.
+  saas: (
+    <>
+      <rect x="16" y="8" width="56" height="40" />
+      <path d="M16 18h56" style={dim} />
+      <rect x="22" y="24" width="18" height="18" fill="currentColor" stroke="none" />
+      <path d="M46 26h20M46 33h14M46 40h18" style={dim} {...dots} />
+      <path d="M72 28h12v20H72" style={dim} {...dots} />
+      {sq(84, 28, 5, false)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // Logistics: a route between two depots, with the parcel on its way.
+  logistics: (
+    <>
+      <rect x="6" y="40" width="16" height="16" />
+      <rect x="74" y="30" width="16" height="26" />
+      <path d="M22 48c16 0 18-24 34-24h18" style={dim} {...dots} />
+      <rect x="42" y="26" width="10" height="10" fill="currentColor" stroke="none" />
+      {sq(14, 48, 5, false)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+  // Public sector: columns under a roof, open to everyone in front of it.
+  public: (
+    <>
+      <path d="M18 22 48 8l30 14z" />
+      <path d="M26 26v26M40 26v26M56 26v26M70 26v26" />
+      <path d="M14 56h68" />
+      <g style={dim} {...dots}>
+        <circle cx="8" cy="44" r="3" />
+        <circle cx="88" cy="44" r="3" />
+      </g>
+      {sq(48, 17, 4)}
+      <path d="M4 62h88" style={dim} />
+    </>
+  ),
+};
+
+export function IndustryIcon({ name, className }: { name: string; className?: string }) {
+  return (
+    <svg className={`micon ${className ?? ""}`} viewBox="0 0 96 68" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
+      {industryIcons[name]}
     </svg>
   );
 }

@@ -3,9 +3,12 @@
 // in the middle of the paper while the type loads (at least 1.4s), then the
 // top bar drops in, the mark in it folds up layer by layer, and the page
 // starts arriving (everything under <Reveal> waits for this moment).
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Mark } from "../brand/Mark";
 import { reducedMotion, Reveal } from "../motion/reveal";
+import { Cta, GooFilter } from "../ui/Cta";
+import { Backdrop } from "../splats/Backdrop";
+import { footerRow } from "@/lib/splats/presets";
 
 export type NavLink = { href: string; label: string };
 
@@ -24,9 +27,54 @@ export function Shell({
   /** The one call to action in the bar. */
   cta?: { label: string; href?: string; onClick?: () => void };
   /** Footer: what the studio is, and how to reach it. */
-  footer?: { line: string; email?: string };
+  footer?: { line: string; email?: string; address?: string; mapUrl?: string; social?: NavLink[]; full?: { tagline: string; copyright: string } };
 }) {
   const [ready, setReady] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  // The bar takes the colour of the section under it (paper or white), with no rule.
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = bar.current;
+      if (!el) return;
+      const y = el.getBoundingClientRect().bottom + 1;
+      const hit = document.elementsFromPoint(window.innerWidth / 2, y).find((n) => n !== el && !el.contains(n) && (n as HTMLElement).closest("[data-bg]"));
+      const bg = (hit as HTMLElement | undefined)?.closest<HTMLElement>("[data-bg]")?.dataset.bg ?? "paper";
+      el.dataset.bg = bg;
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  // The phone menu: Esc closes it and hands focus back; the page under it stays put.
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        menuBtn.current?.focus();
+      }
+    };
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      html.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
   useEffect(() => {
     let alive = true;
     const wait = new Promise((r) => setTimeout(r, reducedMotion() ? 0 : 1400));
@@ -43,41 +91,75 @@ export function Shell({
           <Mark size={48} morph period={2.4} hold={0.1} />
         </div>
 
-        <header className="bar">
-          <a href="/" className="bar-mark" aria-label="KUIX, home">
-            <Mark size={24} className="fold-mark" label="KUIX" />
-            <span>KUIX</span>
+        <GooFilter />
+        {/* The bar (design system grid): logo and wordmark on the left, the
+            page links in the middle, the primary button (no icon) on the
+            right. On phones: logo and wordmark, and a 44px menu button; the
+            links and the button move into the menu. */}
+        <header ref={bar} className="bar bar-3" data-menu={menu || undefined}>
+          <a href="/" className="bar-mark bar-start" aria-label="KUIX, home">
+            <Mark size={28} label="KUIX" />
+            <span className="bar-word" aria-hidden>KUIX</span>
           </a>
-          <div className="bar-end">
-            {nav.length > 0 && (
-              <nav className="bar-nav" aria-label="Pages">
-                {nav.map((l) => (
-                  <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
-                    {l.label}
-                  </a>
-                ))}
-              </nav>
-            )}
-            {cta &&
-              (cta.href ? (
-                <a className="btn btn-s" href={cta.href}>
-                  {cta.label}
+          {nav.length > 0 && (
+            <nav className="bar-nav" aria-label="Pages">
+              {nav.map((l) => (
+                <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
+                  {l.label}
                 </a>
-              ) : (
-                <button type="button" className="btn btn-s" onClick={cta.onClick}>
-                  {cta.label}
-                </button>
               ))}
+            </nav>
+          )}
+          <div className="bar-end-cta">
+            {cta &&
+              (cta.href ? <Cta href={cta.href}>{cta.label}</Cta> : <Cta onClick={cta.onClick}>{cta.label}</Cta>)}
           </div>
+          <button ref={menuBtn} type="button" className="bar-menu-btn" aria-expanded={menu} aria-controls="bar-menu" aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)}>
+            <span aria-hidden />
+            <span aria-hidden />
+          </button>
         </header>
+        <div id="bar-menu" className="bar-menu" hidden={!menu} onClick={(e) => (e.target as HTMLElement).closest("a") && setMenu(false)}>
+          <nav aria-label="Pages">
+            {nav.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <div className="bar-menu-foot">
+            {(footer?.email || footer?.address) && (
+              <span className="meta">{[footer?.email, footer?.address?.split(",")[0]].filter(Boolean).join(" · ")}</span>
+            )}
+            {cta && (cta.href ? <Cta href={cta.href} className="cta-block">{cta.label}</Cta> : <Cta onClick={cta.onClick} className="cta-block">{cta.label}</Cta>)}
+          </div>
+        </div>
 
         <main style={{ position: "relative" }}>{children}</main>
 
+        {footer?.full ? <FullFooter nav={nav} footer={footer} full={footer.full} /> : (
         <footer className="foot">
           <span className="foot-brand">
             <Mark size={16} finish="flat" /> KUIX · {footer?.line ?? "Design and development studio"}
           </span>
           {footer?.email && <span style={{ userSelect: "all" }}>{footer.email}</span>}
+          {footer?.address &&
+            (footer.mapUrl ? (
+              <a href={footer.mapUrl} target="_blank" rel="noreferrer">
+                {footer.address}
+              </a>
+            ) : (
+              <span>{footer.address}</span>
+            ))}
+          {footer?.social && footer.social.length > 0 && (
+            <nav aria-label="Social">
+              {footer.social.map((l) => (
+                <a key={l.label} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          )}
           {nav.length > 0 && (
             <nav aria-label="Pages">
               {nav.map((l) => (
@@ -88,7 +170,71 @@ export function Shell({
             </nav>
           )}
         </footer>
+        )}
       </div>
     </Reveal>
+  );
+}
+
+type FooterProps = NonNullable<Parameters<typeof Shell>[0]["footer"]>;
+
+// The full-screen footer: the mark and a line about the studio, the
+// sitemap, social links and studio details along the top, and the 3D forms
+// in a row along the foot of the screen, bleeding off its bottom edge, with
+// the small print laid over them in two frosted pills.
+function FullFooter({ nav, footer, full }: { nav: NavLink[]; footer: FooterProps; full: { tagline: string; copyright: string } }) {
+  return (
+    <footer className="foot-full">
+      <div className="foot-top">
+        <div className="foot-about">
+          <a href="#" className="bar-mark" aria-label="KUIX, back to top">
+            <Mark size={28} />
+            <span className="bar-word" aria-hidden>KUIX</span>
+          </a>
+          <p className="body-s">{full.tagline}</p>
+        </div>
+        {nav.length > 0 && (
+          <nav className="foot-col foot-sitemap" aria-label="Sitemap">
+            <span className="meta">Sitemap</span>
+            {nav.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        )}
+        {footer.social && footer.social.length > 0 && (
+          <nav className="foot-col foot-social" aria-label="Social">
+            <span className="meta">Social</span>
+            {footer.social.map((l) => (
+              <a key={l.label} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        )}
+        <div className="foot-col foot-studio">
+          <span className="meta">Studio</span>
+          {footer.address &&
+            (footer.mapUrl ? (
+              <a href={footer.mapUrl} target="_blank" rel="noreferrer">
+                {footer.address}
+              </a>
+            ) : (
+              <span>{footer.address}</span>
+            ))}
+          {footer.email && <a href={`mailto:${footer.email}`}>{footer.email}</a>}
+        </div>
+      </div>
+      <div className="foot-forms">
+        <Backdrop scene={footerRow} height="100%" />
+      </div>
+      <div className="foot-bottom">
+        <span className="foot-chip">{full.copyright}</span>
+        <a className="foot-chip" href="#">
+          Back to top
+        </a>
+      </div>
+    </footer>
   );
 }

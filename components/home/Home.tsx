@@ -153,9 +153,7 @@ export function Home() {
               </Rv>
             </div>
           </div>
-          <Rv>
-            <WorkRail items={shown} label="Projects" />
-          </Rv>
+          <WorkRail items={shown} label="Projects" />
         </section>
       </div>
 

@@ -297,7 +297,7 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .stages { --r: 0px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
 .stage { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: var(--s5); height: auto; padding: var(--s6); background: var(--bg); color: var(--ink); border-radius: 0; }
 /* The icon sits in a 56px frame drawn on its left and bottom edges only, one step darker than the block */
-.stage-icon { width: 80px; height: 80px; flex: none; display: grid; place-items: center; align-self: flex-end; margin: calc(-1 * var(--s6)) calc(-1 * var(--s6)) 0 0; color: var(--icon); border-left: 1px solid var(--edge); border-bottom: 1px solid var(--edge); }
+.stage-icon { width: 80px; height: 80px; flex: none; display: grid; place-items: center; align-self: flex-end; margin: calc(-1 * var(--s6)) calc(-1 * var(--s6)) 0 0; color: var(--white); background: var(--ink); }
 .stage-icon svg { width: 48px; height: auto; display: block; }
 .stage-icon svg * { vector-effect: non-scaling-stroke; }
 .stage-foot { display: flex; flex-direction: column; gap: var(--s2); }

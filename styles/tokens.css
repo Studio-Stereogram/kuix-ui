@@ -7,6 +7,13 @@
 :root {
   /* ---- Colour: paper and olive ink ---- */
   --paper: #f2f1ec; /* the page; also the backdrop's background, and the colour far splats fade into */
+  /* Paper scale: one warm neutral ramp from the page toward the olive ink */
+  --paper-100: #f2f1ec;
+  --paper-200: #e7e5dc;
+  --paper-300: #d9d6ca;
+  --paper-400: #c4c0b1;
+  --paper-500: #6f6b59;
+  --paper-600: #4d4b3e;
   --panel: #f8f9fa; /* cards and panels (Grey 100) */
   --ink: #23261a; /* text, primary buttons, active states */
   --accent: var(--ink); /* the lead of a headline */

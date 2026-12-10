@@ -17,6 +17,7 @@ import { HeroPrompt } from "./HeroPrompt";
 import { Chat } from "./Chat";
 import { Marquee } from "./Marquee";
 import { MethodWave } from "./MethodWave";
+import { WorkRail } from "./WorkRail";
 
 // Tints cycle in the language's order when several sit side by side.
 const tints = ["var(--mist)", "var(--sand)", "var(--sage)", "var(--apricot)", "var(--lilac)"];
@@ -135,11 +136,11 @@ export function Home() {
         </div>
       </div>
 
-      {/* Work: the project board, with the numbers under it */}
+      {/* Work: the heading and the filter on top, the project cards in a sideways rail under them */}
       <div className="band" data-bg="white" id="work">
-        <div className="wrap">
-          <section className="section screen split-wide">
-            <div className="sticky" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <section className="section screen work-screen">
+          <div className="wrap">
+            <div className="work-head">
               <T text={work.label} className="eyebrow" />
               <T as="h2" text={work.title} className="display display-s" delay={0.05} />
               <Rv kind="pop" className="tabs" role="group" aria-label="Filter projects" delay={0.2}>
@@ -151,28 +152,11 @@ export function Home() {
                 ))}
               </Rv>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <Rv className="panel">
-                <div className="rows-head">
-                  <span className="live" /> <span className="meta">Project board</span>
-                </div>
-                <div className="rows">
-                  {shown.map((w) => (
-                    <div key={w.client} className="rows-row">
-                      <span>
-                        <b>{w.client}</b> · {w.platform}
-                      </span>
-                      <span>{w.sector}</span>
-                      <span className="status" data-status={w.status}>
-                        {w.year}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </Rv>
-            </div>
-          </section>
-        </div>
+          </div>
+          <Rv>
+            <WorkRail items={shown} label="Projects" />
+          </Rv>
+        </section>
       </div>
 
       {/* Industries: the heading holds still on the left while the cards run past on the right */}

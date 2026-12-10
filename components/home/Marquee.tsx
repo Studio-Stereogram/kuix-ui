@@ -6,7 +6,7 @@
 // stands still when the system asks for less motion.
 import type { ReactNode } from "react";
 
-const marks: ReactNode[] = [
+export const marks: ReactNode[] = [
   <path key="0" d="M3 21 12 3l9 18zM12 12v9" />,
   <g key="1"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none" /></g>,
   <path key="2" d="M3 3h8v8H3zM13 13h8v8h-8zM13 3h8v8M3 13v8h8" />,

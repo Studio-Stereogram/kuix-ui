@@ -79,15 +79,15 @@ export const work = {
   text: "Three active, the rest delivered. The longest relationship is Northwind, since 2024.",
   status: { active: "Active", done: "Delivered" },
   items: [
-    { client: "Halcyon", platform: "Web platform", sector: "Fintech", status: "active", year: "2025–2026" },
-    { client: "Arcadia Health", platform: "Patient app", sector: "Healthtech", status: "active", year: "2026" },
-    { client: "Northwind", platform: "Agent workflows", sector: "Operations", status: "active", year: "2024–2026" },
-    { client: "Meridian", platform: "Headless commerce", sector: "Retail", status: "done", year: "2025" },
-    { client: "Oakline", platform: "Dashboard", sector: "Logistics", status: "done", year: "2025" },
-    { client: "Vertex Labs", platform: "Internal tool", sector: "SaaS", status: "done", year: "2024–2025" },
-    { client: "Parallel", platform: "SaaS onboarding", sector: "B2B data", status: "done", year: "2024" },
-    { client: "Lumen", platform: "Marketing site", sector: "Energy", status: "done", year: "2024" },
-  ] as { client: string; platform: string; sector: string; status: "active" | "done"; year: string }[],
+    { client: "Halcyon", title: "Halcyon lending platform", platform: "Web platform", sector: "Fintech", status: "active", year: "2025–2026" },
+    { client: "Arcadia Health", title: "Arcadia patient app", platform: "Patient app", sector: "Healthtech", status: "active", year: "2026" },
+    { client: "Northwind", title: "Northwind agent workflows", platform: "Agent workflows", sector: "Operations", status: "active", year: "2024–2026" },
+    { client: "Meridian", title: "Meridian headless store", platform: "Headless commerce", sector: "Retail", status: "done", year: "2025" },
+    { client: "Oakline", title: "Oakline fleet dashboard", platform: "Dashboard", sector: "Logistics", status: "done", year: "2025" },
+    { client: "Vertex Labs", title: "Vertex internal tooling", platform: "Internal tool", sector: "SaaS", status: "done", year: "2024–2025" },
+    { client: "Parallel", title: "Parallel onboarding", platform: "SaaS onboarding", sector: "B2B data", status: "done", year: "2024" },
+    { client: "Lumen", title: "Lumen marketing site", platform: "Marketing site", sector: "Energy", status: "done", year: "2024" },
+  ] as { client: string; title: string; platform: string; sector: string; status: "active" | "done"; year: string }[],
 };
 
 export const industries = {

@@ -399,3 +399,20 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .cta-dark { --fill: var(--ink); color: var(--paper-100); }
 .cta-dark:hover { --fill: var(--paper-600); }
 .cta-dark:active { --fill: var(--ink); }
+
+/* Work: heading and filter on top, a sideways rail of project cards below.
+   The rail starts on the page's left edge and runs off the right one. */
+.screen.work-screen { min-height: calc(100svh - var(--bar)); justify-content: center; gap: var(--s6); padding: var(--s7) 0; }
+.work-screen > .wrap { width: 100%; }
+.work-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; }
+.work-head .tabs { margin-top: var(--s3); }
+.work-rail { --h: clamp(340px, calc(100svh - var(--bar) - 360px), 480px); display: flex; align-items: flex-end; gap: 12px; height: var(--h); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2)); padding: 0 max(var(--gutter), calc((100% - var(--page)) / 2)); scrollbar-width: none; cursor: grab; }
+.work-rail::-webkit-scrollbar { display: none; }
+.work-rail[data-drag] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.work-rail:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.work-card { position: relative; flex: none; display: flex; flex-direction: column; justify-content: flex-end; width: calc(var(--h) * 0.7); height: calc(var(--h) * var(--f)); padding: var(--s4); border-radius: 12px; background: var(--bg); color: var(--ink); scroll-snap-align: start; overflow: hidden; }
+.work-mark { position: absolute; top: 50%; left: 50%; width: 38%; height: auto; translate: -50% -60%; color: var(--mk); }
+.work-mark * { vector-effect: non-scaling-stroke; }
+.work-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
+.work-tag { padding: 4px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.6); font-size: var(--t-meta); line-height: var(--l-meta); letter-spacing: var(--track-meta); text-transform: uppercase; }
+@media (max-width: 600px) { .work-rail { --h: 400px; } .work-card { width: 76vw; } }

@@ -14,17 +14,17 @@
   --paper-400: #c4c0b1;
   --paper-500: #6f6b59;
   --paper-600: #4d4b3e;
-  --panel: #f8f9fa; /* cards and panels (Grey 100) */
+  --panel: #f9f9f7; /* cards and panels (Grey 100) */
   --ink: #23261a; /* text, primary buttons, active states */
   --accent: var(--ink); /* the lead of a headline */
   /* Grey: one cool scale, six steps (design system) */
   --white: #ffffff;
-  --grey-100: #f8f9fa; /* panels, cards */
-  --grey-200: #e9ecef; /* secondary fill, disabled */
-  --grey-300: #dee2e6; /* secondary end, hover */
-  --grey-400: #ced4da; /* hover end, pressed */
-  --grey-500: #6c757d; /* headline trail, placeholder, 4.7:1 on white */
-  --grey-600: #495057; /* body copy, meta, 7.2:1 */
+  --grey-100: #f9f9f7; /* panels, cards */
+  --grey-200: #ebece9; /* secondary fill, disabled */
+  --grey-300: #e1e2dd; /* secondary end, hover */
+  --grey-400: #d2d4ce; /* hover end, pressed */
+  --grey-500: #73756d; /* headline trail, placeholder, 4.7:1 on white */
+  --grey-600: #4e5147; /* body copy, meta, 8.1:1 */
   /* Form palettes, light to dark (design system). Green is the interface colour. */
   --green-100: #e2fada; --green-300: #b9e690; --green-500: #92d58a; --green-700: #72c06d; --green-800: #417c3b;
   --orange-100: #fff5b9; --orange-300: #fec561; --orange-500: #dc9934; --orange-700: #af711f; --orange-800: #945e1c;

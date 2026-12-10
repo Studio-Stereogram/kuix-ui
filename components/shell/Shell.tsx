@@ -3,7 +3,7 @@
 // in the middle of the paper while the type loads (at least 1.4s), then the
 // top bar drops in, the mark in it folds up layer by layer, and the page
 // starts arriving (everything under <Reveal> waits for this moment).
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Mark } from "../brand/Mark";
 import { reducedMotion, Reveal } from "../motion/reveal";
 import { Cta, GooFilter } from "../ui/Cta";
@@ -30,6 +30,26 @@ export function Shell({
   footer?: { line: string; email?: string; address?: string; mapUrl?: string; social?: NavLink[]; full?: { tagline: string; copyright: string } };
 }) {
   const [ready, setReady] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  // The phone menu: Esc closes it and hands focus back; the page under it stays put.
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        menuBtn.current?.focus();
+      }
+    };
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      html.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
   useEffect(() => {
     let alive = true;
     const wait = new Promise((r) => setTimeout(r, reducedMotion() ? 0 : 1400));
@@ -47,11 +67,14 @@ export function Shell({
         </div>
 
         <GooFilter />
-        {/* The bar: the morphing mark on the left, the page links in the
-            middle, the one call to action on the right. */}
-        <header className="bar bar-3">
+        {/* The bar (design system grid): logo and wordmark on the left, the
+            page links in the middle, the primary button (no icon) on the
+            right. On phones: logo and wordmark, and a 44px menu button; the
+            links and the button move into the menu. */}
+        <header className="bar bar-3" data-menu={menu || undefined}>
           <a href="/" className="bar-mark bar-start" aria-label="KUIX, home">
             <Mark size={28} morph period={8} label="KUIX" />
+            <span className="bar-word" aria-hidden>KUIX</span>
           </a>
           {nav.length > 0 && (
             <nav className="bar-nav" aria-label="Pages">
@@ -64,17 +87,28 @@ export function Shell({
           )}
           <div className="bar-end-cta">
             {cta &&
-              (cta.href ? (
-                <Cta icon="chat" href={cta.href}>
-                  {cta.label}
-                </Cta>
-              ) : (
-                <Cta icon="chat" onClick={cta.onClick}>
-                  {cta.label}
-                </Cta>
-              ))}
+              (cta.href ? <Cta href={cta.href}>{cta.label}</Cta> : <Cta onClick={cta.onClick}>{cta.label}</Cta>)}
           </div>
+          <button ref={menuBtn} type="button" className="bar-menu-btn" aria-expanded={menu} aria-controls="bar-menu" aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)}>
+            <span aria-hidden />
+            <span aria-hidden />
+          </button>
         </header>
+        <div id="bar-menu" className="bar-menu" hidden={!menu} onClick={(e) => (e.target as HTMLElement).closest("a") && setMenu(false)}>
+          <nav aria-label="Pages">
+            {nav.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <div className="bar-menu-foot">
+            {(footer?.email || footer?.address) && (
+              <span className="meta">{[footer?.email, footer?.address?.split(",")[0]].filter(Boolean).join(" · ")}</span>
+            )}
+            {cta && (cta.href ? <Cta href={cta.href} className="cta-block">{cta.label}</Cta> : <Cta onClick={cta.onClick} className="cta-block">{cta.label}</Cta>)}
+          </div>
+        </div>
 
         <main style={{ position: "relative" }}>{children}</main>
 
@@ -128,13 +162,14 @@ function FullFooter({ nav, footer, full }: { nav: NavLink[]; footer: FooterProps
     <footer className="foot-full">
       <div className="foot-top">
         <div className="foot-about">
-          <a href="#" aria-label="KUIX, back to top">
-            <Mark size={36} />
+          <a href="#" className="bar-mark" aria-label="KUIX, back to top">
+            <Mark size={28} />
+            <span className="bar-word" aria-hidden>KUIX</span>
           </a>
           <p className="body-s">{full.tagline}</p>
         </div>
         {nav.length > 0 && (
-          <nav className="foot-col" aria-label="Sitemap">
+          <nav className="foot-col foot-sitemap" aria-label="Sitemap">
             <span className="meta">Sitemap</span>
             {nav.map((l) => (
               <a key={l.href} href={l.href}>
@@ -144,7 +179,7 @@ function FullFooter({ nav, footer, full }: { nav: NavLink[]; footer: FooterProps
           </nav>
         )}
         {footer.social && footer.social.length > 0 && (
-          <nav className="foot-col" aria-label="Social">
+          <nav className="foot-col foot-social" aria-label="Social">
             <span className="meta">Social</span>
             {footer.social.map((l) => (
               <a key={l.label} href={l.href}>
@@ -153,7 +188,7 @@ function FullFooter({ nav, footer, full }: { nav: NavLink[]; footer: FooterProps
             ))}
           </nav>
         )}
-        <div className="foot-col">
+        <div className="foot-col foot-studio">
           <span className="meta">Studio</span>
           {footer.address &&
             (footer.mapUrl ? (

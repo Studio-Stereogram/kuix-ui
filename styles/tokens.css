@@ -7,22 +7,26 @@
 :root {
   /* ---- Colour: paper and olive ink ---- */
   --paper: #f2f1ec; /* the page; also the backdrop's background, and the colour far splats fade into */
-  --panel: #f8f8f4; /* raised surfaces: panels, cards, inputs on paper */
+  --panel: #f8f9fa; /* cards and panels (Grey 100) */
   --ink: #23261a; /* text, primary buttons, active states */
   --accent: var(--ink); /* the lead of a headline */
-  /* Grey scale: one warm grey, hue 100, chroma 0.004, even steps (design system) */
+  /* Grey: one cool scale, six steps (design system) */
   --white: #ffffff;
-  --grey-100: #eae9e7; /* secondary fill start, disabled fill */
-  --grey-200: #dededb; /* secondary fill end, hover start */
-  --grey-300: #d1d1ce; /* hover end, pressed start */
-  --grey-400: #c4c4c1; /* pressed end */
-  --grey-500: #8d8c89; /* headline trail, placeholder, disabled label */
-  --grey-600: #6c6c69; /* meta, 4.6:1 on paper */
-  --grey-700: #535350; /* body copy, 6.8:1 on paper */
-  --grey-800: #383836;
-  --error: #b03a2e;  /* field errors, 5.3:1 on paper */
-  --success: #2f8f3c;
-  --soft: var(--grey-700); /* body copy that is not the lead */
+  --grey-100: #f8f9fa; /* panels, cards */
+  --grey-200: #e9ecef; /* secondary fill, disabled */
+  --grey-300: #dee2e6; /* secondary end, hover */
+  --grey-400: #ced4da; /* hover end, pressed */
+  --grey-500: #6c757d; /* headline trail, placeholder, 4.7:1 on white */
+  --grey-600: #495057; /* body copy, meta, 7.2:1 */
+  /* Form palettes, light to dark (design system). Green is the interface colour. */
+  --green-100: #e2fada; --green-300: #b9e690; --green-500: #92d58a; --green-700: #72c06d; --green-800: #417c3b;
+  --orange-100: #fff5b9; --orange-300: #fec561; --orange-500: #dc9934; --orange-700: #af711f; --orange-800: #945e1c;
+  --blue-100: #d9faf5;  --blue-300: #93e3d8;  --blue-500: #18bbab;  --blue-700: #028c7e;  --blue-800: #087c77;
+  --ruby-100: #ffece3;  --ruby-300: #ffa988;  --ruby-500: #fb592b;  --ruby-700: #d6543c;  --ruby-800: #a44344;
+  --error: var(--ruby-800);   /* ring at 18% */
+  --success: var(--green-800);
+  --focus: rgba(146, 213, 138, 0.55); /* Green 500 at 55%: field focus */
+  --soft: var(--grey-600); /* body copy that is not the lead */
   --muted: var(--grey-500); /* secondary headline text, placeholders */
   --meta: var(--grey-600); /* meta lines */
   --line: rgba(35, 38, 26, 0.14); /* every hairline and outline */
@@ -45,19 +49,12 @@
   /* Signal: the only saturated UI colour, for "live" and "active" squares */
   --live: #5d9a4d;
 
-  /* 3D splat palettes, light to dark (source of truth: lib/splats/palettes.ts).
-     Exposed here for UI that has to sit next to the shapes. */
-  --orange-1: #fff5b9; --orange-2: #fee85c; --orange-3: #fec561; --orange-4: #dc9934; --orange-5: #e6542b;
-  --green-1: #e4ffda;  --green-2: #bfd770;  --green-3: #a9d37d;  --green-4: #9dbd5a;  --green-5: #028c7e;
-  --blue-1: #18bbab;   --blue-2: #07a796;   --blue-3: #1f9b97;   --blue-4: #0b6463;   --blue-5: #1f3649;
-  --ruby-1: #ff9058;   --ruby-2: #fb592b;   --ruby-3: #d6543c;   --ruby-4: #a44344;   --ruby-5: #673160;
-
   /* ---- Type: the design system scale. Allo, two weights. No other sizes. ---- */
   --font: var(--font-allo), "Avenir Next", "Helvetica Neue", system-ui, sans-serif;
   --w-light: 300;   /* body, small, fields */
   --w-regular: 400; /* headings, titles, captions, meta, numbers, the lead */
   /* size / line height / tracking (desktop; phones below 600px further down) */
-  --t-xl: 96px;      --l-xl: 92px;      --track-xl: -0.03em;       /* Display XL */
+  --t-xl: 80px;      --l-xl: 80px;      --track-xl: -0.03em;       /* Heading XL */
   --t-display: 64px; --l-display: 64px; --track-display: -0.028em; /* Display */
   --t-section: 48px; --l-section: 50px; --track-section: -0.024em; /* Section head */
   --t-title: 24px;   --l-title: 30px;   --track-title: -0.012em;   /* Title */
@@ -77,12 +74,14 @@
   --r-pill: 999px; /* buttons, chips, tabs */
 
   /* ---- Layout ---- */
-  --bar: 56px;     /* top bar height */
+  --bar: 64px;     /* navigation height */
   --col: 592px;    /* reading column, about 66 characters of body */
   --rail: 208px;   /* side rail beside a reading column */
   --hero: 832px;   /* centred opening column */
-  --gutter: max(16px, env(safe-area-inset-left, 0px));
-  --page: 1200px;  /* proposed: widest content for grid sections */
+  --gutter: 64px;  /* page margin: 64 desktop, 16 mobile (design system grid) */
+  --gap: 24px;     /* column gutter: 24 desktop, 16 mobile */
+  --cols: 12;
+  --page: 1312px;  /* content width at 1440; wider screens centre it */
   --section: 96px; /* proposed: vertical padding of a section (64px on phones) */
 
   /* ---- Motion: one curve ---- */
@@ -100,17 +99,18 @@
   --grain-opacity: 0.55;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 600px) {
   :root { --section: 64px; }
 }
 
 /* Phones: the design system's mobile scale. Body, small, caption and meta keep their size. */
 @media (max-width: 600px) {
   :root {
-    --t-xl: 64px;      --l-xl: 64px;      --track-xl: -0.028em;
+    --t-xl: 56px;      --l-xl: 58px;      --track-xl: -0.026em;
     --t-display: 48px; --l-display: 50px; --track-display: -0.024em;
     --t-section: 32px; --l-section: 36px; --track-section: -0.02em;
     --t-title: 20px;   --l-title: 26px;   --track-title: -0.01em;
     --t-number: 48px;  --l-number: 48px;  --track-number: -0.028em;
+    --gutter: 16px; --gap: 16px; --cols: 4;
   }
 }

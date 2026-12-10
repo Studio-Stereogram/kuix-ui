@@ -54,12 +54,11 @@ export function Home() {
         <T as="h1" text={hero.title} className="display" delay={0.3} />
         <T as="p" text={hero.text} className="body" delay={0.5} />
         <Rv kind="pop" className="hero-latest" delay={0.7}>
-          <a className="pill" href="#work">
-            <span>
-              <span className="meta">{hero.latest.label} · </span>
-              <b>{hero.latest.client}:</b> {hero.latest.title}
+          <a className="frost" href="#work">
+            <span className="frost-text">
+              {hero.latest.label} · <b>{hero.latest.client}:</b> {hero.latest.title}
             </span>
-            <span className="btn btn-s">Read it</span>
+            <span className="frost-btn">Read it</span>
           </a>
         </Rv>
         <Rv kind="pop" className="row hero-ctas" delay={0.9}>

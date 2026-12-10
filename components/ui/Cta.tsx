@@ -81,6 +81,20 @@ export function GooFilter() {
         <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b" />
         <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" />
       </filter>
+      {/* Focus: the same shape, with a 2px ink ring drawn around it 4px out. */}
+      <filter id="kuix-goo-focus" x="-30%" y="-80%" width="160%" height="260%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b" />
+        <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" result="g" />
+        <feMorphology in="g" operator="dilate" radius="4" result="d1" />
+        <feMorphology in="g" operator="dilate" radius="6" result="d2" />
+        <feComposite in="d2" in2="d1" operator="out" result="ring" />
+        <feFlood floodColor="#23261a" result="ink" />
+        <feComposite in="ink" in2="ring" operator="in" result="inkring" />
+        <feMerge>
+          <feMergeNode in="inkring" />
+          <feMergeNode in="g" />
+        </feMerge>
+      </filter>
     </svg>
   );
 }

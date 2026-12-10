@@ -68,8 +68,8 @@ export function HeroPrompt({ lead, line, prompt, more }: { lead: string; line: s
       </p>
       <div className="prompt-foot">
         <Cta onClick={copy}>{copied ? "Copied" : "Copy prompt"}</Cta>
-        <Cta ghost onClick={md}>.md</Cta>
         <Cta href="#work" soft>{more}</Cta>
+        <Cta ghost onClick={md}>.md</Cta>
       </div>
     </div>
   );

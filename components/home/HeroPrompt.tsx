@@ -1,13 +1,14 @@
 "use client";
 // The hero field: one line that writes itself in, the way a model streams an
 // answer, a few words at a time with a caret. "Copy prompt" puts the full
-// prompt about KUIX on the clipboard; ".md" downloads it. Reduced motion
+// prompt about KUIX on the clipboard; ".md" downloads it; "See the work" jumps
+// to the cases. Reduced motion
 // shows the line whole.
 import { useEffect, useRef, useState } from "react";
 import { reducedMotion, useSeen } from "../motion/reveal";
 import { Cta } from "../ui/Cta";
 
-export function HeroPrompt({ lead, line, prompt }: { lead: string; line: string; prompt: string }) {
+export function HeroPrompt({ lead, line, prompt, more }: { lead: string; line: string; prompt: string; more: string }) {
   const root = useRef<HTMLDivElement>(null);
   const seen = useSeen(root);
   const full = `${lead} ${line}`;
@@ -68,6 +69,7 @@ export function HeroPrompt({ lead, line, prompt }: { lead: string; line: string;
       <div className="prompt-foot">
         <Cta onClick={copy}>{copied ? "Copied" : "Copy prompt"}</Cta>
         <Cta ghost onClick={md}>.md</Cta>
+        <Cta href="#work" soft>{more}</Cta>
       </div>
     </div>
   );

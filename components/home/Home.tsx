@@ -86,12 +86,7 @@ export function Home() {
         <T as="h1" text={hero.title} className="display" delay={0.3} />
         <T as="p" text={hero.text} className="body" delay={0.5} />
         <Rv kind="pop" className="hero-prompt" delay={0.7}>
-          <HeroPrompt lead={hero.prompt.lead} line={hero.prompt.line} prompt={hero.prompt.text} />
-        </Rv>
-        <Rv kind="pop" className="row hero-ctas" delay={0.9}>
-          <Cta href="#work" soft>
-            {hero.more}
-          </Cta>
+          <HeroPrompt lead={hero.prompt.lead} line={hero.prompt.line} prompt={hero.prompt.text} more={hero.more} />
         </Rv>
         <Rv kind="pop" className="hero-leads" delay={1.1}>
           <span className="hero-leads-faces">
@@ -251,7 +246,7 @@ export function Home() {
       </div>
 
       {/* What clients say: the threads behind two testimonials */}
-      <div className="band" data-bg="white"><div className="voices-box" id="voices">
+      <div className="band" data-bg="white" id="voices"><div className="voices-box">
         <div className="wrap">
           <section className="section screen">
             <Head label={voices.label} title={voices.title} />

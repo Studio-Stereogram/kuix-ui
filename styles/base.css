@@ -28,7 +28,7 @@ img { display: block; max-width: 100%; }
 /* Meta: 12 / 16, Regular, all caps, +0.08em */
 .meta, .small, .eyebrow { font-size: var(--t-meta); line-height: var(--l-meta); font-weight: var(--w-regular); letter-spacing: var(--track-meta); text-transform: uppercase; color: var(--meta); font-variant-numeric: tabular-nums; }
 /* Caption: 14 / 20, Regular. Buttons, tabs, labels, nav */
-.caption { font-size: var(--t-caption); line-height: var(--l-caption); font-weight: var(--w-regular); }
+.caption { font-size: var(--t-caption); line-height: var(--l-caption); font-weight: var(--w-caption); }
 /* Display: 64 / 64. Section head: 48 / 50. Display XL: 96 / 92 */
 .display { font-size: var(--t-display); line-height: var(--l-display); font-weight: var(--w-regular); letter-spacing: var(--track-display); color: var(--muted); text-wrap: balance; }
 .section-head .display, .display-s { font-size: var(--t-section); line-height: var(--l-section); letter-spacing: var(--track-section); }

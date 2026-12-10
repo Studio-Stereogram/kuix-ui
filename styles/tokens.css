@@ -60,6 +60,7 @@
   --font: var(--font-allo), "Avenir Next", "Helvetica Neue", system-ui, sans-serif;
   --w-light: 300;   /* body, small, fields */
   --w-regular: 400; /* headings, titles, captions, meta, numbers, the lead */
+  --w-caption: 500; /* Caption: Allo Medium, buttons, tabs, labels */
   /* size / line height / tracking (desktop; phones below 600px further down) */
   --t-xl: 80px;      --l-xl: 80px;      --track-xl: -0.03em;       /* Heading XL */
   --t-display: 64px; --l-display: 64px; --track-display: -0.028em; /* Display */

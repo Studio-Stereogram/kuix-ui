@@ -24,6 +24,8 @@ const tints = ["var(--mist)", "var(--sand)", "var(--sage)", "var(--apricot)", "v
 // A cool scale through the green and blue palettes of the 3D forms; the last is dark, so it takes paper text.
 // Four blocks, one 500 from each form palette (design system).
 const stageTints = ["var(--blue-500)", "var(--ruby-500)", "var(--orange-500)", "var(--green-500)"];
+// The icon frame: one step darker in the same palette.
+const stageLines = ["var(--blue-700)", "var(--ruby-700)", "var(--orange-700)", "var(--green-700)"];
 // The impact numbers: the 300 of three form palettes, ink on top.
 const statTints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)"];
 
@@ -55,7 +57,7 @@ const tintHex = ["#d0d9e1", "#e7dfcb", "#cdd6ae", "#f1cba6", "#dad0f3"];
 function Head({ label, title, text }: { label: string; title: string; text?: string }) {
   return (
     <div className="section-head">
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <T text={label} className="eyebrow" />
         <T as="h2" text={title} className="display" delay={0.05} />
       </div>
@@ -121,7 +123,7 @@ export function Home() {
       <MethodWave label={method.label} title={method.title} steps={method.steps} />
 
       {/* Services: four cards */}
-      <div className="band" data-bg="paper" id="services">
+      <div className="band" data-bg="white" id="services">
         <div className="wrap">
           <section className="section screen services-screen">
             <Head label={services.label} title={services.title} />
@@ -129,7 +131,7 @@ export function Home() {
                 palettes of the 3D forms, warm to cool. */}
             <div className="stages">
               {services.items.map((s, n) => (
-                <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length] })} delay={n * 0.07}>
+                <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length], "--edge": stageLines[n % stageLines.length] })} delay={n * 0.07}>
                   <span className="stage-icon">
                     <ServiceIcon name={s.icon} />
                   </span>
@@ -148,7 +150,7 @@ export function Home() {
       <div className="band" data-bg="white" id="work">
         <div className="wrap">
           <section className="section screen split-wide">
-            <div className="sticky" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div className="sticky" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <T text={work.label} className="eyebrow" />
               <T as="h2" text={work.title} className="display display-s" delay={0.05} />
               <Rv kind="pop" className="tabs" role="group" aria-label="Filter projects" delay={0.2}>
@@ -282,6 +284,7 @@ export function Home() {
       {/* Get in touch: the statement on the left, the brief on the right.
           A full screen of paper that lifts off the footer beneath it. */}
       <div className="close-screen" id="contact" data-bg="white">
+        <div className="close-box">
         <div className="wrap">
           <section className="section close">
             <div className="close-head">
@@ -298,6 +301,7 @@ export function Home() {
             </div>
             <ContactCard />
           </section>
+        </div>
         </div>
       </div>
     </Shell>

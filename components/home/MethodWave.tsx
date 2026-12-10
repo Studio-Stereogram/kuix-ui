@@ -127,7 +127,7 @@ export function MethodWave({ label, title, steps }: { label: string; title: stri
       <section className="wave">
         <div className="wrap">
           <div className="section-head wave-head">
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <T text={label} className="eyebrow" />
               <T as="h2" text={title} className="display" delay={0.05} />
             </div>

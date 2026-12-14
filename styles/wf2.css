@@ -227,3 +227,12 @@ html[data-tone="ink"] .bar-menu-btn span { background: var(--paper); }
 .bar-3 { position: fixed; left: 0; right: 0; top: 0; }
 main > .backdrop { --backdrop-h: 100svh; }
 .opening { min-height: 100svh; padding-top: var(--bar); }
+
+/* Round 6 */
+.close-screen .close-box { background: transparent; border-radius: 0; }
+.bar-pill, html[data-tone="ink"] .bar-pill { border-color: transparent; }
+.hero-title .ct-line { margin-inline: auto; }
+.prompt { padding: 6px; }
+.prompt-text { padding-left: 10px; }
+.prompt-foot { padding-right: 0; }
+@media (max-width: 700px) { .prompt-text { padding: 6px 6px 0; } }

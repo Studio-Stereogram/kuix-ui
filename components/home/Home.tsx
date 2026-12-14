@@ -140,7 +140,7 @@ export function Home() {
 
       {/* Get in touch: the statement on the left, the brief on the right.
           A full screen of paper that lifts off the footer beneath it. */}
-      <div className="close-screen" id="contact" data-bg="paper">
+      <div className="close-screen" id="contact" data-bg="white">
         <div className="close-box">
         <div className="wrap">
           <section className="section close">

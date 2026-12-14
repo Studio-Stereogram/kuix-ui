@@ -4,13 +4,14 @@
 // Shell) blurs together and cuts back to a hard edge, so a pinched neck forms
 // between them. The label rolls on hover; the glyph turns in its pill. The
 // fill is the green of the backdrop's shapes, as a gradient (home.css .cta).
-import type { MouseEventHandler, ReactNode } from "react";
+import { useEffect, useRef, type MouseEventHandler, type ReactNode } from "react";
 
 const node = (x: number, y: number, z = 2.2) => <rect x={x - z / 2} y={y - z / 2} width={z} height={z} fill="currentColor" stroke="none" />;
 const glyphs: Record<string, ReactNode> = {
   "up-right": <><path d="M5 13 13.5 4.5M7.5 4.5h6v6" />{node(4, 14)}</>,
   right: <><path d="M4.5 9h10.5M11 5l4 4-4 4" />{node(3, 9)}</>,
   grid: <><path d="M3 3h4.5v4.5H3zM10.5 3H15v4.5h-4.5zM3 10.5h4.5V15H3z" /><rect x="10.5" y="10.5" width="4.5" height="4.5" fill="currentColor" /></>,
+  copy: <><path d="M6 6h8.5v8.5H6z" /><path d="M3.5 11.5V3.5h8" /></>,
   chat: <><path d="M2.5 3.5h13v8.5H8.5l-3 3v-3h-3z" />{node(6, 7.75, 1.6)}{node(9, 7.75, 1.6)}{node(12, 7.75, 1.6)}</>,
 };
 export type CtaIcon = keyof typeof glyphs;
@@ -23,6 +24,8 @@ export function Cta({
   icon,
   soft,
   ghost,
+  dark,
+  small,
   disabled,
   className,
 }: {
@@ -36,10 +39,27 @@ export function Cta({
   soft?: boolean;
   /** Tertiary: no fill until hover, no icon. */
   ghost?: boolean;
+  /** The black primary (design system): ink fill, paper text. */
+  dark?: boolean;
+  /** The small size: 36px tall. */
+  small?: boolean;
   disabled?: boolean;
   className?: string;
 }) {
-  const cls = `cta${soft ? " cta-soft" : ""}${ghost ? " cta-ghost" : ""}${className ? ` ${className}` : ""}`;
+  const cls = `cta${soft ? " cta-soft" : ""}${ghost ? " cta-ghost" : ""}${dark ? " cta-dark" : ""}${small ? " cta-s" : ""}${className ? ` ${className}` : ""}`;
+  // The fill runs across the whole button, label and icon pill together, so
+  // the gradient does not start over at the icon: both pills paint the same
+  // gradient sized to the full width (--cw), each showing its own part.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !icon) return;
+    const set = () => el.style.setProperty("--cw", `${el.offsetWidth}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [icon]);
   const body = (
     <>
       <span className="cta-shape" aria-hidden>
@@ -63,11 +83,11 @@ export function Cta({
     </>
   );
   return href ? (
-    <a className={cls} href={href} onClick={onClick}>
+    <a ref={ref as React.RefObject<HTMLAnchorElement>} className={cls} href={href} onClick={onClick}>
       {body}
     </a>
   ) : (
-    <button className={cls} type={type} onClick={onClick} disabled={disabled}>
+    <button ref={ref as React.RefObject<HTMLButtonElement>} className={cls} type={type} onClick={onClick} disabled={disabled}>
       {body}
     </button>
   );

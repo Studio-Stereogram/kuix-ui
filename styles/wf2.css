@@ -71,8 +71,8 @@ html[data-tone="white"] .bar-3[data-bg] { background-color: var(--white); }
 .wheel-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,var(--keep, 1)) var(--cut-a, 0px), #000 var(--cut-b, 0px));
   mask-image: linear-gradient(90deg, rgba(0,0,0,var(--keep, 1)) var(--cut-a, 0px), #000 var(--cut-b, 0px)); }
-.wheel-arc path { fill: none; stroke: var(--paper-400); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; }
-.wheel-arc .wheel-arc-dots { stroke: var(--grey-500); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 0.1 7; }
+.wheel-arc path { fill: none; stroke: url(#wheel-fade); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; }
+.wheel-arc .wheel-arc-dots { stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 0.1 7; }
 .wheel-cards { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
 .wheel-card { position: absolute; left: 0; top: 0; width: var(--cw, 420px); display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); opacity: 0; visibility: hidden; transform-origin: calc(var(--gap, 36px) * -1) 50%; will-change: transform, opacity; }
 .wheel-card::before { content: ""; position: absolute; left: calc(var(--gap, 36px) * -1 - 5px); top: calc(50% - 5px); width: 10px; height: 10px; background: var(--paper); border: 1px solid var(--grey-400); transition: background var(--d-hover) var(--expo), border-color var(--d-hover) var(--expo), transform var(--d-pop) var(--expo); }
@@ -104,8 +104,8 @@ html[data-tone="white"] .bar-3[data-bg] { background-color: var(--white); }
 .wt { border-top: 1px solid var(--line); }
 .wt-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: var(--s4); align-items: center; min-height: 64px; padding: 0 var(--s2); border-bottom: 1px solid var(--line); font-size: var(--t-body); line-height: var(--l-body); font-weight: var(--w-light); color: var(--soft); transition: background var(--d-hover) var(--expo), opacity var(--d-pop) var(--ease-fade), transform var(--d-pop) var(--expo); }
 .wt-row:not(.wt-head):hover { background: var(--hover); }
-.wt-head { min-height: 48px; color: var(--meta); }
-.wt-client { color: var(--ink); font-weight: var(--w-regular); }
+.wt-head { min-height: 48px; color: var(--meta); font-size: var(--t-meta); line-height: var(--l-meta); }
+.wt-client { color: var(--ink); font-weight: var(--w-caption); }
 .wt-year { text-align: right; font-variant-numeric: tabular-nums; }
 .wt-status { display: inline-flex; align-items: center; gap: var(--s2); height: 24px; padding: 0 10px; border-radius: var(--r-pill); font-size: var(--t-meta); line-height: var(--l-meta); letter-spacing: var(--track-meta); text-transform: uppercase; font-weight: var(--w-regular); color: var(--ink); box-shadow: inset 0 0 0 1px var(--paper-300); }
 .wt-status::before { content: ""; width: 6px; height: 6px; background: var(--grey-500); }
@@ -122,6 +122,7 @@ html[data-tone="white"] .bar-3[data-bg] { background-color: var(--white); }
 
 /* ---- 05 Industries: cards on an arc, dragged sideways ---- */
 .arc { position: relative; z-index: 1; height: 100svh; min-height: 680px; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-top: calc(var(--bar) + var(--s6)); overflow: hidden; }
+.arc > .wrap { width: 100%; }
 .arc .split-head { margin-bottom: var(--s4); }
 .arc-view { position: relative; min-height: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
 .arc-view[data-dragging] { cursor: grabbing; }
@@ -154,25 +155,22 @@ html[data-tone="white"] .arc-card::after { background: var(--white); }
 
 /* ---- 07 Impact: the thread fits its card, nothing faded or cut ---- */
 .bento { height: auto; min-height: clamp(440px, calc(100svh - var(--bar) - 300px), 680px); }
-.bento-chat { place-items: center; padding: var(--s8) var(--s6) var(--s6); -webkit-mask-image: none; mask-image: none; }
+.bento-chat { place-items: center; padding: var(--s8) var(--s6) var(--s6); -webkit-mask-image: none; mask-image: none; background: var(--white); }
 .tm-stack { padding-left: var(--s6); }
 .tm-card { width: min(100%, 360px); }
 .tm-card[data-pos="1"] { transform: translate(-5%, -1%) rotate(-3deg) scale(0.97); }
 @media (max-width: 1000px) { .tm-stack { padding-left: 0; } }
 
-/* ---- 08 Get in touch: an ink box, everything in it inverted ---- */
-.close-box { background: var(--ink); color: var(--paper); }
-.close-box .eyebrow, .close-box .meta, .close-box .small { color: rgba(242, 241, 236, 0.64); }
-.close-box .caps-title { color: rgba(242, 241, 236, 0.56); }
-.close-box .caps-title .lead { color: var(--paper); }
-.close-box .faces .av, .close-box .close-who .av { box-shadow: 0 0 0 2px var(--ink); }
-.close-box .contact-card { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6); }
-.voices-box .split-head { margin-bottom: var(--s6); }
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee, .wave-text, .wave-faint { opacity: 1; transition: none; }
-  .ct-c { opacity: 1; transform: none; transition: none; }
-}
+/* ---- 08 Get in touch: a white box on paper, the form in ink (as on kuix-wf2) ---- */
+.close-box { background: var(--white); }
+.close-screen .close-head { position: static; }
+.close-box .contact-card { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: 0 40px 80px -40px rgba(20, 21, 16, 0.45); }
+.close-box .contact-card .meta { color: rgba(242, 241, 236, 0.6); }
+.close-box .contact-card-head { border-color: rgba(242, 241, 236, 0.14); }
+.close-box .contact-card .caption { color: var(--paper); }
+.close-box .contact-card .field { background: rgba(242, 241, 236, 0.07); border-color: rgba(242, 241, 236, 0.16); color: var(--paper); }
+.close-box .contact-card .field:hover { border-color: rgba(242, 241, 236, 0.4); }
+.close-box .contact-card .field:focus { border-color: var(--green-300); }
 
 /* ---- Ink tone: Selected work sits on ink, everything in it inverted ----
    The text flips with the page tone, so it never sits light on light. */
@@ -212,5 +210,20 @@ html[data-tone="ink"] .bar-menu-btn span { background: var(--paper); }
   .bar-menu-btn { background: rgba(242, 241, 236, 0.66); border: 1px solid var(--line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-radius: 14px; width: 48px; height: 48px; }
 }
 
-/* The form card in the ink box stays white, with its own dark text */
-.close-box .contact-card .meta, .close-box .contact-card .small { color: var(--meta); }
+/* ---- Buttons: one gradient across label and icon pill (Cta sets --cw) ---- */
+.cta .cta-a, .cta .cta-b { background-size: var(--cw, 100%) 100%; background-repeat: no-repeat; }
+.cta .cta-a { background-position: 0 0; }
+.cta .cta-b { background-position: 100% 0; }
+/* Small: 36px */
+.cta-s { --h: 36px; --gap: 4px; }
+.cta-s .cta-label { padding: 0 14px; }
+.cta-s .cta-glyph { width: 15px; height: 15px; }
+.cta-s.cta-ghost .cta-label { padding: 0 8px; }
+.prompt { gap: var(--s3); }
+.prompt-foot { gap: var(--s1); padding-right: 4px; }
+
+/* ---- The bar floats over the page, so the opening (and its 3D forms) runs
+   up under it instead of being cut at the bar's lower edge ---- */
+.bar-3 { position: fixed; left: 0; right: 0; top: 0; }
+main > .backdrop { --backdrop-h: 100svh; }
+.opening { min-height: 100svh; padding-top: var(--bar); }

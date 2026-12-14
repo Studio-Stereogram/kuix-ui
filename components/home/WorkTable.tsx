@@ -15,7 +15,7 @@ export function WorkTable({ label, title, text, cta, status, items }: { label: s
   const count = (s: "active" | "done") => items.filter((w) => w.status === s).length;
 
   return (
-    <section className="worktable" id="work" data-bg="ink">
+    <section className="worktable" id="work" data-bg="paper">
       <div className="wrap">
         <div className="split-head">
           <div className="split-head-title">

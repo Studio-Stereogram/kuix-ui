@@ -114,7 +114,7 @@ export function Home() {
       <CultureSphere label={culture.label} title={culture.title} text={culture.text} cta={culture.cta} people={studio.people} moments={studio.moments} />
 
       {/* What clients say: the threads behind two testimonials */}
-      <div className="band" data-bg="white" id="voices"><div className="voices-box">
+      <div className="band" data-bg="paper" id="voices"><div className="voices-box">
         <div className="wrap">
           <section className="section screen">
             <Head label={voices.label} title={voices.title} text={voices.text} />

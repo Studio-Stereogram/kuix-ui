@@ -4,8 +4,9 @@
 // right-hand arc shows. Each stage hangs off the wheel by a small node;
 // scrolling turns the wheel, so the stages come round one after another. The
 // one at the rightmost point is in full ink; the ones before and after it sit
-// further round and further back, and fade (no blur, no tilt). The wheel grows
-// in as the section arrives, from a small dotted ring into the full line.
+// further round and further back, and fade (no blur, no tilt). The wheel opens
+// quickly on its own as soon as the section is in view, from a small dotted
+// ring into the full line, which fades out towards the top and bottom.
 // Phones get the same stages as a list under the heading.
 import { useEffect, useRef } from "react";
 import { ServiceIcon } from "../brand/icons";
@@ -34,6 +35,7 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
   const arc = useRef<SVGPathElement>(null);
   const dots = useRef<SVGPathElement>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const grad = useRef<SVGLinearGradientElement>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
   const n = items.length;
 
@@ -52,6 +54,7 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
     let raf = 0;
     let last = performance.now();
     let sized = false;
+    let opened = reduced;
 
     const measure = () => {
       if (narrow.matches) {
@@ -78,6 +81,8 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
       step = Math.asin(clamp((tall * 0.9 + 60) / R, 0.2, 0.9));
       if (svg.current) {
         svg.current.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        grad.current?.setAttribute("y1", "0");
+        grad.current?.setAttribute("y2", String(H));
         svg.current.style.setProperty("--cut-a", `${(cx - R * 0.45).toFixed(1)}px`);
         svg.current.style.setProperty("--cut-b", `${(cx - R * 0.1).toFixed(1)}px`);
       }
@@ -145,17 +150,16 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
           s = Math.round(target);
         } else {
           s += (target - s) * (1 - Math.exp(-dt * 7));
-          const want = r.top < vh * 0.22 ? 1 : r.top > vh * 0.5 ? 0 : ring > 0.5 ? 1 : 0;
-          if (want) {
-            ring = clamp01(ring + dt / 1.15);
-            if (ring > 0.92) show = clamp01(show + dt / 0.9);
-          } else {
-            show = clamp01(show - dt / 0.3);
-            if (show < 0.05) ring = clamp01(ring - dt / 0.6);
+          // The wheel opens on its own, quickly, as soon as the section is
+          // well in view (not tied to the scroll), and then stays open.
+          if (!opened && r.top < vh * 0.6) opened = true;
+          if (opened) {
+            ring = clamp01(ring + dt / 0.45);
+            if (ring > 0.6) show = clamp01(show + dt / 0.5);
           }
         }
         draw();
-        if (svg.current) svg.current.style.opacity = reduced ? "" : smooth(vh * 0.35, vh * 0.95, r.bottom).toFixed(3);
+        if (svg.current) svg.current.style.opacity = reduced ? "" : smooth(vh * 0.5, vh * 0.95, r.bottom).toFixed(3);
       }
       raf = requestAnimationFrame(loop);
     };
@@ -178,6 +182,15 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
       <div className="wheel-sticky">
         <div ref={stage} className="wheel-stage">
           <svg ref={svg} className="wheel-arc" aria-hidden>
+            <defs>
+              {/* The line is strongest at the focus point and fades out towards the top and bottom of the screen */}
+              <linearGradient ref={grad} id="wheel-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="var(--grey-500)" stopOpacity="0" />
+                <stop offset="0.3" stopColor="var(--grey-500)" stopOpacity="0.5" />
+                <stop offset="0.7" stopColor="var(--grey-500)" stopOpacity="0.5" />
+                <stop offset="1" stopColor="var(--grey-500)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path ref={dots} className="wheel-arc-dots" />
             <path ref={arc} />
           </svg>

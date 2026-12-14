@@ -237,7 +237,7 @@ export function IndustryArc({ label, title, text, items }: { label: string; titl
   }, [n]);
 
   return (
-    <section ref={pin} className="arc" id="industries" data-bg="paper">
+    <section ref={pin} className="arc" id="industries" data-bg="white">
       <div className="wrap">
         <div className="split-head">
           <div className="split-head-title">

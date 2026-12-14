@@ -16,7 +16,7 @@ import { Backdrop } from "../splats/Backdrop";
 const colours: [string, string, string][] = [
   ["--paper", "#f2f1ec", "The page, and the backdrop's background"],
   ["--panel", "#f8f8f4", "Raised surfaces"],
-  ["--ink", "#23261a", "Text, primary buttons, active states"],
+  ["--ink", "#141510", "Text, primary buttons, active states"],
   ["--soft", "#55584a", "Body copy"],
   ["--muted", "#85887a", "Meta, captions, headline remainder"],
   ["--line", "ink 14%", "Every hairline"],

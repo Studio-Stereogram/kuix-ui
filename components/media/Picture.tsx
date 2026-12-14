@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clamp, expoOut, reducedMotion, useSeen, vars } from "../motion/reveal";
 
-const INK = "35,38,26";
+const INK = "20,21,16";
 
 export function Picture({
   src,

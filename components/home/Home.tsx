@@ -60,8 +60,6 @@ function Head({ label, title, text }: { label: string; title: string; text?: str
   );
 }
 
-// Section numbers as on kuix-wf2, counted without its second section.
-const num = (n: number, label: string) => `(${String(n).padStart(2, "0")}) ${label}`;
 
 export function Home() {
 
@@ -101,25 +99,25 @@ export function Home() {
       </div>
 
       {/* 02 How we work: the wave, inked by the scroll on a short hold */}
-      <MethodWave label={num(2, method.label)} title={method.title} text={method.text} steps={method.steps} />
+      <MethodWave label={method.label} title={method.title} text={method.text} steps={method.steps} />
 
       {/* 03 Services: the wheel that turns with the scroll */}
-      <ServicesWheel label={num(3, services.label)} title={services.title} text={services.text} cta={services.cta} items={services.items} />
+      <ServicesWheel label={services.label} title={services.title} text={services.text} cta={services.cta} items={services.items} />
 
       {/* 04 Selected work: the project table */}
-      <WorkTable label={num(4, work.label)} title={work.title} text={work.text} cta={work.cta} status={work.status} items={work.items} />
+      <WorkTable label={work.label} title={work.title} text={work.text} cta={work.cta} status={work.status} items={work.items} />
 
       {/* 05 Industries: the cards on an arc, dragged sideways */}
-      <IndustryArc label={num(5, industries.label)} title={industries.title} text={industries.text} items={industries.items} />
+      <IndustryArc label={industries.label} title={industries.title} text={industries.text} items={industries.items} />
 
       {/* 06 Culture: pictures on a turning sphere */}
-      <CultureSphere label={num(6, culture.label)} title={culture.title} text={culture.text} cta={culture.cta} people={studio.people} moments={studio.moments} />
+      <CultureSphere label={culture.label} title={culture.title} text={culture.text} cta={culture.cta} people={studio.people} moments={studio.moments} />
 
       {/* What clients say: the threads behind two testimonials */}
-      <div className="band" data-bg="paper" id="voices"><div className="voices-box">
+      <div className="band" data-bg="white" id="voices"><div className="voices-box">
         <div className="wrap">
           <section className="section screen">
-            <Head label={num(7, voices.label)} title={voices.title} text={voices.text} />
+            <Head label={voices.label} title={voices.title} text={voices.text} />
             {/* The impact bento: the client threads stacked on the left, the numbers beside them */}
             <div className="bento">
               <Rv className="bento-card bento-chat">
@@ -142,12 +140,12 @@ export function Home() {
 
       {/* Get in touch: the statement on the left, the brief on the right.
           A full screen of paper that lifts off the footer beneath it. */}
-      <div className="close-screen" id="contact" data-bg="white">
+      <div className="close-screen" id="contact" data-bg="paper">
         <div className="close-box">
         <div className="wrap">
           <section className="section close">
             <div className="close-head">
-              <T text={num(8, contact.label)} className="eyebrow" />
+              <T text={contact.label} className="eyebrow" />
               <Title text={contact.title} className="close-title" />
               <div className="close-who">
                 <div className="faces">

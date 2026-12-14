@@ -101,22 +101,26 @@ export function Shell({
             right. On phones: logo and wordmark, and a 44px menu button; the
             links and the button move into the menu. */}
         <header ref={bar} className="bar bar-3" data-menu={menu || undefined}>
-          <a href="/" className="bar-mark bar-start" aria-label="KUIX, home">
-            <Mark size={28} label="KUIX" />
-            <span className="bar-word" aria-hidden>KUIX</span>
-          </a>
-          {nav.length > 0 && (
-            <nav className="bar-nav" aria-label="Pages">
-              {nav.map((l) => (
-                <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
-                  {l.label}
-                </a>
-              ))}
-            </nav>
-          )}
+          {/* As on kuix-wf2: the logo and the links share one frosted pill
+              on the left; the button sits apart on the right. */}
+          <div className="bar-pill">
+            <a href="/" className="bar-mark bar-start" aria-label="KUIX, home">
+              <Mark size={26} label="KUIX" />
+              <span className="bar-word" aria-hidden>KUIX</span>
+            </a>
+            {nav.length > 0 && (
+              <nav className="bar-nav" aria-label="Pages">
+                {nav.map((l) => (
+                  <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </div>
           <div className="bar-end-cta">
             {cta &&
-              (cta.href ? <Cta href={cta.href}>{cta.label}</Cta> : <Cta onClick={cta.onClick}>{cta.label}</Cta>)}
+              (cta.href ? <Cta href={cta.href} icon="chat">{cta.label}</Cta> : <Cta onClick={cta.onClick} icon="chat">{cta.label}</Cta>)}
           </div>
           <button ref={menuBtn} type="button" className="bar-menu-btn" aria-expanded={menu} aria-controls="bar-menu" aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)}>
             <span aria-hidden />

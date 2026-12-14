@@ -45,7 +45,7 @@ export function Mark({
   size = 24,
   finish = "fold",
   bg = "#f2f1ec",
-  ink = "#23261a",
+  ink = "#141510",
   frame = 0,
   morph = false,
   period = 7,

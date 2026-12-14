@@ -15,7 +15,7 @@
   --paper-500: #6f6b59;
   --paper-600: #4d4b3e;
   --panel: #f9f9f7; /* cards and panels (Grey 100) */
-  --ink: #23261a; /* text, primary buttons, active states */
+  --ink: #141510; /* text, primary buttons, active states */
   --accent: var(--ink); /* the lead of a headline */
   /* Grey: one cool scale, six steps (design system) */
   --white: #ffffff;
@@ -36,9 +36,9 @@
   --soft: var(--grey-600); /* body copy that is not the lead */
   --muted: var(--grey-500); /* secondary headline text, placeholders */
   --meta: var(--grey-600); /* meta lines */
-  --line: rgba(35, 38, 26, 0.14); /* every hairline and outline */
-  --hover: rgba(35, 38, 26, 0.04); /* row and list hover */
-  --ink-rgb: 35, 38, 26;
+  --line: rgba(20, 21, 16, 0.14); /* every hairline and outline */
+  --hover: rgba(20, 21, 16, 0.04); /* row and list hover */
+  --ink-rgb: 20, 21, 16;
 
   /* Pastel tints: flat fills for chips, notes, tiles and placeholder
      pictures. Never for text. */

@@ -88,7 +88,7 @@ export function GooFilter() {
         <feMorphology in="g" operator="dilate" radius="4" result="d1" />
         <feMorphology in="g" operator="dilate" radius="6" result="d2" />
         <feComposite in="d2" in2="d1" operator="out" result="ring" />
-        <feFlood floodColor="#23261a" result="ink" />
+        <feFlood floodColor="#141510" result="ink" />
         <feComposite in="ink" in2="ring" operator="in" result="inkring" />
         <feMerge>
           <feMergeNode in="inkring" />

@@ -3,11 +3,9 @@
 // slowly turning sphere. Nothing shows until the section is well into view;
 // then the pictures set off one after another from the middle, far back, and
 // fade out to their places as the sphere starts to turn. Drag to spin it.
-// Near pictures are larger and on top, far ones smaller and fainter. The
-// studio leads are photos; the rest are tinted tiles with the mark until the
-// office photos arrive.
+// Near pictures are larger and on top, far ones smaller and fainter. Until
+// the office photos arrive, each picture is a plain colour block.
 import { useEffect, useRef } from "react";
-import { Mark } from "../brand/Mark";
 import { reducedMotion, Rv, T, vars } from "../motion/reveal";
 import { Title } from "../motion/Title";
 import { Cta } from "../ui/Cta";
@@ -21,8 +19,7 @@ const CAMERA = 3.2;
 const FLY_T = 1.7;
 const EACH_T = 0.1;
 const SPIN_T = 2.6;
-const tints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)", "var(--ruby-300)", "var(--green-100)"];
-const tintHex = ["#b9e690", "#93e3d8", "#fec561", "#ffa988", "#e2fada"];
+const tints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)", "var(--ruby-300)", "var(--green-500)", "var(--blue-500)", "var(--orange-500)", "var(--ruby-500)"];
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
 const mix = (a: V, b: V, t: number): V => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -157,15 +154,8 @@ export function CultureSphere({ label, title, text, cta, people, moments }: { la
     };
   }, []);
 
-  // Photos of the leads spread among the tiles.
-  let pi = 0;
-  let mi = 0;
-  const tiles = Array.from({ length: COUNT }, (_, i) =>
-    i % 3 === 0 && pi < people.length ? { kind: "person" as const, p: people[pi++] } : { kind: "moment" as const, m: moments[mi % moments.length], n: mi++ },
-  );
-
   return (
-    <section className="cult" id="studio" data-bg="white">
+    <section className="cult" id="studio" data-bg="paper">
       <div className="wrap">
         <div className="split-head">
           <div className="split-head-title">
@@ -176,7 +166,7 @@ export function CultureSphere({ label, title, text, cta, people, moments }: { la
         </div>
       </div>
       <div ref={stage} className="sphere" aria-label="Pictures of studio life, drag to turn">
-        {tiles.map((t, i) => (
+        {RATIOS.map((_, i) => (
           <div
             key={i}
             ref={(c) => {
@@ -184,17 +174,7 @@ export function CultureSphere({ label, title, text, cta, people, moments }: { la
             }}
             className="sphere-card"
           >
-            <figure className="sphere-pic" style={vars({ "--ar": RATIOS[i], "--bg": t.kind === "person" ? t.p.bg : tints[t.n % tints.length] })}>
-              {t.kind === "person" ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={t.p.img} alt={`${t.p.name}, ${t.p.role}`} draggable={false} />
-              ) : (
-                <span className="sphere-mark">
-                  <Mark size={48} bg={tintHex[t.n % tintHex.length]} morph period={9} phase={t.n * 1.3} />
-                </span>
-              )}
-              <figcaption className="meta">{t.kind === "person" ? t.p.name : t.m}</figcaption>
-            </figure>
+            <span className="sphere-pic" style={vars({ "--ar": RATIOS[i], "--bg": tints[i % tints.length] })} />
           </div>
         ))}
       </div>

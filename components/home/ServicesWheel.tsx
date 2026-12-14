@@ -193,10 +193,7 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
                 <span className="wheel-icon">
                   <ServiceIcon name={s.icon} />
                 </span>
-                <h3 className="wheel-title">
-                  <span className="meta">({String(i + 1).padStart(2, "0")})</span>
-                  {s.title}
-                </h3>
+                <h3 className="wheel-title">{s.title}</h3>
                 <p className="body">{s.body}</p>
               </li>
             ))}

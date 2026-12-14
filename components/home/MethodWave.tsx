@@ -3,7 +3,7 @@
 // finds its shape. It fades in faint and shaky as the section arrives;
 // scrolling on runs the green ink from left to right, the inked part settling
 // into a clean wave through four points, one per step, and each step fades in
-// as the ink reaches it. Phones and reduced motion get the settled line and
+// as the ink reaches it. By the end of the hold the line is straight. Phones and reduced motion get the settled line and
 // the steps as a list, with no hold.
 import { useEffect, useRef } from "react";
 import { MethodIcon } from "../brand/icons";
@@ -64,12 +64,12 @@ export function MethodWave({ label, title, text, steps }: { label: string; title
       const amp = h * 0.24;
       const draw = smooth(0.3, 0.95, enter);
       // The ink starts as the screen pins and reaches the far edge at two
-      // thirds of the hold; the shake settles out behind it.
+      // thirds of the hold; over the last stretch the line straightens out.
       const load = clamp(p / 0.66) * 1.14;
       const settle = smooth(0.7, 1, p);
 
       const ax = ANCHORS.map((a) => a.x * w);
-      const ay = ANCHORS.map((a) => base + a.y * amp * (1 - settle * 0.35));
+      const ay = ANCHORS.map((a) => base + a.y * amp * (1 - settle));
       const clean = (x: number) => {
         if (x <= ax[0]) return ay[0];
         if (x >= ax[3]) return ay[3];
@@ -152,10 +152,7 @@ export function MethodWave({ label, title, text, steps }: { label: string; title
               <span className="wave-dot" aria-hidden />
               <div className="wave-text">
                 <MethodIcon name={s.key} />
-                <h3 className="title">
-                  <span className="meta">({String(k + 1).padStart(2, "0")})</span>
-                  {s.title}
-                </h3>
+                <h3 className="title">{s.title}</h3>
                 <p className="body-s">{s.body}</p>
               </div>
             </div>
@@ -164,8 +161,7 @@ export function MethodWave({ label, title, text, steps }: { label: string; title
         <ol className="wave-list wrap">
           {steps.map((s, k) => (
             <li key={s.key}>
-              <span className="meta">{String(k + 1).padStart(2, "0")}</span>
-              <span className="title">{s.title}</span>
+                <span className="title">{s.title}</span>
               <span className="body-s">{s.body}</span>
             </li>
           ))}

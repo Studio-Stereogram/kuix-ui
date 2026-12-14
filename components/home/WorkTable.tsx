@@ -2,7 +2,7 @@
 // Selected work, as the table from kuix-wf2: client, platform, sector, status
 // and year, one project per row, with the All / Active / Delivered filter on
 // top and a link to every case study under it. Rows fade in one after another.
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Rv, T } from "../motion/reveal";
 import { Cta } from "../ui/Cta";
 import { Title } from "../motion/Title";
@@ -13,6 +13,16 @@ export function WorkTable({ label, title, text, cta, status, items }: { label: s
   const [filter, setFilter] = useState<"all" | "active" | "done">("all");
   const shown = items.filter((w) => filter === "all" || w.status === filter);
   const count = (s: "active" | "done") => items.filter((w) => w.status === s).length;
+  // A label that follows the pointer over the rows: "View the project".
+  const tag = useRef<HTMLSpanElement>(null);
+  const follow = (e: React.PointerEvent<HTMLDivElement>) => {
+    const t = tag.current;
+    if (!t || e.pointerType !== "mouse") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const onRow = (e.target as HTMLElement).closest(".wt-row:not(.wt-head)");
+    t.style.transform = `translate3d(${e.clientX - box.left}px, ${e.clientY - box.top}px, 0)`;
+    t.toggleAttribute("data-on", !!onRow);
+  };
 
   return (
     <section className="worktable" id="work" data-bg="paper">
@@ -32,7 +42,10 @@ export function WorkTable({ label, title, text, cta, status, items }: { label: s
             </button>
           ))}
         </Rv>
-        <div className="wt" role="table" aria-label="Projects">
+        <div className="wt" role="table" aria-label="Projects" onPointerMove={follow} onPointerLeave={() => tag.current?.removeAttribute("data-on")}>
+          <span ref={tag} className="wt-follow" aria-hidden>
+            <span>View the project</span>
+          </span>
           <div className="wt-row wt-head meta" role="row">
             <span role="columnheader">Client</span>
             <span role="columnheader">Platform</span>

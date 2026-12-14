@@ -33,6 +33,18 @@ export function Shell({
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
+  // The footer rises over the page: main holds still once its foot reaches
+  // the bottom of the screen (sticky, with a top that is its height above it).
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const m = mainRef.current;
+    if (!m) return;
+    const set = () => m.style.setProperty("--main-h", `${m.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(m);
+    return () => ro.disconnect();
+  }, []);
   // The page tone: as in kuix-wf2 the whole page crossfades between its two
   // colours as sections pass, here paper and white. The section under the
   // middle of the screen decides; the bar and the page share the colour.
@@ -106,7 +118,6 @@ export function Shell({
           <div className="bar-pill">
             <a href="/" className="bar-mark bar-start" aria-label="KUIX, home">
               <Mark size={26} label="KUIX" />
-              <span className="bar-word" aria-hidden>KUIX</span>
             </a>
             {nav.length > 0 && (
               <nav className="bar-nav" aria-label="Pages">
@@ -143,7 +154,7 @@ export function Shell({
           </div>
         </div>
 
-        <main style={{ position: "relative" }}>{children}</main>
+        <main ref={mainRef} style={{ position: "relative" }}>{children}</main>
 
         {footer?.full ? <FullFooter nav={nav} footer={footer} full={footer.full} /> : (
         <footer className="foot">

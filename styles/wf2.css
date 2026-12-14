@@ -236,3 +236,66 @@ main > .backdrop { --backdrop-h: 100svh; }
 .prompt-text { padding-left: 10px; }
 .prompt-foot { padding-right: 0; }
 @media (max-width: 700px) { .prompt-text { padding: 6px 6px 0; } }
+
+/* Round 7 */
+/* Secondary: grey, flat (no outline, no gradient) */
+.cta-soft { --fill: var(--grey-300); --edge: transparent; }
+.cta-soft:hover { --fill: var(--grey-400); --edge: transparent; }
+.cta-soft:active { --fill: var(--grey-400); --edge: transparent; }
+.cta-soft:disabled { --fill: var(--grey-200); --edge: transparent; color: var(--grey-500); }
+/* Tabs: flat fills, no gradient */
+.tab { background: var(--grey-300); }
+.tab:hover { background: var(--grey-400); }
+.tab[aria-pressed="true"], .tab[aria-pressed="true"]:hover { background: var(--ink); }
+
+/* Nav: no wordmark; links start 96px from the logo; the logo and the
+   button line up with the page content (the pill's inner padding sits
+   outside the content edge) */
+.bar-3 { grid-template-columns: auto minmax(0, 1fr); column-gap: 0; }
+.bar-pill { gap: 96px; margin-left: calc(var(--s3) * -1); }
+@media (max-width: 900px) {
+  .bar-3 { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar-pill { margin-left: 0; }
+}
+
+/* Hero prompt: even space around the ghost .md button */
+.prompt-foot { gap: var(--s2); }
+.cta-s.cta-ghost .cta-label { padding: 0 10px; }
+.prompt .cta-ghost { margin-right: 2px; }
+
+/* Selected work: DS Meta on the head, Regular cells, Medium client */
+.wt-row { font-weight: var(--w-regular); }
+.wt-head, .wt-head span { font-size: var(--t-meta); line-height: var(--l-meta); letter-spacing: var(--track-meta); text-transform: uppercase; font-weight: var(--w-regular); color: var(--meta); }
+.wt-client { font-weight: var(--w-caption); }
+/* Hover: the row turns ink, with a label that follows the pointer */
+.wt { position: relative; }
+.wt-row:not(.wt-head) { cursor: none; transition: background-color var(--d-hover) var(--ease-fade), color var(--d-hover) var(--ease-fade), opacity var(--d-wipe) var(--ease-fade), transform var(--d-wipe) var(--expo); }
+.wt-row:not(.wt-head):hover { background: var(--ink); color: rgba(242, 241, 236, 0.72); }
+.wt-row:not(.wt-head):hover .wt-client { color: var(--paper); }
+.wt-row:not(.wt-head):hover .wt-status { color: var(--paper); box-shadow: inset 0 0 0 1px rgba(242, 241, 236, 0.24); }
+.wt-row:not(.wt-head):hover .wt-status[data-status="active"] { color: var(--ink); box-shadow: none; }
+.wt-follow { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
+.wt-follow > span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--r-pill); background: linear-gradient(115deg, var(--green-300) 0%, var(--green-500) 100%); color: var(--ink); font-size: var(--t-caption); line-height: var(--l-caption); font-weight: var(--w-caption); white-space: nowrap; transform: translate(14px, -50%) scale(0.6); opacity: 0; transition: opacity 0.25s var(--ease-fade), transform 0.35s var(--expo); }
+.wt-follow[data-on] > span { opacity: 1; transform: translate(14px, -50%) scale(1); }
+@media (hover: none) { .wt-follow { display: none; } .wt-row:not(.wt-head) { cursor: default; } }
+
+/* Industries: a button under the cards */
+.arc { grid-template-rows: auto minmax(0, 1fr) auto; padding-bottom: var(--s7); }
+.arc-foot { display: flex; justify-content: center; padding-top: var(--s5); position: relative; z-index: 3; }
+
+/* Get in touch: content lines up with the page (the box is gone) */
+.close-screen { padding-left: 0; padding-right: 0; }
+
+/* Footer: the page holds still at its end and the footer rises over it,
+   rounded on top; the page behind dims as it comes */
+main { position: sticky !important; top: calc(100svh - var(--main-h, 100%)); z-index: 0; }
+.foot-full { z-index: 2; background: var(--paper); border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: 0 -24px 60px -36px rgba(20, 21, 16, 0.35); }
+.page { timeline-scope: --foot; }
+main::after { content: ""; position: absolute; inset: 0; z-index: 50; background: var(--ink); opacity: 0; pointer-events: none; }
+@supports (animation-timeline: view()) {
+  .foot-full { view-timeline: --foot block; animation: foot-rise linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
+  main::after { animation: foot-dim linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
+  @keyframes foot-rise { from { border-radius: 48px 48px 0 0; } to { border-radius: var(--r-l) var(--r-l) 0 0; } }
+  @keyframes foot-dim { from { opacity: 0; } to { opacity: 0.3; } }
+}
+@media (prefers-reduced-motion: reduce) { .foot-full, main::after { animation: none; } }

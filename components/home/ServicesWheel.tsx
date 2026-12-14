@@ -54,7 +54,6 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
     let raf = 0;
     let last = performance.now();
     let sized = false;
-    let opened = reduced;
 
     const measure = () => {
       if (narrow.matches) {
@@ -150,16 +149,13 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
           s = Math.round(target);
         } else {
           s += (target - s) * (1 - Math.exp(-dt * 7));
-          // The wheel opens on its own, quickly, as soon as the section is
-          // well in view (not tied to the scroll), and then stays open.
-          if (!opened && r.top < vh * 0.6) opened = true;
-          if (opened) {
-            ring = clamp01(ring + dt / 0.45);
-            if (ring > 0.6) show = clamp01(show + dt / 0.5);
-          }
+          // The wheel fades in with the scroll as the section arrives: the
+          // mirror of how it fades out with the scroll as it leaves.
+          ring = 1;
+          show = smooth(vh * 0.5, vh * 0.95, vh - r.top);
         }
         draw();
-        if (svg.current) svg.current.style.opacity = reduced ? "" : smooth(vh * 0.5, vh * 0.95, r.bottom).toFixed(3);
+        if (svg.current) svg.current.style.opacity = reduced ? "" : Math.min(smooth(vh * 0.5, vh * 0.95, vh - r.top), smooth(vh * 0.5, vh * 0.95, r.bottom)).toFixed(3);
       }
       raf = requestAnimationFrame(loop);
     };

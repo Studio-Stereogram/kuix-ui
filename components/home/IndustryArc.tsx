@@ -10,6 +10,7 @@
 import { useEffect, useRef } from "react";
 import { reducedMotion, T, vars } from "../motion/reveal";
 import { Title } from "../motion/Title";
+import { Cta } from "../ui/Cta";
 
 type Item = { name: string; icon: string; count: number; body: string };
 
@@ -273,6 +274,9 @@ export function IndustryArc({ label, title, text, items }: { label: string; titl
             </div>
           );
         })}
+      </div>
+      <div className="arc-foot">
+        <Cta href="/#industries" soft>See industries</Cta>
       </div>
     </section>
   );

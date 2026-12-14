@@ -286,16 +286,19 @@ main > .backdrop { --backdrop-h: 100svh; }
 /* Get in touch: content lines up with the page (the box is gone) */
 .close-screen { padding-left: 0; padding-right: 0; }
 
-/* Footer: the page holds still at its end and the footer rises over it,
-   rounded on top; the page behind dims as it comes */
-main { position: sticky !important; top: calc(100svh - var(--main-h, 100%)); z-index: 0; }
-.foot-full { z-index: 2; background: var(--paper); border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: 0 -24px 60px -36px rgba(20, 21, 16, 0.35); }
-.page { timeline-scope: --foot; }
-main::after { content: ""; position: absolute; inset: 0; z-index: 50; background: var(--ink); opacity: 0; pointer-events: none; }
+/* Footer: revealed from under the content. It holds still at the bottom of
+   the screen, behind the page, and the page scrolls up off it. No radius,
+   no shadow. As it is uncovered its dimming fades. */
+main { position: relative; z-index: 1; background-color: var(--paper); transition: background-color var(--d-tone) var(--ease-fade); }
+html[data-tone="white"] main { background-color: var(--white); }
+html[data-tone="ink"] main { background-color: var(--ink); }
+.foot-full { position: relative; z-index: 0; background: var(--paper); }
+.foot-full[data-pin] { position: sticky; bottom: 0; }
+.foot-full::after { content: ""; position: absolute; inset: 0; z-index: 5; background: var(--ink); opacity: 0; pointer-events: none; }
+.page { timeline-scope: --main; }
 @supports (animation-timeline: view()) {
-  .foot-full { view-timeline: --foot block; animation: foot-rise linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
-  main::after { animation: foot-dim linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
-  @keyframes foot-rise { from { border-radius: 48px 48px 0 0; } to { border-radius: var(--r-l) var(--r-l) 0 0; } }
-  @keyframes foot-dim { from { opacity: 0; } to { opacity: 0.3; } }
+  main { view-timeline: --main block; }
+  .foot-full::after { animation: foot-undim linear both; animation-timeline: --main; animation-range: exit 0% exit 100%; }
+  @keyframes foot-undim { from { opacity: 0.22; } to { opacity: 0; } }
 }
-@media (prefers-reduced-motion: reduce) { .foot-full, main::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .foot-full::after { animation: none; } }

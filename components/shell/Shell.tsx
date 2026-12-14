@@ -33,17 +33,30 @@ export function Shell({
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
-  // The footer rises over the page: main holds still once its foot reaches
-  // the bottom of the screen (sticky, with a top that is its height above it).
+  // The footer is revealed from under the page: it is pinned behind the page
+  // (sticky) only once the page's foot is within a screen of the bottom, so
+  // its 3D backdrop is not rendering behind the page the rest of the time.
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const m = mainRef.current;
-    if (!m) return;
-    const set = () => m.style.setProperty("--main-h", `${m.offsetHeight}px`);
-    set();
-    const ro = new ResizeObserver(set);
-    ro.observe(m);
-    return () => ro.disconnect();
+    const f = document.querySelector<HTMLElement>(".foot-full");
+    if (!m || !f) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      f.toggleAttribute("data-pin", m.getBoundingClientRect().bottom < window.innerHeight * 2);
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      cancelAnimationFrame(raf);
+    };
   }, []);
   // The page tone: as in kuix-wf2 the whole page crossfades between its two
   // colours as sections pass, here paper and white. The section under the

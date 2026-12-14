@@ -2,9 +2,8 @@
    motion primitives everything else is made of (text lines that rise out of
    their own boxes, and surfaces that are wiped open).
 
-   Motion rules. Text never fades: every line is clipped by its own box and
-   slides up into it. Panels, pictures and icons are uncovered by a wipe;
-   hairlines draw across. One curve (expo out) for all of it. Scrolling is
+   Motion rules. Text and surfaces arrive by fading in and settling a few
+   pixels; nothing is masked, skewed or blurred. Hairlines draw across. Scrolling is
    the browser's own. Nothing changes height unless the reader opens
    something. */
 *,
@@ -46,22 +45,20 @@ img { display: block; max-width: 100%; }
 .lead { color: var(--ink); font-weight: var(--w-regular); }
 .row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 
-/* ---- Text: lines rising out of their own boxes (see components/motion) ---- */
+/* ---- Text: lines that fade in, one after the other (see components/motion) ----
+   No masks, no skew, no blur: each line crossfades up from 10px below. */
 .t { display: block; }
 .t:not([data-lines]) { visibility: hidden; }
-/* The 0.14em lets descenders show without changing the line's height. */
-.ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
-.ln-i { display: block; transform: translateY(112%); transition: transform var(--d-line) var(--expo); transition-delay: calc(var(--d, 0s) + var(--l, 0) * var(--d-stagger)); will-change: transform; }
-.t[data-in] .ln-i { transform: none; }
+.ln { display: block; }
+.ln-i { display: block; opacity: 0; transform: translateY(10px); transition: opacity var(--d-line) var(--ease-fade), transform var(--d-line) var(--expo); transition-delay: calc(var(--d, 0s) + var(--l, 0) * var(--d-stagger)); }
+.t[data-in] .ln-i { opacity: 1; transform: none; }
 
-/* ---- Surfaces: wipes and drawn hairlines ---- */
+/* ---- Surfaces: they fade in and settle; hairlines draw across ---- */
 .rv { transition-delay: var(--d, 0s); }
-.rv-wipe { clip-path: inset(0 0 100% 0 round var(--r)); transition: clip-path var(--d-wipe) var(--expo) var(--d, 0s); }
-.rv-wipe[data-in] { clip-path: inset(0 0 0 0 round var(--r)); }
-.rv-wipe-x { clip-path: inset(0 100% 0 0); transition: clip-path var(--d-rule) var(--expo) var(--d, 0s); }
-.rv-wipe-x[data-in] { clip-path: inset(0 0 0 0); }
-.rv-pop { clip-path: inset(0 0 100% 0); transform: translateY(8px); transition: clip-path var(--d-pop) var(--expo) var(--d, 0s), transform var(--d-pop) var(--expo) var(--d, 0s); }
-.rv-pop[data-in] { clip-path: inset(-4px); transform: none; }
+.rv-wipe, .rv-wipe-x, .rv-pop { opacity: 0; transform: translateY(16px); transition: opacity var(--d-wipe) var(--ease-fade) var(--d, 0s), transform var(--d-wipe) var(--expo) var(--d, 0s); }
+.rv-wipe-x { transform: none; }
+.rv-pop { transform: translateY(8px); transition-duration: var(--d-pop); }
+.rv-wipe[data-in], .rv-wipe-x[data-in], .rv-pop[data-in] { opacity: 1; transform: none; }
 .rule { display: block; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--d-rule) var(--expo) var(--d, 0s); }
 .rule[data-in] { transform: none; }
 
@@ -69,4 +66,5 @@ img { display: block; max-width: 100%; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .ln-i, .av, .rule, .rv-pop { transform: none; }
   .rv-wipe, .rv-wipe-x, .rv-pop, .note, .fold-mark path, .hero-mark { clip-path: none; }
+  .ln-i, .rv-wipe, .rv-wipe-x, .rv-pop { opacity: 1; }
 }

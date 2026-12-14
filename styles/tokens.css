@@ -94,9 +94,11 @@
 
   /* ---- Motion: one curve ---- */
   --expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --d-line: 1.1s;   /* text lines rising */
+  --ease-fade: cubic-bezier(0.33, 1, 0.68, 1); /* fades and crossfades */
+  --d-tone: 0.9s;   /* the page crossfading between paper and white */
+  --d-line: 0.9s;   /* text lines rising */
   --d-stagger: 70ms;/* between lines */
-  --d-wipe: 1.2s;   /* panels and pictures uncovered */
+  --d-wipe: 1s;   /* panels and pictures uncovered */
   --d-rule: 1.4s;   /* hairlines drawing across */
   --d-pop: 0.9s;    /* small groups (button rows, tags) */
   --d-hover: 0.4s;  /* colour and border changes */

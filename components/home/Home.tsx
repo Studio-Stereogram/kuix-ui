@@ -4,31 +4,21 @@
 // visual language. One backdrop (the opening), sections on hairlines, panels
 // on an 8px grid, and a centred close with the brief.
 import { useEffect, useState } from "react";
-import { contact, footer, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
-import { Mark } from "../brand/Mark";
-import { IndustryIcon, ServiceIcon } from "../brand/icons";
+import { contact, culture, footer, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
 import { Picture } from "../media/Picture";
 import { Counter, Rv, T, vars } from "../motion/reveal";
 import { Shell } from "../shell/Shell";
 import { Backdrop } from "../splats/Backdrop";
-import { Cta } from "../ui/Cta";
 import { ContactCard } from "./ContactCard";
 import { HeroPrompt } from "./HeroPrompt";
 import { Chat } from "./Chat";
 import { Marquee } from "./Marquee";
 import { MethodWave } from "./MethodWave";
-import { WorkRail } from "./WorkRail";
+import { ServicesArc } from "./ServicesArc";
+import { WorkTable } from "./WorkTable";
+import { IndustryRail } from "./IndustryRail";
+import { CultureCollage } from "./CultureCollage";
 
-// Tints cycle in the language's order when several sit side by side.
-const tints = ["var(--mist)", "var(--sand)", "var(--sage)", "var(--apricot)", "var(--lilac)"];
-// The service blocks: one colour from each 3D palette, warm to cool.
-// A cool scale through the green and blue palettes of the 3D forms; the last is dark, so it takes paper text.
-// Four blocks, one 500 from each form palette (design system).
-const stageTints = ["var(--blue-500)", "var(--ruby-500)", "var(--orange-500)", "var(--green-500)"];
-// The icon frame: one step darker in the same palette.
-const stageLines = ["var(--blue-700)", "var(--ruby-700)", "var(--orange-700)", "var(--green-700)"];
-// The icon itself: the lightest step of the same palette.
-const stageIcons = ["var(--blue-100)", "var(--ruby-100)", "var(--orange-100)", "var(--green-100)"];
 // The impact numbers: the 300 of three form palettes, ink on top.
 const statTints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)"];
 
@@ -55,24 +45,24 @@ function ChatStack({ chats }: { chats: (typeof voices)["chats"] }) {
   );
 }
 
-const tintHex = ["#d0d9e1", "#e7dfcb", "#cdd6ae", "#f1cba6", "#dad0f3"];
-
+// The section head from kuix-wf2: the label and the title on the left, a
+// short line of copy on the right.
 function Head({ label, title, text }: { label: string; title: string; text?: string }) {
   return (
-    <div className="section-head">
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <div className="split-head">
+      <div className="split-head-title">
         <T text={label} className="eyebrow" />
-        <T as="h2" text={title} className="display" delay={0.05} />
+        <T as="h2" text={title} className="display display-s" delay={0.05} />
       </div>
       {text && <T as="p" text={text} className="body" delay={0.15} />}
     </div>
   );
 }
 
+// Section numbers as on kuix-wf2, counted without its second section.
+const num = (n: number, label: string) => `(${String(n).padStart(2, "0")}) ${label}`;
+
 export function Home() {
-  const [filter, setFilter] = useState<"all" | "active" | "done">("all");
-  const shown = work.items.filter((w) => filter === "all" || w.status === filter);
-  const count = (s: "active" | "done") => work.items.filter((w) => w.status === s).length;
 
   return (
     <Shell
@@ -109,129 +99,26 @@ export function Home() {
       </div>
       </div>
 
-      {/* Method: the line that finds its shape, on a short hold */}
-      <MethodWave label={method.label} title={method.title} steps={method.steps} />
+      {/* 02 How we work: the wave, drawn once as it comes on screen */}
+      <MethodWave label={num(2, method.label)} title={method.title} text={method.text} steps={method.steps} />
 
-      {/* Services: four cards */}
-      <div className="band" data-bg="white" id="services">
-        <div className="wrap">
-          <section className="section screen services-screen">
-            <Head label={services.label} title={services.title} />
-            {/* Four colour blocks, edge to edge, no radius: a scale through the
-                palettes of the 3D forms, warm to cool. */}
-            <div className="stages">
-              {services.items.map((s, n) => (
-                <Rv key={s.title} as="article" className="stage" style={vars({ "--bg": stageTints[n % stageTints.length], "--edge": stageLines[n % stageLines.length], "--icon": stageIcons[n % stageIcons.length] })} delay={n * 0.07}>
-                  <span className="stage-icon">
-                    <ServiceIcon name={s.icon} />
-                  </span>
-                  <div className="stage-foot">
-                    <T as="h3" text={s.title} className="stage-title" delay={0.15 + n * 0.07} />
-                    <T as="p" text={s.body} className="body-s" delay={0.2 + n * 0.07} />
-                  </div>
-                </Rv>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
+      {/* 03 Services: the heading on the left, the four stages along an arc */}
+      <ServicesArc label={num(3, services.label)} title={services.title} text={services.text} cta={services.cta} items={services.items} />
 
-      {/* Work: the heading and the filter on top, the project cards in a sideways rail under them */}
-      <div className="band" data-bg="white" id="work">
-        <section className="section screen work-screen">
-          <div className="wrap">
-            <div className="work-head">
-              <T text={work.label} className="eyebrow" />
-              <T as="h2" text={work.title} className="display display-s" delay={0.05} />
-              <Rv kind="pop" className="tabs" role="group" aria-label="Filter projects" delay={0.2}>
-                {(["all", "active", "done"] as const).map((f) => (
-                  <button key={f} type="button" className="tab" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-                    {f === "all" ? "All" : work.status[f]}
-                    <span>{f === "all" ? work.items.length : count(f)}</span>
-                  </button>
-                ))}
-              </Rv>
-            </div>
-          </div>
-          <WorkRail items={shown} label="Projects" />
-        </section>
-      </div>
+      {/* 04 Selected work: the project table */}
+      <WorkTable label={num(4, work.label)} title={work.title} text={work.text} cta={work.cta} status={work.status} items={work.items} />
 
-      {/* Industries: the heading holds still on the left while the cards run past on the right */}
-      <div className="band" data-bg="paper" id="industries">
-        <div className="wrap">
-          <section className="section screen industries">
-            <div className="sticky industries-head">
-              <T text={industries.label} className="eyebrow" />
-              <T as="h2" text={industries.title} className="display display-s" delay={0.05} />
-              <T as="p" text={industries.text} className="body" delay={0.15} />
-            </div>
-            <div className="industry-list">
-              {industries.items.map((d, n) => (
-                <Rv key={d.name} as="article" className="panel industry" delay={(n % 2) * 0.07}>
-                  <span className="industry-icon">
-                    <IndustryIcon name={d.icon} />
-                  </span>
-                  <div className="industry-copy">
-                    <div className="industry-top">
-                      <T as="h3" text={d.name} className="title" delay={0.15} />
-                      <span className="meta">{d.count} projects</span>
-                    </div>
-                    <T as="p" text={d.body} className="body-s" delay={0.2} />
-                  </div>
-                </Rv>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
+      {/* 05 Industries: the card row, scrolled sideways by hand */}
+      <IndustryRail label={num(5, industries.label)} title={industries.title} text={industries.text} items={industries.items} />
 
-      {/* The studio: the leads, the values, and placeholder tiles for photos */}
-      <div className="band" data-bg="white" id="studio">
-        <div className="wrap">
-          <section className="section screen">
-            <Head label={studio.label} title={studio.title} />
-            <div className="grid grid-3 leads">
-              {studio.people.map((p, n) => (
-                <Rv key={p.name} className="panel lead-card" delay={n * 0.07}>
-                  <Picture src={p.img} bg={p.bg} size={52} halftone />
-                  <span style={{ display: "flex", flexDirection: "column" }}>
-                    <b className="body-s" style={{ color: "var(--ink)" }}>
-                      {p.name}
-                    </b>
-                    <span className="meta">{p.role}</span>
-                  </span>
-                </Rv>
-              ))}
-            </div>
-            <div className="grid grid-4" style={{ marginTop: 8 }}>
-              {studio.values.map((v, n) => (
-                <Rv key={v.title} className="panel card" delay={n * 0.07}>
-                  <span className="status meta">{String(n + 1).padStart(2, "0")}</span>
-                  <T as="h3" text={v.title} className="title" delay={0.15 + n * 0.07} />
-                  <T as="p" text={v.body} className="body-s" delay={0.2 + n * 0.07} />
-                </Rv>
-              ))}
-            </div>
-            <div className="grid grid-4 tiles" style={{ marginTop: 8 }}>
-              {studio.moments.map((m, n) => (
-                <Rv key={m} as="figure" className="photo" style={vars({ "--bg": tints[(n + 3) % 5] })} delay={n * 0.07}>
-                  <span className="pillar-mark">
-                    <Mark size={72} bg={tintHex[(n + 3) % 5]} morph period={9} phase={n * 1.3} />
-                  </span>
-                  <figcaption>{m}</figcaption>
-                </Rv>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
+      {/* 06 Culture: pictures around a short statement */}
+      <CultureCollage label={num(6, culture.label)} title={culture.title} text={culture.text} cta={culture.cta} people={studio.people} moments={studio.moments} />
 
       {/* What clients say: the threads behind two testimonials */}
-      <div className="band" data-bg="white" id="voices"><div className="voices-box">
+      <div className="band" data-bg="paper" id="voices"><div className="voices-box">
         <div className="wrap">
           <section className="section screen">
-            <Head label={voices.label} title={voices.title} />
+            <Head label={num(7, voices.label)} title={voices.title} text={voices.text} />
             {/* The impact bento: the client threads stacked on the left, the numbers beside them */}
             <div className="bento">
               <Rv className="bento-card bento-chat">
@@ -259,7 +146,7 @@ export function Home() {
         <div className="wrap">
           <section className="section close">
             <div className="close-head">
-              <T text={contact.label} className="eyebrow" />
+              <T text={num(8, contact.label)} className="eyebrow" />
               <T as="h2" text={contact.title} className="display close-title" delay={0.05} />
               <div className="close-who">
                 <div className="faces">

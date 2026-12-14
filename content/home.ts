@@ -64,6 +64,7 @@ export const services = {
   label: "Services",
   title: "[One team,] start to finish.",
   text: "Four stages, each with something you can hold at the end of it. You can stop after any of them.",
+  cta: "Explore our services",
   items: [
     { title: "Discovery", icon: "discovery", body: "We ask questions until the real problem is clear.", deliverables: ["Stakeholder workshops", "User research", "AI opportunity map", "Technical feasibility"] },
     { title: "Planning", icon: "planning", body: "Personas, journeys and scope in one buildable plan.", deliverables: ["Personas and journeys", "Feature scope", "Architecture", "Roadmap and estimates"] },
@@ -77,6 +78,7 @@ export const work = {
   label: "Selected work",
   title: "[On the board] right now.",
   text: "Three active, the rest delivered. The longest relationship is Northwind, since 2024.",
+  cta: "All case studies",
   status: { active: "Active", done: "Delivered" },
   items: [
     { client: "Halcyon", title: "Halcyon lending platform", platform: "Web platform", sector: "Fintech", status: "active", year: "2025–2026" },
@@ -123,6 +125,14 @@ export const studio = {
   moments: ["Friday demo day", "Offsite at Lake Balaton", "Pizza and a late deploy", "Retro, with snacks"],
 };
 
+// Culture: the statement in the middle of the picture gallery.
+export const culture = {
+  label: "Culture",
+  title: "[Eight of us,] plus specialists.",
+  text: "Designers, developers and problem-solvers who enjoy turning something complex into something simple.",
+  cta: "Meet the team",
+};
+
 // DRAFT: the numbers.
 export const impact = [
   { value: 60, suffix: "+", label: "Products shipped", note: "Since 2017" },
@@ -135,7 +145,7 @@ export type ChatMessage = { from: "us" | "them"; text: string };
 export const voices = {
   label: "What clients say",
   title: "[Our] impact.",
-  text: "The rounding was not allowed.",
+  text: "Two launches, two testimonials, and the messages that came before them. The rounding was not allowed.",
   chats: [
     {
       us: "Péter",

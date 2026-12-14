@@ -33,17 +33,20 @@ export function Shell({
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
-  // The bar takes the colour of the section under it (paper or white), with no rule.
+  // The page tone: as in kuix-wf2 the whole page crossfades between its two
+  // colours as sections pass, here paper and white. The section under the
+  // middle of the screen decides; the bar and the page share the colour.
   useEffect(() => {
     let raf = 0;
+    const html = document.documentElement;
+    const probe = (y: number) => {
+      const el = bar.current;
+      const hit = document.elementsFromPoint(window.innerWidth / 2, y).find((n) => (!el || (n !== el && !el.contains(n))) && (n as HTMLElement).closest("[data-bg]"));
+      return (hit as HTMLElement | undefined)?.closest<HTMLElement>("[data-bg]")?.dataset.bg ?? "paper";
+    };
     const check = () => {
       raf = 0;
-      const el = bar.current;
-      if (!el) return;
-      const y = el.getBoundingClientRect().bottom + 1;
-      const hit = document.elementsFromPoint(window.innerWidth / 2, y).find((n) => n !== el && !el.contains(n) && (n as HTMLElement).closest("[data-bg]"));
-      const bg = (hit as HTMLElement | undefined)?.closest<HTMLElement>("[data-bg]")?.dataset.bg ?? "paper";
-      el.dataset.bg = bg;
+      html.dataset.tone = probe(window.innerHeight * 0.5);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -55,6 +58,7 @@ export function Shell({
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
       cancelAnimationFrame(raf);
+      delete html.dataset.tone;
     };
   }, []);
   // The phone menu: Esc closes it and hands focus back; the page under it stays put.

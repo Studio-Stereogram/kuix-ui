@@ -4,6 +4,7 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/components.css";
 import "@/styles/home.css";
+import "@/styles/wf2.css";
 
 export const metadata: Metadata = {
   title: "KUIX",

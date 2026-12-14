@@ -14,10 +14,11 @@ import { HeroPrompt } from "./HeroPrompt";
 import { Chat } from "./Chat";
 import { Marquee } from "./Marquee";
 import { MethodWave } from "./MethodWave";
-import { ServicesArc } from "./ServicesArc";
+import { ServicesWheel } from "./ServicesWheel";
 import { WorkTable } from "./WorkTable";
-import { IndustryRail } from "./IndustryRail";
-import { CultureCollage } from "./CultureCollage";
+import { IndustryArc } from "./IndustryArc";
+import { CultureSphere } from "./CultureSphere";
+import { Title } from "../motion/Title";
 
 // The impact numbers: the 300 of three form palettes, ink on top.
 const statTints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)"];
@@ -52,7 +53,7 @@ function Head({ label, title, text }: { label: string; title: string; text?: str
     <div className="split-head">
       <div className="split-head-title">
         <T text={label} className="eyebrow" />
-        <T as="h2" text={title} className="display display-s" delay={0.05} />
+        <Title text={title} />
       </div>
       {text && <T as="p" text={text} className="body" delay={0.15} />}
     </div>
@@ -99,20 +100,20 @@ export function Home() {
       </div>
       </div>
 
-      {/* 02 How we work: the wave, drawn once as it comes on screen */}
+      {/* 02 How we work: the wave, inked by the scroll on a short hold */}
       <MethodWave label={num(2, method.label)} title={method.title} text={method.text} steps={method.steps} />
 
-      {/* 03 Services: the heading on the left, the four stages along an arc */}
-      <ServicesArc label={num(3, services.label)} title={services.title} text={services.text} cta={services.cta} items={services.items} />
+      {/* 03 Services: the wheel that turns with the scroll */}
+      <ServicesWheel label={num(3, services.label)} title={services.title} text={services.text} cta={services.cta} items={services.items} />
 
       {/* 04 Selected work: the project table */}
       <WorkTable label={num(4, work.label)} title={work.title} text={work.text} cta={work.cta} status={work.status} items={work.items} />
 
-      {/* 05 Industries: the card row, scrolled sideways by hand */}
-      <IndustryRail label={num(5, industries.label)} title={industries.title} text={industries.text} items={industries.items} />
+      {/* 05 Industries: the cards on an arc, dragged sideways */}
+      <IndustryArc label={num(5, industries.label)} title={industries.title} text={industries.text} items={industries.items} />
 
-      {/* 06 Culture: pictures around a short statement */}
-      <CultureCollage label={num(6, culture.label)} title={culture.title} text={culture.text} cta={culture.cta} people={studio.people} moments={studio.moments} />
+      {/* 06 Culture: pictures on a turning sphere */}
+      <CultureSphere label={num(6, culture.label)} title={culture.title} text={culture.text} cta={culture.cta} people={studio.people} moments={studio.moments} />
 
       {/* What clients say: the threads behind two testimonials */}
       <div className="band" data-bg="paper" id="voices"><div className="voices-box">
@@ -147,7 +148,7 @@ export function Home() {
           <section className="section close">
             <div className="close-head">
               <T text={num(8, contact.label)} className="eyebrow" />
-              <T as="h2" text={contact.title} className="display close-title" delay={0.05} />
+              <Title text={contact.title} className="close-title" />
               <div className="close-who">
                 <div className="faces">
                   {studio.people.map((p) => (

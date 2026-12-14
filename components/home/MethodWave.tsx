@@ -1,12 +1,14 @@
 "use client";
-// How we work, as the line from kuix-wf2: four steps along one wave that runs
-// edge to edge. Nothing is held while you scroll. When the section comes on
-// screen the faint line fades in, the green ink runs along it from left to
-// right (about two seconds) and each step fades in as the ink reaches it.
-// Phones and reduced motion get the settled line and the steps as a list.
+// How we work, as on kuix-wf2: the screen holds while you scroll and the line
+// finds its shape. It fades in faint and shaky as the section arrives;
+// scrolling on runs the green ink from left to right, the inked part settling
+// into a clean wave through four points, one per step, and each step fades in
+// as the ink reaches it. Phones and reduced motion get the settled line and
+// the steps as a list, with no hold.
 import { useEffect, useRef } from "react";
 import { MethodIcon } from "../brand/icons";
-import { clamp, reducedMotion, T, useSeen } from "../motion/reveal";
+import { clamp, reducedMotion, T } from "../motion/reveal";
+import { Title } from "../motion/Title";
 
 type Step = { key: string; title: string; body: string };
 
@@ -24,141 +26,151 @@ const ANCHORS = [
   { x: 0.87, y: -0.35 },
 ];
 const SAMPLES = 200;
-const RUN = 2.2; // seconds for the ink to cross
 
-export function MethodWave({ index, label, title, text, steps }: { index?: string; label: string; title: string; text?: string; steps: Step[] }) {
+export function MethodWave({ label, title, text, steps }: { label: string; title: string; text?: string; steps: Step[] }) {
+  const pin = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const line = useRef<SVGPathElement>(null);
   const faint = useRef<SVGPathElement>(null);
   const anchors = useRef<(HTMLDivElement | null)[]>([]);
-  const seen = useSeen(stage);
 
   useEffect(() => {
+    const reduced = reducedMotion();
     let raf = 0;
-    let t0 = 0;
     let last = "";
-    const frame = (now: number) => {
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      const el = pin.current;
       const st = stage.current;
       const path = line.current;
-      if (!st || !path || !svg.current) return;
-      if (!t0) t0 = now;
+      if (!el || !st || !path || !svg.current) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
       const w = st.clientWidth;
       const h = st.clientHeight;
-      const still = reducedMotion() || w < 800;
-      const time = still ? 99 : seen ? (now - t0) / 1000 : 0;
-      const draw = seen ? smooth(0, 0.9, time) : 0;
-      const load = smooth(0.3, 0.3 + RUN, time) * 1.14;
-      const key = `${w}|${h}|${draw.toFixed(4)}|${load.toFixed(4)}`;
-      if (key !== last) {
-        last = key;
-        svg.current.setAttribute("viewBox", `0 0 ${w} ${h}`);
-        const base = h * 0.5;
-        const amp = h * 0.22;
-        const ax = ANCHORS.map((a) => a.x * w);
-        const ay = ANCHORS.map((a) => base + a.y * amp);
-        const y = (x: number) => {
-          if (x <= ax[0]) return ay[0];
-          if (x >= ax[3]) return ay[3];
-          let k = 0;
-          while (x > ax[k + 1]) k++;
-          const u = (x - ax[k]) / (ax[k + 1] - ax[k]);
-          return ay[k] + ((ay[k + 1] - ay[k]) * (1 - Math.cos(Math.PI * u))) / 2;
-        };
-        let d = "";
-        let len = 0;
-        let inked = 0;
-        let px = 0;
-        let py = 0;
-        for (let i = 0; i <= SAMPLES; i++) {
-          const x = -4 + ((w + 8) * i) / SAMPLES;
-          const yy = y(x);
-          d += `${i ? "L" : "M"}${x.toFixed(1)} ${yy.toFixed(1)}`;
-          if (i) len += Math.hypot(x - px, yy - py);
-          if (x <= load * w) inked = len;
-          px = x;
-          py = yy;
-        }
-        path.setAttribute("d", d);
-        path.style.strokeDashoffset = String(1 - inked / Math.max(1, len));
-        if (faint.current) {
-          faint.current.setAttribute("d", d);
-          faint.current.style.opacity = String(draw);
-        }
-        anchors.current.forEach((a, k) => {
-          if (!a) return;
-          a.style.transform = `translate(${ax[k].toFixed(1)}px, ${ay[k].toFixed(1)}px)`;
-          a.toggleAttribute("data-up", ANCHORS[k].y < 0);
-          a.toggleAttribute("data-on", load >= ANCHORS[k].x + 0.01);
-        });
+      const still = reduced || w < 800;
+      // enter: 0 when the section's top shows at the foot of the screen, 1
+      // when it pins. p: progress through the hold.
+      const enter = still ? 1 : clamp((vh - r.top) / vh);
+      const p = still ? 0.7 : clamp(-r.top / Math.max(1, r.height - vh));
+      const key = `${w}|${h}|${enter.toFixed(4)}|${p.toFixed(4)}`;
+      if (key === last) return;
+      last = key;
+
+      svg.current.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const base = h * 0.5;
+      const amp = h * 0.24;
+      const draw = smooth(0.3, 0.95, enter);
+      // The ink starts as the screen pins and reaches the far edge at two
+      // thirds of the hold; the shake settles out behind it.
+      const load = clamp(p / 0.66) * 1.14;
+      const settle = smooth(0.7, 1, p);
+
+      const ax = ANCHORS.map((a) => a.x * w);
+      const ay = ANCHORS.map((a) => base + a.y * amp * (1 - settle * 0.35));
+      const clean = (x: number) => {
+        if (x <= ax[0]) return ay[0];
+        if (x >= ax[3]) return ay[3];
+        let k = 0;
+        while (x > ax[k + 1]) k++;
+        const t = (x - ax[k]) / (ax[k + 1] - ax[k]);
+        return ay[k] + ((ay[k + 1] - ay[k]) * (1 - Math.cos(Math.PI * t))) / 2;
+      };
+      const shake = (x: number) => {
+        const u = x / w;
+        return (
+          (Math.sin(u * 23 + 1.3) * 0.22 + Math.sin(u * 51 + 0.4) * 0.09 + Math.sin(u * 97 + 2.1) * 0.04 + Math.sin(u * 7 + 0.2) * 0.35) *
+          amp *
+          (1 - smooth(load + 0.1, load - 0.04, u))
+        );
+      };
+      let d = "";
+      let len = 0;
+      let inked = 0;
+      let px = 0;
+      let py = 0;
+      for (let i = 0; i <= SAMPLES; i++) {
+        const x = -4 + ((w + 8) * i) / SAMPLES;
+        const y = clean(x) + shake(x) * (still ? 0 : 1);
+        d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+        if (i) len += Math.hypot(x - px, y - py);
+        if (x <= load * w) inked = len;
+        px = x;
+        py = y;
       }
-      // Keep going only while the ink is still running.
-      if (seen && time < RUN + 0.6) raf = requestAnimationFrame(frame);
+      path.setAttribute("d", d);
+      path.style.strokeDashoffset = String(1 - Math.min(1, inked / Math.max(1, len)));
+      if (faint.current) {
+        faint.current.setAttribute("d", d);
+        faint.current.style.opacity = String(draw);
+      }
+      anchors.current.forEach((a, k) => {
+        if (!a) return;
+        a.style.transform = `translate(${ax[k].toFixed(1)}px, ${ay[k].toFixed(1)}px)`;
+        a.toggleAttribute("data-up", ANCHORS[k].y < 0);
+        a.toggleAttribute("data-on", load >= ANCHORS[k].x + 0.01);
+      });
     };
     raf = requestAnimationFrame(frame);
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(frame);
-    });
-    if (stage.current) ro.observe(stage.current);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-    };
-  }, [seen]);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
-    <section className="wave" id="method" data-bg="white">
-      <div className="wrap">
-        <div className="split-head">
-          <div className="split-head-title">
-            <T text={label} className="eyebrow" />
-            <T as="h2" text={title} className="display display-s" delay={0.05} />
-          </div>
-          {text && <T as="p" text={text} className="body" delay={0.15} />}
-        </div>
-      </div>
-      <div ref={stage} className="wave-stage" data-index={index}>
-        <svg ref={svg} className="wave-line" aria-hidden>
-          <path ref={faint} pathLength={1} className="wave-path wave-faint" />
-          <defs>
-            {/* The ink: the primary gradient of the design system, Green 300 to 500 */}
-            <linearGradient id="wave-ink" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="var(--green-300)" />
-              <stop offset="1" stopColor="var(--green-500)" />
-            </linearGradient>
-          </defs>
-          <path ref={line} pathLength={1} className="wave-path" stroke="url(#wave-ink)" />
-        </svg>
-        {steps.map((s, k) => (
-          <div
-            key={s.key}
-            ref={(el) => {
-              anchors.current[k] = el;
-            }}
-            className="wave-step"
-          >
-            <span className="wave-dot" aria-hidden />
-            <div className="wave-text">
-              <MethodIcon name={s.key} />
-              <h3 className="title">
-                <span className="meta">{String(k + 1).padStart(2, "0")}</span>
-                {s.title}
-              </h3>
-              <p className="body-s">{s.body}</p>
+    <div ref={pin} className="wave-pin" id="method" data-bg="white">
+      <section className="wave">
+        <div className="wrap">
+          <div className="split-head">
+            <div className="split-head-title">
+              <T text={label} className="eyebrow" />
+              <Title text={title} />
             </div>
+            {text && <T as="p" text={text} className="body" delay={0.15} />}
           </div>
-        ))}
-      </div>
-      <ol className="wave-list wrap">
-        {steps.map((s, k) => (
-          <li key={s.key}>
-            <span className="meta">{String(k + 1).padStart(2, "0")}</span>
-            <span className="title">{s.title}</span>
-            <span className="body-s">{s.body}</span>
-          </li>
-        ))}
-      </ol>
-    </section>
+        </div>
+        <div ref={stage} className="wave-stage">
+          <svg ref={svg} className="wave-line" aria-hidden>
+            <path ref={faint} pathLength={1} className="wave-path wave-faint" />
+            <defs>
+              {/* The ink: the primary gradient of the design system, Green 300 to 500 */}
+              <linearGradient id="wave-ink" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="var(--green-300)" />
+                <stop offset="1" stopColor="var(--green-500)" />
+              </linearGradient>
+            </defs>
+            <path ref={line} pathLength={1} className="wave-path" stroke="url(#wave-ink)" />
+          </svg>
+          {steps.map((s, k) => (
+            <div
+              key={s.key}
+              ref={(el) => {
+                anchors.current[k] = el;
+              }}
+              className="wave-step"
+            >
+              <span className="wave-dot" aria-hidden />
+              <div className="wave-text">
+                <MethodIcon name={s.key} />
+                <h3 className="title">
+                  <span className="meta">({String(k + 1).padStart(2, "0")})</span>
+                  {s.title}
+                </h3>
+                <p className="body-s">{s.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <ol className="wave-list wrap">
+          {steps.map((s, k) => (
+            <li key={s.key}>
+              <span className="meta">{String(k + 1).padStart(2, "0")}</span>
+              <span className="title">{s.title}</span>
+              <span className="body-s">{s.body}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
   );
 }

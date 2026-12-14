@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { Rv, T } from "../motion/reveal";
 import { Cta } from "../ui/Cta";
+import { Title } from "../motion/Title";
 
 type Item = { client: string; title: string; platform: string; sector: string; status: "active" | "done"; year: string };
 
@@ -19,7 +20,7 @@ export function WorkTable({ label, title, text, cta, status, items }: { label: s
         <div className="split-head">
           <div className="split-head-title">
             <T text={label} className="eyebrow" />
-            <T as="h2" text={title} className="display display-s" delay={0.05} />
+            <Title text={title} />
           </div>
           <T as="p" text={text} className="body" delay={0.15} />
         </div>

@@ -26,12 +26,17 @@ html[data-tone="white"] .bar-3[data-bg] { background-color: var(--white); }
 
 /* ---- Section titles (kuix-wf2): Allo, all caps, large and tight ----
    The lead in ink, the rest muted. Letters fade up one after another. */
-.caps-title { margin: 0; font-size: clamp(44px, calc(44px + 52 * (100vw - 390px) / 1050), 96px); line-height: 0.92; letter-spacing: -0.03em; font-weight: var(--w-regular); text-transform: uppercase; color: var(--muted); text-wrap: balance; }
+.caps-title { margin: 0; font-size: clamp(32px, calc(32px + 32 * (100vw - 390px) / 1050), 64px); line-height: 0.92; letter-spacing: -0.03em; font-weight: var(--w-regular); text-transform: uppercase; color: var(--muted); text-wrap: balance; }
 .caps-title .lead { color: var(--ink); font-weight: inherit; }
 .ct-w { display: inline-block; white-space: nowrap; }
 .ct-c { display: inline-block; opacity: 0; transform: translateY(0.18em); transition: opacity 0.7s var(--ease-fade), transform 0.9s var(--expo); transition-delay: calc(var(--d, 0s) + var(--i) * 18ms); }
 .caps-title[data-in] .ct-c { opacity: 1; transform: none; }
-.close-title.caps-title { font-size: clamp(48px, calc(48px + 56 * (100vw - 390px) / 1050), 104px); }
+.close-title.caps-title { font-size: clamp(36px, calc(36px + 36 * (100vw - 390px) / 1050), 72px); }
+.hero-title.caps-title { font-size: clamp(40px, calc(40px + 40 * (100vw - 390px) / 1050), 80px); max-width: none; text-align: center; }
+@media (min-width: 901px) {
+  .split-head-title { grid-column: 1 / span 8; }
+  .split-head > .body { grid-column: 9 / span 4; }
+}
 .split-head-title { gap: var(--s4); }
 
 /* ---- 02 How we work: the wave on a short hold, inked by the scroll ---- */
@@ -122,7 +127,7 @@ html[data-tone="white"] .bar-3[data-bg] { background-color: var(--white); }
 .arc-thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .arc-thread path { fill: none; stroke: var(--paper-400); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .arc-item { position: absolute; left: 0; top: 0; width: clamp(250px, 27vw, 400px); display: grid; gap: var(--s3); visibility: hidden; transform-origin: 50% 30%; will-change: transform; }
-.arc-card { position: relative; aspect-ratio: 5 / 4; max-height: 40svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: var(--s5); border-radius: var(--r); background: var(--bg); color: var(--ink); overflow: hidden; }
+.arc-card { position: relative; aspect-ratio: 5 / 4; max-height: 40svh; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s5); border-radius: var(--r); background: var(--bg); color: var(--ink); overflow: hidden; }
 /* Away from the middle a card fades into the page colour (it stays opaque, so the arc never shows through) */
 .arc-card::after { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: calc(1 - var(--fade, 1)); pointer-events: none; transition: background-color var(--d-tone) var(--ease-fade); }
 html[data-tone="white"] .arc-card::after { background: var(--white); }
@@ -147,7 +152,26 @@ html[data-tone="white"] .arc-card::after { background: var(--white); }
 .sphere-pic figcaption { margin-top: var(--s2); color: var(--meta); }
 .cult-more { display: flex; justify-content: center; margin-top: var(--s5); position: relative; z-index: 120; }
 
-/* ---- 07 Impact ---- */
+/* ---- 07 Impact: the thread fits its card, nothing faded or cut ---- */
+.bento { height: auto; min-height: clamp(440px, calc(100svh - var(--bar) - 300px), 680px); }
+.bento-chat { place-items: center; padding: var(--s8) var(--s6) var(--s6); -webkit-mask-image: none; mask-image: none; }
+.tm-stack { padding-left: var(--s6); }
+.tm-card { width: min(100%, 360px); }
+.tm-card[data-pos="1"] { transform: translate(-5%, -1%) rotate(-3deg) scale(0.97); }
+@media (max-width: 1000px) { .tm-stack { padding-left: 0; } }
+
+/* ---- 08 Get in touch: an ink box, everything in it inverted ---- */
+.close-box { background: var(--ink); color: var(--paper); }
+.close-box .eyebrow, .close-box .meta, .close-box .small { color: rgba(242, 241, 236, 0.64); }
+.close-box .caps-title { color: rgba(242, 241, 236, 0.56); }
+.close-box .caps-title .lead { color: var(--paper); }
+.close-box .faces .av, .close-box .close-who .av { box-shadow: 0 0 0 2px var(--ink); }
+.close-box .contact-card { background: rgba(242, 241, 236, 0.06); border-color: rgba(242, 241, 236, 0.14); color: var(--paper); box-shadow: none; }
+.close-box .contact-card-head { border-color: rgba(242, 241, 236, 0.14); }
+.close-box .contact-card .caption { color: var(--paper); }
+.close-box .field { background: rgba(242, 241, 236, 0.08); border-color: rgba(242, 241, 236, 0.18); color: var(--paper); }
+.close-box .field:hover { border-color: rgba(242, 241, 236, 0.4); }
+.close-box .field:focus { border-color: var(--green-300); }
 .voices-box .split-head { margin-bottom: var(--s6); }
 
 @media (prefers-reduced-motion: reduce) {

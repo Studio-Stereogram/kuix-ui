@@ -198,13 +198,6 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
                   {s.title}
                 </h3>
                 <p className="body">{s.body}</p>
-                <ul className="chips">
-                  {s.deliverables.map((d) => (
-                    <li key={d} className="chip">
-                      {d}
-                    </li>
-                  ))}
-                </ul>
               </li>
             ))}
           </ol>

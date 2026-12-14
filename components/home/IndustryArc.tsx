@@ -8,7 +8,6 @@
 // Cards away from the middle follow the slope of the arc, drop back a little
 // and fade into the page colour (no blur, no tilt).
 import { useEffect, useRef } from "react";
-import { IndustryIcon } from "../brand/icons";
 import { reducedMotion, T, vars } from "../motion/reveal";
 import { Title } from "../motion/Title";
 
@@ -267,9 +266,6 @@ export function IndustryArc({ label, title, text, items }: { label: string; titl
                 <span className="arc-top meta">
                   <span>({String(i + 1).padStart(2, "0")})</span>
                   <span>{d.count} projects</span>
-                </span>
-                <span className="arc-icon">
-                  <IndustryIcon name={d.icon} />
                 </span>
                 <h3 className="arc-name">{d.name}</h3>
               </div>

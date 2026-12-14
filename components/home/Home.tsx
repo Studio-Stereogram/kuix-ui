@@ -75,7 +75,7 @@ export function Home() {
       <Backdrop />
       <div className="opening" data-bg="paper">
       <section className="hero">
-        <T as="h1" text={hero.title} className="display" delay={0.3} />
+        <Title as="h1" text={hero.title} className="hero-title" delay={0.3} />
         <T as="p" text={hero.text} className="body" delay={0.5} />
         <Rv kind="pop" className="hero-prompt" delay={0.7}>
           <HeroPrompt lead={hero.prompt.lead} line={hero.prompt.line} prompt={hero.prompt.text} more={hero.more} />

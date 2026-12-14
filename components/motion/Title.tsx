@@ -2,13 +2,39 @@
 // A section title in the kuix-wf2 manner: Allo, all caps, large, set tight.
 // It arrives letter by letter, each letter fading up a few pixels after the
 // one before it (no masks, no blur, no skew). [Brackets] mark the lead in ink;
-// the rest is muted, as in the design system's headlines.
-import { useRef, type RefObject } from "react";
+// the rest is muted, as in the design system's headlines. It never runs to
+// more than two lines (maxLines): where the column is too narrow, the size
+// steps down until it fits.
+import { useEffect, useRef, type RefObject } from "react";
 import { useSeen, vars } from "./reveal";
 
-export function Title({ text, as = "h2", className, delay = 0 }: { text: string; as?: "h1" | "h2" | "h3"; className?: string; delay?: number }) {
+export function Title({ text, as = "h2", className, delay = 0, maxLines = 2 }: { text: string; as?: "h1" | "h2" | "h3"; className?: string; delay?: number; maxLines?: number }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const on = useSeen(ref);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let width = -1;
+    const fit = () => {
+      if (Math.abs(el.offsetWidth - width) < 0.5) return;
+      width = el.offsetWidth;
+      el.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      const ratio = parseFloat(getComputedStyle(el).lineHeight) / size || 0.92;
+      while (el.offsetHeight > maxLines * size * ratio + 4 && size > 18) {
+        size -= 1;
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    document.fonts?.ready.then(() => {
+      width = -1;
+      fit();
+    });
+    return () => ro.disconnect();
+  }, [text, maxLines]);
   let i = 0;
   const parts = text.split(/(\[[^\]]+\])/).filter(Boolean);
   const Root = as;

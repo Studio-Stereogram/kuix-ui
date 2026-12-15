@@ -334,3 +334,12 @@ html[data-tone="ink"] main { background-color: var(--ink); }
 .arc-card { container-type: inline-size; }
 .arc-name { font-size: clamp(20px, 11cqi, 40px); }
 .arc-top { gap: var(--s3); }
+
+/* Services: turned by dragging, not by the scroll */
+.wheel-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
+.wheel-stage[data-dragging] { cursor: grabbing; }
+.wheel-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.wheel-cards { pointer-events: none; }
+.wheel-card { pointer-events: auto; cursor: pointer; }
+.wheel-card[data-front] { cursor: grab; }
+@media (max-width: 900px) { .wheel-stage { cursor: default; } .wheel-card { cursor: default; } }

@@ -1,12 +1,12 @@
 "use client";
-// Services, as the wheel from kuix-wf2. The screen holds while you scroll:
-// the heading on the left, and on the right a large wheel, of which only the
-// right-hand arc shows. Each stage hangs off the wheel by a small node;
-// scrolling turns the wheel, so the stages come round one after another. The
-// one at the rightmost point is in full ink; the ones before and after it sit
-// further round and further back, and fade (no blur, no tilt). The wheel opens
-// quickly on its own as soon as the section is in view, from a small dotted
-// ring into the full line, which fades out towards the top and bottom.
+// Services, as the wheel from kuix-wf2. One screen, no scroll hold: the
+// heading on the left, and on the right a large wheel, of which only the
+// right-hand arc shows. Each stage hangs off the wheel by a small node. You
+// turn the wheel by dragging it (up or sideways, with a flick that settles on
+// the nearest stage), with a sideways swipe on a trackpad, with the arrow keys
+// or by clicking a stage. The one at the rightmost point is in full ink; the
+// ones before and after it sit further round and further back, and fade. The
+// wheel fades in with the scroll as the section arrives, and out as it leaves.
 // Phones get the same stages as a list under the heading.
 import { useEffect, useRef } from "react";
 import { ServiceIcon } from "../brand/icons";
@@ -23,9 +23,6 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp01(t), 4);
-// Holds each stage in focus for part of its scroll range.
-const dwell = (x: number) => Math.floor(x) + smooth(0.18, 0.82, x - Math.floor(x));
-const SVH_PER_CARD = 55; // scroll per stage, in screen heights (%)
 const DEPTH = 0.55; // how much smaller a stage gets per step round the wheel
 
 export function ServicesWheel({ label, title, text, cta, items }: { label: string; title: string; text: string; cta: string; items: Item[] }) {
@@ -137,18 +134,113 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
       });
     };
 
+    // ---- Drag, flick, trackpad swipe, arrow keys, click ----
+    let pos = 0;
+    let dragging = false;
+    let moved = 0;
+    let lastP = 0;
+    let lastT = 0;
+    let vel = 0;
+    let coasting = false;
+    const perPx = () => 1 / Math.max(1, R * step * 1.5);
+    const bound = (x: number) => clamp(x, -0.35, n - 1 + 0.35);
+    const rest = (x: number) => clamp(Math.round(x), 0, n - 1);
+    // Up and left both turn the wheel forward, so a drag in either works.
+    const along = (e: PointerEvent) => -(e.clientY + e.clientX);
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0 || narrow.matches) return;
+      dragging = true;
+      coasting = false;
+      moved = 0;
+      vel = 0;
+      lastP = along(e);
+      lastT = performance.now();
+      st.dataset.dragging = "";
+    };
+    const move = (e: PointerEvent) => {
+      if (!dragging) return;
+      const p = along(e);
+      const dp = p - lastP;
+      const now = performance.now();
+      const dt = Math.max(1, now - lastT) / 1000;
+      lastP = p;
+      lastT = now;
+      moved += Math.abs(dp);
+      if (moved > 6 && !st.hasPointerCapture(e.pointerId)) st.setPointerCapture(e.pointerId);
+      const d = dp * perPx();
+      pos = bound(pos + d);
+      vel = vel * 0.6 + (d / dt) * 0.4;
+    };
+    const up = () => {
+      if (!dragging) return;
+      dragging = false;
+      delete st.dataset.dragging;
+      coasting = true;
+    };
+    const click = (e: MouseEvent) => {
+      if (moved > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      const li = (e.target as HTMLElement).closest(".wheel-card");
+      const i = li ? cards.current.indexOf(li as HTMLLIElement) : -1;
+      if (i >= 0) {
+        pos = i;
+        coasting = false;
+      }
+    };
+    let wheelT = 0;
+    const wheel = (e: WheelEvent) => {
+      if (narrow.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      pos = bound(pos + e.deltaX * perPx());
+      coasting = false;
+      window.clearTimeout(wheelT);
+      wheelT = window.setTimeout(() => {
+        vel = 0;
+        coasting = true;
+      }, 140);
+    };
+    const key = (e: KeyboardEvent) => {
+      const fwd = e.key === "ArrowDown" || e.key === "ArrowRight";
+      const back = e.key === "ArrowUp" || e.key === "ArrowLeft";
+      if (!fwd && !back) return;
+      e.preventDefault();
+      pos = rest(Math.round(pos) + (fwd ? 1 : -1));
+      coasting = false;
+    };
+    st.addEventListener("pointerdown", down);
+    st.addEventListener("pointermove", move);
+    st.addEventListener("pointerup", up);
+    st.addEventListener("pointercancel", up);
+    st.addEventListener("lostpointercapture", up);
+    st.addEventListener("click", click, true);
+    st.addEventListener("wheel", wheel, { passive: false });
+    st.addEventListener("keydown", key);
+
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      if (coasting) {
+        pos = bound(pos + vel * dt);
+        vel *= Math.exp(-dt * 5);
+        if (Math.abs(vel) < 0.6) {
+          const snap = rest(pos + vel * 0.15);
+          pos += (snap - pos) * (1 - Math.exp(-dt * 9));
+          if (Math.abs(snap - pos) < 0.001) {
+            pos = snap;
+            coasting = false;
+          }
+        }
+      }
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       if (sized && r.bottom > -vh * 0.3 && r.top < vh * 1.3) {
-        const p = clamp01(-r.top / Math.max(1, r.height - vh));
-        const target = dwell(clamp01((p - 0.04) / 0.9) * (n - 1) * 0.9999);
         if (reduced) {
-          s = Math.round(target);
+          s = Math.round(pos);
         } else {
-          s += (target - s) * (1 - Math.exp(-dt * 7));
+          s += (pos - s) * (1 - Math.exp(-dt * 9));
           // The wheel fades in with the scroll as the section arrives: the
           // mirror of how it fades out with the scroll as it leaves.
           ring = 1;
@@ -168,15 +260,24 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
     raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(wheelT);
       ro.disconnect();
       narrow.removeEventListener("change", measure);
+      st.removeEventListener("pointerdown", down);
+      st.removeEventListener("pointermove", move);
+      st.removeEventListener("pointerup", up);
+      st.removeEventListener("pointercancel", up);
+      st.removeEventListener("lostpointercapture", up);
+      st.removeEventListener("click", click, true);
+      st.removeEventListener("wheel", wheel);
+      st.removeEventListener("keydown", key);
     };
   }, [n]);
 
   return (
-    <div ref={pin} className="wheel-pin" id="services" data-bg="paper" style={{ ["--pin" as string]: `${100 + (n - 1) * SVH_PER_CARD + 25}svh` }}>
+    <div ref={pin} className="wheel-pin" id="services" data-bg="paper" style={{ ["--pin" as string]: "100svh" }}>
       <div className="wheel-sticky">
-        <div ref={stage} className="wheel-stage">
+        <div ref={stage} className="wheel-stage" tabIndex={0} role="region" aria-label={`${label}: drag the wheel or use the arrow keys`}>
           <svg ref={svg} className="wheel-arc" aria-hidden>
             <defs>
               {/* The line is strongest at the focus point and fades out towards the top and bottom of the screen */}

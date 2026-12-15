@@ -302,3 +302,35 @@ html[data-tone="ink"] main { background-color: var(--ink); }
   @keyframes foot-undim { from { opacity: 0.22; } to { opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .foot-full::after { animation: none; } }
+
+/* Round 8 */
+/* Nav: 48px from the logo to the links */
+.bar-pill { gap: var(--s7); }
+
+/* Selected work: no ink fill on hover; every text in the row and the
+   divider under it turn ink */
+.wt-row:not(.wt-head):hover { background: transparent; color: var(--ink); border-bottom-color: var(--ink); }
+.wt-row:not(.wt-head):hover .wt-client { color: var(--ink); }
+.wt-row:not(.wt-head):hover .wt-status { color: var(--ink); box-shadow: inset 0 0 0 1px var(--paper-300); }
+.wt-row:not(.wt-head) { transition: color var(--d-hover) var(--ease-fade), border-color var(--d-hover) var(--ease-fade), opacity var(--d-wipe) var(--ease-fade), transform var(--d-wipe) var(--expo); }
+
+/* Get in touch: the form card in paper, the fields as in the design system */
+.close-box .contact-card { background: var(--paper); border-color: var(--paper); color: var(--ink); box-shadow: none; }
+.close-box .contact-card .meta { color: var(--meta); }
+.close-box .contact-card-head { border-color: var(--line); }
+.close-box .contact-card .caption { color: var(--ink); }
+.close-box .contact-card .field { background: var(--white); border-color: var(--line); color: var(--ink); }
+.close-box .contact-card .field:hover { border-color: var(--grey-400); }
+.close-box .contact-card .field:focus { border-color: var(--green-500); }
+
+/* Industries: everything fits one screen; the cards sit lower and smaller,
+   so the ones rising at the sides stay clear of the heading */
+.arc { min-height: 560px; padding-bottom: var(--s6); }
+.arc .split-head { margin-bottom: 0; }
+.arc-view { margin-top: var(--s6); }
+.arc-card { max-height: clamp(150px, calc(100svh - 490px), 40svh); }
+.arc-foot { padding-top: var(--s4); }
+@media (max-width: 767px) { .arc-view { margin-top: 0; } .arc-card { max-height: 40svh; } }
+.arc-card { container-type: inline-size; }
+.arc-name { font-size: clamp(20px, 11cqi, 40px); }
+.arc-top { gap: var(--s3); }

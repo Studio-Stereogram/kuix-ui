@@ -19,7 +19,7 @@ export function CulturePage() {
   const team = c.team.filter((p) => f === "All" || p.group.includes(f));
   return (
     <SiteShell current="/culture/">
-      <PageHero meta={c.meta} title={c.title} lead={c.lead} forms={["capsule", "donut", "pyramid", "octahedron", "cylinder"]} />
+      <PageHero meta={c.meta} title={c.title} lead={c.lead} forms={["capsule", "donut", "pyramid", "octahedron", "cylinder"]} palettes={["ruby", "orange", "green", "ruby", "orange"]} />
 
       <div className="band" data-bg="white">
         <div className="wrap">

@@ -18,7 +18,7 @@ export function IndustriesPage() {
   const items = industryList.filter((x) => f === "All" || x.group === f);
   return (
     <SiteShell current="/industries/">
-      <PageHero meta={ip.meta} title={ip.title} lead={ip.lead} forms={["torus", "cube", "capsule", "donut", "pyramid"]} />
+      <PageHero meta={ip.meta} title={ip.title} lead={ip.lead} forms={["torus", "cube", "capsule", "donut", "pyramid"]} palettes={["orange", "blue", "ruby", "green", "blue"]} />
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section">

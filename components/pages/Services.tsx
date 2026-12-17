@@ -15,7 +15,7 @@ import { SiteShell } from "./SiteShell";
 export function ServicesPage() {
   return (
     <SiteShell current="/services/">
-      <PageHero meta={servicesPage.meta} title={servicesPage.title} lead={servicesPage.lead} forms={["cylinder", "capsule", "octahedron", "torus", "cube"]} />
+      <PageHero meta={servicesPage.meta} title={servicesPage.title} lead={servicesPage.lead} forms={["cylinder", "capsule", "octahedron", "torus", "cube"]} palettes={["blue", "ruby", "orange", "blue", "ruby"]} />
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section">

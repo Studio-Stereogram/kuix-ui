@@ -31,7 +31,7 @@ export function WorkPage() {
   const items = caseList.filter((c) => f === "All" || status(meta(c.client).status) === f);
   return (
     <SiteShell current="/work/">
-      <PageHero meta={wp.meta} title={wp.title} lead={wp.lead} forms={["cube", "torus", "cylinder", "capsule", "donut"]} />
+      <PageHero meta={wp.meta} title={wp.title} lead={wp.lead} forms={["cube", "torus", "cylinder", "capsule", "donut"]} palettes={["green", "ruby", "blue", "orange", "green"]} />
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section">

@@ -5,15 +5,18 @@
 // detail page) sit on plain paper, 40vh.
 import { useMemo } from "react";
 import { defaultScene } from "@/lib/splats/compose";
-import type { Form, SplatScene } from "@/lib/splats/spec";
+import type { Form, PaletteName, SplatScene } from "@/lib/splats/spec";
 import { T } from "../motion/reveal";
 import { Title } from "../motion/Title";
 import { Backdrop } from "../splats/Backdrop";
 
-export function PageHero({ meta, title, lead, forms, plain }: { meta: string; title: string; lead: string; forms?: Form[]; plain?: boolean }) {
+export function PageHero({ meta, title, lead, forms, palettes, plain }: { meta: string; title: string; lead: string; forms?: Form[]; palettes?: PaletteName[]; plain?: boolean }) {
   const scene: SplatScene = useMemo(
-    () => (forms ? { ...defaultScene, shapes: defaultScene.shapes.map((s, i) => ({ ...s, form: forms[i % forms.length] })) } : defaultScene),
-    [forms],
+    () => ({
+      ...defaultScene,
+      shapes: defaultScene.shapes.map((s, i) => ({ ...s, form: forms ? forms[i % forms.length] : s.form, palette: palettes ? palettes[i % palettes.length] : s.palette })),
+    }),
+    [forms, palettes],
   );
   return (
     <div className="sub-hero" data-bg="paper" data-plain={plain || undefined}>

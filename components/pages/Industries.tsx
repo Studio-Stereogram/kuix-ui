@@ -67,14 +67,14 @@ export function IndustryDetail({ slug }: { slug: string }) {
         sections={x.story.map((b) => ({ id: slugify(b.title), title: b.title, text: b.text }))}
         aside={
           <>
-            <div className="art-pair">
+            <>
               <SideItem label="Projects">
                 <span className="big art-num">{x.count}</span>
               </SideItem>
               <SideItem label="Sector">
                 <span className="body art-val">{x.group}</span>
               </SideItem>
-            </div>
+            </>
             <SideItem label="In short">
               <span className="body art-val">{x.summary}</span>
             </SideItem>

@@ -122,14 +122,14 @@ export function CaseDetail({ slug }: { slug: string }) {
                 <a className="tab" href={`/industries/${ind.slug}/`}>{ind.name}</a>
               </span>
             </SideItem>
-            <div className="art-pair">
+            <>
               <SideItem label="Client">
                 <span className="body art-val">{c.client}</span>
               </SideItem>
               <SideItem label="Year">
                 <span className="body art-val">{c.year}</span>
               </SideItem>
-            </div>
+            </>
           </>
         }
       />

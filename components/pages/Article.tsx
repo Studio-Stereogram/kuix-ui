@@ -76,7 +76,7 @@ export function Gallery({ children }: { children: ReactNode }) {
 
 export type Section = { id: string; title: string; text: string[]; after?: ReactNode };
 
-export function Article({ aside, intro, sections, label = "On this page" }: { aside: ReactNode; intro: string; sections: Section[]; label?: string }) {
+export function Article({ aside, intro, sections, label = "Sections" }: { aside: ReactNode; intro: string; sections: Section[]; label?: string }) {
   const [on, setOn] = useState(sections[0]?.id);
   useEffect(() => {
     const els = sections.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
@@ -93,27 +93,30 @@ export function Article({ aside, intro, sections, label = "On this page" }: { as
   return (
     <div className="band" data-bg="paper">
       <div className="wrap">
-        <section className="section art">
-          <aside className="art-side">
-            <div className="art-side-in">
-              {aside}
-              <nav className="art-index" aria-label={label}>
-                <span className="eyebrow">{label}</span>
-                <ol>
-                  {sections.map((s, n) => (
-                    <li key={s.id}>
-                      <a href={`#${s.id}`} aria-current={on === s.id ? "true" : undefined}>
-                        <span className="meta">{String(n + 1).padStart(2, "0")}</span>
-                        {s.title}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </div>
-          </aside>
+        {/* The facts and the intro */}
+        <section className="section art art-top">
+          <aside className="art-side art-facts">{aside}</aside>
           <div className="art-main">
             <T as="p" text={intro} className="art-intro" />
+          </div>
+        </section>
+        {/* The index and the sections it points to */}
+        <section className="section art art-body">
+          <aside className="art-side">
+            <nav className="art-index" aria-label={label}>
+              <ol>
+                {sections.map((s, n) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`} className="meta" aria-current={on === s.id ? "true" : undefined}>
+                      <span>{String(n + 1).padStart(2, "0")}</span>
+                      {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+          <div className="art-main">
             {sections.map((s, n) => (
               <Rv key={s.id} as="div" className="art-sec">
                 <div id={s.id} className="art-sec-head">

@@ -71,7 +71,11 @@ export function Shell({
     };
     const check = () => {
       raf = 0;
-      html.dataset.tone = probe(window.innerHeight * 0.5);
+      // The closing always turns the page white once its top passes 60% of
+      // the screen, and keeps it white down through the footer, on every page.
+      const close = document.getElementById("contact");
+      const past = close ? close.getBoundingClientRect().top < window.innerHeight * 0.6 : false;
+      html.dataset.tone = past ? "white" : probe(window.innerHeight * 0.5);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);

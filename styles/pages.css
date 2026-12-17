@@ -233,3 +233,11 @@ a.tab, span.tab { display: inline-flex; align-items: center; justify-content: ce
 .rcard-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); margin-top: var(--s1); }
 .rcard-year { flex: none; color: var(--meta); padding-bottom: 4px; }
 .logo-band .split-head { margin-bottom: 0; }
+
+/* Next service: a full-width picture after the form, title and one CTA. */
+.next-cta { position: relative; z-index: 1; display: flex; align-items: flex-end; min-height: 72svh; overflow: hidden; }
+.next-cta-img { position: absolute; inset: 0; background: var(--bg); }
+.next-cta-in { position: relative; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); padding-top: var(--s9); padding-bottom: var(--s9); }
+.next-cta .eyebrow { color: var(--ink); }
+.next-cta-title.ds-title { max-width: 16ch; }
+.next-cta .cta { margin-top: var(--s2); }

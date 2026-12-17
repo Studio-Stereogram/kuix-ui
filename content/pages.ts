@@ -318,6 +318,9 @@ export const workPage = {
   indexTitle: "[On the board] right now.",
   indexText: "The longest relationship is Northwind, since 2024.",
   filters: ["All", "Active", "Delivered"],
+  clientsLabel: "Clients",
+  clientsTitle: "[Who we've] built for.",
+  clientsText: "Teams in health, finance, logistics and research, some of them since 2017.",
 };
 
 export const workImpact: Impact = {

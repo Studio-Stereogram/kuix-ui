@@ -3,7 +3,7 @@
 // sector's detail page (hero with the backdrop, key visual, story, impact
 // bento, the work in that field).
 import { useState } from "react";
-import { industriesImpact, industriesPage as ip, industryList } from "@/content/pages";
+import { industriesPage as ip, industryList } from "@/content/pages";
 import { Rv } from "../motion/reveal";
 import { Cta } from "../ui/Cta";
 import { Closing } from "./Closing";
@@ -47,7 +47,6 @@ export function IndustriesPage() {
           </section>
         </div>
       </div>
-      <ImpactBento impact={industriesImpact} />
       <Closing />
     </SiteShell>
   );
@@ -62,15 +61,10 @@ export function IndustryDetail({ slug }: { slug: string }) {
       <PageHero meta={`Industries · ${x.count} projects`} title={x.heading} lead={x.lead} plain />
       <div className="band" data-bg="white">
         <div className="wrap">
-          <section className="section sub-top sub-top-solo">
-            <Rv>
-              <Visual t={x.tint} icon={x.icon} kind="industry" ratio="16 / 8" iconSize="18%" />
-            </Rv>
-          </section>
           <Story rows={x.story} />
         </div>
       </div>
-      <ImpactBento impact={x.impact} />
+      <ImpactBento impact={x.impact} simple />
       <Related label="Relevant case studies" title={`[Work in] ${x.name.toLowerCase()}.`} clients={x.related} meta="platform" aside={<Cta href={`/industries/${next.slug}/`} soft>{`Next: ${next.name}`}</Cta>} />
       <Closing />
     </SiteShell>

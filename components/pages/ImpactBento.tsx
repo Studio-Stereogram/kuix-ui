@@ -7,22 +7,22 @@ import { Head } from "./Head";
 
 const tints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)"];
 
-export function ImpactBento({ impact, bg = "paper" }: { impact: Impact; bg?: "paper" | "white" }) {
+export function ImpactBento({ impact, bg = "paper", simple }: { impact: Impact; bg?: "paper" | "white"; simple?: boolean }) {
   return (
     <div className="band sub-band" data-bg={bg}>
       <div className="wrap">
         <section className="section">
           <Head label={impact.label} title={impact.title} text={impact.text} />
-          <div className="bento">
+          <div className={simple ? "bento bento-row" : "bento"}>
             <Rv className="bento-card bento-stat bento-hl" style={vars({ "--bg": "var(--ruby-300)" })}>
               <span className="meta bento-note">{impact.highlight.note}</span>
               <div className="bento-stat-body">
-                <span className="hl-num">{impact.highlight.value}</span>
+                <span className={simple ? "big" : "hl-num"}>{impact.highlight.value}</span>
                 <T as="p" text={impact.highlight.text} className="body hl-text" delay={0.2} />
               </div>
             </Rv>
             {impact.stats.map((m, n) => (
-              <Rv key={m.text} className={`bento-card bento-stat${n === 0 ? " bento-wide" : ""}`} style={vars({ "--bg": tints[n % tints.length] })} delay={0.07 + n * 0.07}>
+              <Rv key={m.text} className={`bento-card bento-stat${n === 0 && !simple ? " bento-wide" : ""}`} style={vars({ "--bg": tints[n % tints.length] })} delay={0.07 + n * 0.07}>
                 <span className="meta bento-note">{m.note}</span>
                 <div className="bento-stat-body">
                   <span className="big">{m.value}</span>

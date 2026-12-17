@@ -3,13 +3,14 @@
 // status) and a case study (hero, key visual and facts, the story with an
 // image pair, the impact bento, related work).
 import { useState } from "react";
-import { work } from "@/content/home";
-import { caseList, industryList, serviceList, workImpact, workPage as wp, type Tint } from "@/content/pages";
+import { trust, work } from "@/content/home";
+import { caseList, industryList, serviceList, workPage as wp, type Tint } from "@/content/pages";
 import { Rv, vars } from "../motion/reveal";
 import { Cta } from "../ui/Cta";
 import { Closing } from "./Closing";
 import { Head } from "./Head";
 import { ImpactBento } from "./ImpactBento";
+import { Marquee } from "../home/Marquee";
 import { PageHero } from "./PageHero";
 import { Related, Story, tint } from "./Parts";
 import { SiteShell } from "./SiteShell";
@@ -60,7 +61,14 @@ export function WorkPage() {
           </section>
         </div>
       </div>
-      <ImpactBento impact={workImpact} />
+      <div className="band sub-band" data-bg="paper">
+        <div className="wrap">
+          <section className="section logo-band">
+            <Head label={wp.clientsLabel} title={wp.clientsTitle} text={wp.clientsText} />
+            <Marquee names={trust.partners} />
+          </section>
+        </div>
+      </div>
       <Closing />
     </SiteShell>
   );
@@ -115,7 +123,7 @@ export function CaseDetail({ slug }: { slug: string }) {
           <Story rows={c.story.slice(1)} start={2} />
         </div>
       </div>
-      <ImpactBento impact={c.impact} />
+      <ImpactBento impact={c.impact} simple />
       <Related label="More work" title="[Related] projects." clients={c.related} aside={<Cta href={`/work/${next.slug}/`} soft>{`Next: ${next.client}`}</Cta>} />
       <Closing />
     </SiteShell>

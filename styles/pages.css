@@ -130,3 +130,14 @@
 .case-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); padding-bottom: var(--s6); }
 .facts a.tab { cursor: pointer; text-decoration: none; color: var(--ink); }
 @media (max-width: 900px) { .case-pair { grid-template-columns: 1fr; } }
+
+/* Simplified impact: four equal cards in one row (industry and case detail) */
+.bento.bento-row { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; height: auto; min-height: 0; }
+.bento.bento-row .bento-hl { grid-row: auto; grid-column: auto; }
+.bento.bento-row .bento-card { min-height: 300px; }
+@media (max-width: 1023px) { .bento.bento-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .bento.bento-row { grid-template-columns: minmax(0, 1fr); } .bento.bento-row .bento-card { min-height: 190px; } }
+
+/* Work: the client logo strip from the homepage, as its own section */
+.logo-band { display: flex; flex-direction: column; gap: var(--s8); }
+.logo-band .marquee, .page[data-ready] .logo-band .marquee { opacity: 1; clip-path: none; transition: none; }

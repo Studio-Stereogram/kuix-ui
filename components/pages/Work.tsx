@@ -12,7 +12,8 @@ import { Head } from "./Head";
 import { ImpactBento } from "./ImpactBento";
 import { Marquee, marks } from "../home/Marquee";
 import { PageHero } from "./PageHero";
-import { Related, Story, tint } from "./Parts";
+import { Related, slugify, tint } from "./Parts";
+import { Article, ArticleHero, Gallery, SideItem, splitHeading } from "./Article";
 import { SiteShell } from "./SiteShell";
 
 const meta = (client: string) => work.items.find((w) => w.client === client)!;
@@ -94,61 +95,44 @@ export function CaseDetail({ slug }: { slug: string }) {
   const next = caseList[(n + 1) % caseList.length];
   const ind = industryList.find((i) => i.slug === c.industry)!;
   const m = meta(c.client);
-  const pair: Tint[] = c.tint === "blue" ? ["green", "orange"] : c.tint === "green" ? ["blue", "orange"] : ["green", "blue"];
+  const h = splitHeading(c.heading);
+  const pics: Tint[] = c.tint === "blue" ? ["green", "orange"] : c.tint === "green" ? ["blue", "orange"] : ["green", "blue"];
   return (
     <SiteShell current="/work/">
-      <PageHero title={c.heading} lead={c.lead} plain />
-      <div className="band" data-bg="white">
-        <div className="wrap">
-          <section className="section sub-top">
-            <Rv>
-              <Pic t={c.tint} logo={c.client} ratio="16 / 8" label={m.platform} />
-            </Rv>
-            <div className="case-info">
-              <div className="case-info-side">
-                <div className="fact">
-                  <span className="eyebrow">Industry</span>
-                  <a className="case-info-big" href={`/industries/${ind.slug}/`}>{ind.name}</a>
-                </div>
-                <div className="case-info-pair">
-                  <div className="fact">
-                    <span className="eyebrow">Client</span>
-                    <span className="fact-text">{c.client}</span>
-                  </div>
-                  <div className="fact">
-                    <span className="eyebrow">Year</span>
-                    <span className="fact-text">{c.year}</span>
-                  </div>
-                </div>
-              </div>
-              <div className="case-info-svc">
-                <span className="eyebrow">Services</span>
-                <div className="case-svc-grid">
-                  {c.services.map((slug) => {
-                    const sv = serviceList.find((x) => x.slug === slug)!;
-                    return (
-                      <div key={slug} className="case-svc">
-                        <a className="case-svc-title" href={`/services/${slug}/`}>{sv.title}</a>
-                        <span className="tabs">
-                          {sv.includes.map((x) => (
-                            <span key={x} className="tab">{x}</span>
-                          ))}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+      <ArticleHero meta="Case study" title={h.name} sub={h.sub} />
+      <Gallery>
+        <Pic t={c.tint} logo={c.client} ratio="3 / 2" label={m.platform} />
+        <Pic t={pics[0]} ratio="3 / 2" />
+        <Pic t={pics[1]} ratio="3 / 2" />
+      </Gallery>
+      <Article
+        intro={c.lead}
+        sections={c.story.map((b) => ({ id: slugify(b.title), title: b.title, text: b.text }))}
+        aside={
+          <>
+            <SideItem label="Services">
+              <span className="tabs">
+                {c.services.map((s) => (
+                  <a key={s} className="tab" href={`/services/${s}/`}>{serviceList.find((x) => x.slug === s)!.title}</a>
+                ))}
+              </span>
+            </SideItem>
+            <SideItem label="Industry">
+              <span className="tabs">
+                <a className="tab" href={`/industries/${ind.slug}/`}>{ind.name}</a>
+              </span>
+            </SideItem>
+            <div className="art-pair">
+              <SideItem label="Client">
+                <span className="body art-val">{c.client}</span>
+              </SideItem>
+              <SideItem label="Year">
+                <span className="body art-val">{c.year}</span>
+              </SideItem>
             </div>
-          </section>
-          <Story rows={c.story.slice(0, 1)} />
-          <div className="case-pair">
-            <Rv><Pic t={pair[0]} /></Rv>
-            <Rv delay={0.08}><Pic t={pair[1]} /></Rv>
-          </div>
-          <Story rows={c.story.slice(1)} start={2} />
-        </div>
-      </div>
+          </>
+        }
+      />
       <ImpactBento impact={c.impact} simple />
       <Related label="More work" title="[Related] projects." clients={c.related} aside={<Cta href={`/work/${next.slug}/`} soft>{`Next: ${next.client}`}</Cta>} />
       <Closing />

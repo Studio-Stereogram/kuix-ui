@@ -152,8 +152,8 @@
 }
 
 /* Case study: the client logo on the key visual */
-.case-logo { text-transform: none; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--s3); font-size: var(--t-display); line-height: 1; letter-spacing: var(--track-display); color: var(--ink); }
-.case-logo svg { width: 0.9em; height: 0.9em; flex: none; }
+.case-pic .case-logo { text-transform: none; font-weight: var(--w-regular); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--s3); font-size: var(--t-display); line-height: 1; letter-spacing: var(--track-display); color: var(--ink); }
+.case-pic .case-logo svg { width: 0.9em; height: 0.9em; flex: none; }
 
 /* Case study: industry, client and year on the left, the services and what
    each included on the right, in a two by two grid */

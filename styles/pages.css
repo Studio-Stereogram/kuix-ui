@@ -219,3 +219,7 @@ a.tab, span.tab { display: inline-flex; align-items: center; justify-content: ce
   .art-intro { font-size: var(--t-title); line-height: var(--l-title); }
   .art-gallery > * { flex-basis: 86vw; }
 }
+/* Section titles one step up (Section head 48 / 50), their text one step up (Title 24 / 30) */
+.art-sec-title.display { color: var(--ink); max-width: none; }
+.art-sec-text { color: var(--soft); max-width: 40ch; text-wrap: pretty; }
+@media (max-width: 600px) { .art-sec-text { font-size: var(--t-body); line-height: var(--l-body); } }

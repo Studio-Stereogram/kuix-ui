@@ -121,11 +121,11 @@ export function Article({ aside, intro, sections, label = "Sections" }: { aside:
               <Rv key={s.id} as="div" className="art-sec">
                 <div id={s.id} className="art-sec-head">
                   <span className="eyebrow">{String(n + 1).padStart(2, "0")}</span>
-                  <h2 className="title">{s.title}</h2>
+                  <h2 className="display display-s art-sec-title">{s.title}</h2>
                 </div>
                 <div className="art-sec-body">
                   {s.text.map((p, k) => (
-                    <T key={k} as="p" text={p} className="body" delay={0.05 * k} />
+                    <T key={k} as="p" text={p} className="title art-sec-text" delay={0.05 * k} />
                   ))}
                 </div>
                 {s.after}

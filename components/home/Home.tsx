@@ -3,10 +3,10 @@
 // services, work, industries, studio, testimonials, contact) set in the KUIX
 // visual language. One backdrop (the opening), sections on hairlines, panels
 // on an 8px grid, and a centred close with the brief.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contact, culture, footer, hero, impact, industries, method, nav, services, studio, trust, voices, work } from "@/content/home";
 import { Picture } from "../media/Picture";
-import { Counter, Rv, T, vars } from "../motion/reveal";
+import { Counter, Rv, T, useOnScreen, vars } from "../motion/reveal";
 import { Shell } from "../shell/Shell";
 import { Backdrop } from "../splats/Backdrop";
 import { ContactCard } from "./ContactCard";
@@ -23,22 +23,34 @@ import { Title } from "../motion/Title";
 // The impact numbers: the 300 of three form palettes, ink on top.
 const statTints = ["var(--green-300)", "var(--blue-300)", "var(--orange-300)"];
 
-// The client threads as a stack: the front one is read, the one behind tilts out;
-// they trade places every few seconds, or on a click.
+// The client threads as a stack: the front one plays out live, holds, then
+// goes to the back while the next one comes forward and plays from the start.
+// A click on the one behind brings it forward. Runs only while on screen.
+const HOLD = 3600;
 function ChatStack({ chats }: { chats: (typeof voices)["chats"] }) {
+  const root = useRef<HTMLDivElement>(null);
+  const on = useOnScreen(root);
   const [front, setFront] = useState(0);
+  const [plays, setPlays] = useState<number[]>(() => chats.map(() => 0));
+  const [done, setDone] = useState(false);
+  const n = chats.length;
+  const bring = (i: number) => {
+    setPlays((p) => p.map((v, k) => (k === i ? v + 1 : v)));
+    setFront(i);
+    setDone(false);
+  };
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setFront((f) => (f + 1) % chats.length), 7000);
-    return () => window.clearInterval(id);
-  }, [chats.length]);
+    if (!done || !on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => bring((front + 1) % n), HOLD);
+    return () => window.clearTimeout(id);
+  }, [done, on, front, n]);
   return (
-    <div className="tm-stack">
-      {chats.map((c, n) => {
-        const pos = (n - front + chats.length) % chats.length;
+    <div ref={root} className="tm-stack">
+      {chats.map((c, i) => {
+        const pos = (i - front + n) % n;
         return (
-          <div key={c.them} className="tm-card" data-pos={pos} aria-hidden={pos !== 0 || undefined} onClick={() => pos !== 0 && setFront(n)}>
-            <Chat {...c} />
+          <div key={c.them} className="tm-card" data-pos={pos} aria-hidden={pos !== 0 || undefined} onClick={() => pos !== 0 && bring(i)}>
+            <Chat key={plays[i]} {...c} play={on && pos === 0} onDone={pos === 0 ? () => setDone(true) : undefined} />
           </div>
         );
       })}

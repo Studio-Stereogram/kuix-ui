@@ -343,3 +343,52 @@ html[data-tone="ink"] main { background-color: var(--ink); }
 .wheel-card { pointer-events: auto; cursor: pointer; }
 .wheel-card[data-front] { cursor: grab; }
 @media (max-width: 900px) { .wheel-stage { cursor: default; } .wheel-card { cursor: default; } }
+
+/* ---- Round 9: Impact threads as live iMessage windows ---- */
+.imsg {
+  --imsg-us: #0a84ff; --imsg-them: #e9e9eb; --imsg-bg: #ffffff; --imsg-sys: #8e8e93;
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--imsg-bg);
+  border: 1px solid rgba(var(--ink-rgb), 0.08); box-shadow: 0 24px 60px -24px rgba(var(--ink-rgb), 0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #000;
+}
+.imsg-head { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; padding: 12px 12px 10px; background: rgba(246, 246, 246, 0.94); border-bottom: 0.5px solid rgba(0, 0, 0, 0.16); }
+.imsg-back, .imsg-cam { display: flex; color: var(--imsg-us); }
+.imsg-back { padding-left: 6px; }
+.imsg-cam { justify-content: flex-end; padding-right: 4px; }
+.imsg-contact { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.imsg-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 19px; font-weight: 500; color: #fff; background: linear-gradient(180deg, #a8adb7, #868b95); }
+.imsg-name { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; color: #000; }
+.imsg-name svg { color: var(--imsg-sys); }
+.imsg-body { display: flex; flex-direction: column; gap: 2px; height: 340px; overflow: hidden; padding: 8px 16px 10px; }
+.imsg-time { align-self: center; text-align: center; margin: 0 0 10px; font-size: 11px; line-height: 14px; color: var(--imsg-sys); }
+.imsg-time b { font-weight: 600; }
+.imsg-row { display: flex; flex-direction: column; }
+.imsg-row[data-from="us"] { align-items: flex-end; }
+.imsg-row[data-from="them"] { align-items: flex-start; }
+.imsg-row[data-gap] { margin-top: 8px; }
+.imsg-msg { position: relative; isolation: isolate; max-width: 76%; padding: 7px 12px 8px; border-radius: 18px; font-size: 15px; line-height: 20px; letter-spacing: -0.01em; animation: imsg-in 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; }
+.imsg-msg[data-from="us"] { background: var(--imsg-us); color: #fff; transform-origin: 100% 100%; }
+.imsg-msg[data-from="them"] { background: var(--imsg-them); color: #000; transform-origin: 0 100%; }
+.imsg-msg[data-tail]::before, .imsg-msg[data-tail]::after { content: ""; position: absolute; z-index: -1; bottom: 0; height: 20px; }
+.imsg-msg[data-tail][data-from="us"]::before { right: -7px; width: 20px; background: var(--imsg-us); border-bottom-left-radius: 16px 14px; }
+.imsg-msg[data-tail][data-from="us"]::after { right: -26px; width: 26px; background: var(--imsg-bg); border-bottom-left-radius: 10px; }
+.imsg-msg[data-tail][data-from="them"]::before { left: -7px; width: 20px; background: var(--imsg-them); border-bottom-right-radius: 16px 14px; }
+.imsg-msg[data-tail][data-from="them"]::after { left: -26px; width: 26px; background: var(--imsg-bg); border-bottom-right-radius: 10px; }
+.imsg-typing { display: inline-flex; gap: 4px; padding: 12px 14px; }
+.imsg-typing span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.4; animation: imsg-dots 1.2s infinite; }
+.imsg-typing[data-from="them"] { color: #8e8e93; }
+.imsg-typing span:nth-child(2) { animation-delay: 0.16s; }
+.imsg-typing span:nth-child(3) { animation-delay: 0.32s; }
+.imsg-status { margin-top: 3px; font-size: 11px; line-height: 14px; color: var(--imsg-sys); animation: imsg-fade 0.4s ease both; }
+.imsg-foot { display: flex; align-items: center; gap: 8px; padding: 6px 12px 14px; }
+.imsg-plus { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #e9e9eb; color: #8e8e93; font-size: 20px; line-height: 1; }
+.imsg-input { display: flex; align-items: center; justify-content: space-between; flex: 1; height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid rgba(0, 0, 0, 0.14); font-size: 15px; color: #c4c4c7; }
+.imsg-input svg { color: #8e8e93; }
+@keyframes imsg-in { from { opacity: 0; transform: scale(0.6) translateY(10px); } }
+@keyframes imsg-dots { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-3px); opacity: 0.9; } }
+@keyframes imsg-fade { from { opacity: 0; } }
+.tm-card { width: min(100%, 360px); }
+.tm-card[data-pos="1"] .imsg { box-shadow: none; }
+@media (max-width: 600px) { .imsg-body { height: 300px; } .imsg-msg { font-size: 14px; line-height: 19px; } }
+@media (prefers-reduced-motion: reduce) { .imsg-msg, .imsg-status { animation: none; } .imsg-typing span { animation: none; } }
+.imsg-body > * { flex: none; }

@@ -16,13 +16,13 @@ export function ServicesPage() {
   return (
     <SiteShell current="/services/">
       <PageHero meta={servicesPage.meta} title={servicesPage.title} lead={servicesPage.lead} forms={["cylinder", "capsule", "octahedron", "torus", "cube"]} palettes={["blue", "ruby", "orange", "blue", "ruby"]} />
-      <div className="band" data-bg="white">
+      <div className="band" data-bg="paper">
         <div className="wrap">
           <section className="section">
             <Head label={servicesPage.indexLabel} title={servicesPage.indexTitle} text={servicesPage.indexText} />
             <div className="svc-list">
               {serviceList.map((s, i) => (
-                <article key={s.slug} className="svc-block" data-flip={i % 2 === 1 || undefined}>
+                <article key={s.slug} className="svc-block" data-flip={i % 2 === 1 || undefined} style={vars({ "--i": i })}>
                   <Rv className="svc-visual-col">
                     <Visual t={s.tint} icon={s.icon} />
                   </Rv>

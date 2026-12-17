@@ -19,8 +19,10 @@
 
 /* Services collection: each stage a section of its own, image and text
    alternating sides. */
-.svc-list { display: flex; flex-direction: column; }
-.svc-block { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); align-items: center; min-height: 84svh; padding: var(--s7) 0; border-top: 1px solid var(--line); }
+.svc-list { display: flex; flex-direction: column; gap: var(--s5); }
+/* Service cards stack on scroll: each one sticks under the bar, a step lower than the last, and the next slides over it. */
+.svc-block { position: sticky; top: calc(var(--bar) + var(--s5) + var(--i, 0) * var(--s5)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); align-items: center; padding: var(--s5); border-radius: var(--r); background: var(--white); box-shadow: 0 0 0 1px var(--line); }
+.svc-block:last-child { position: relative; top: auto; }
 .svc-block[data-flip] .svc-visual-col { order: 2; }
 .svc-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); }
 .svc-text .body { max-width: 52ch; }
@@ -59,11 +61,11 @@
 .rcard-img { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--bg); overflow: hidden; transition: transform 0.6s var(--expo); }
 .rcard-img span { font-size: clamp(64px, 8vw, 128px); line-height: 1; font-weight: var(--w-light); color: rgba(20, 21, 16, 0.16); }
 .rcard:hover .rcard-img { transform: scale(0.985); }
-.rcard-name { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--track-title); }
+.rcard-name { font-weight: var(--w-regular); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--track-title); }
 
 @media (max-width: 900px) {
   .split-head-aside { grid-column: 1 / -1; justify-content: flex-start; }
-  .svc-block { grid-template-columns: 1fr; min-height: 0; gap: var(--s5); }
+  .svc-block { grid-template-columns: 1fr; min-height: 0; gap: var(--s5); position: relative; top: auto; }
   .svc-block[data-flip] .svc-visual-col { order: 0; }
   .facts { grid-template-columns: 1fr; }
   .fact-end { align-items: flex-start; text-align: left; }
@@ -225,3 +227,9 @@ a.tab, span.tab { display: inline-flex; align-items: center; justify-content: ce
 @media (max-width: 600px) { .art-sec-text { font-size: var(--t-body); line-height: var(--l-body); } }
 /* The facts and the intro sit in a white container, 24px in from every side */
 .art-box { background: var(--white); border-radius: var(--r); padding: var(--s5); }
+
+/* Work card: industry tag on the image, title and year on one line. */
+.case-pic .case-tag { position: absolute; top: var(--s4); left: var(--s4); display: inline-flex; align-items: center; font-style: normal; }
+.rcard-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); margin-top: var(--s1); }
+.rcard-year { flex: none; color: var(--meta); padding-bottom: 4px; }
+.logo-band .split-head { margin-bottom: 0; }

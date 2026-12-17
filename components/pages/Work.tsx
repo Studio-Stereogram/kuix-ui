@@ -33,9 +33,10 @@ function Logo({ client }: { client: string }) {
   );
 }
 
-function Pic({ t, letter, ratio = "4 / 3", label, logo }: { t: Tint; letter?: string; ratio?: string; label?: string; logo?: string }) {
+function Pic({ t, letter, ratio = "4 / 3", label, logo, tag }: { t: Tint; letter?: string; ratio?: string; label?: string; logo?: string; tag?: string }) {
   return (
     <div className="rcard-img case-pic" style={vars({ "--bg": tint(t), "--ratio": ratio })} aria-hidden>
+      {tag && <i className="tab case-tag">{tag}</i>}
       {logo ? <Logo client={logo} /> : letter && <span>{letter}</span>}
       {label && <em className="meta">{label}</em>}
     </div>
@@ -51,7 +52,7 @@ export function WorkPage() {
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section">
-            <Head label={wp.indexLabel} title={wp.indexTitle} text={wp.indexText} />
+            <Head label={wp.indexLabel} title={wp.indexTitle} />
             <div className="tabs team-filter" role="group" aria-label="Filter the case studies">
               {wp.filters.map((x) => (
                 <button key={x} type="button" className="tab" aria-pressed={f === x} onClick={() => setF(x)}>
@@ -65,9 +66,11 @@ export function WorkPage() {
                 return (
                   <Rv key={c.slug} delay={0.05 * (n % 3)}>
                     <a href={`/work/${c.slug}/`} className="rcard">
-                      <Pic t={c.tint} letter={c.client.slice(0, 1)} />
-                      <span className="eyebrow">{`${c.client} · ${m.sector} · ${m.year}`}</span>
-                      <span className="rcard-name">{m.title}</span>
+                      <Pic t={c.tint} letter={c.client.slice(0, 1)} tag={m.sector} />
+                      <span className="rcard-row">
+                        <span className="rcard-name">{m.title}</span>
+                        <span className="meta rcard-year">{m.year}</span>
+                      </span>
                     </a>
                   </Rv>
                 );
@@ -79,7 +82,7 @@ export function WorkPage() {
       <div className="band sub-band" data-bg="paper">
         <div className="wrap">
           <section className="section logo-band">
-            <Head label={wp.clientsLabel} title={wp.clientsTitle} text={wp.clientsText} />
+            <Head label={wp.clientsLabel} title={wp.clientsTitle} />
             <Marquee names={trust.partners} />
           </section>
         </div>

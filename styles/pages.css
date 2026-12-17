@@ -72,3 +72,49 @@
   .story-row { grid-template-columns: 1fr; gap: var(--s3); }
   .cards { grid-template-columns: 1fr; }
 }
+
+/* Culture: the team. */
+.team-filter { margin-bottom: var(--s6); }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s7) var(--s4); }
+.person { display: flex; flex-direction: column; gap: var(--s2); }
+.person-pic { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; display: grid; place-items: center; margin-bottom: var(--s2); }
+.person-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person-pic span { font-size: clamp(64px, 7vw, 112px); font-weight: var(--w-light); color: rgba(20, 21, 16, 0.18); text-transform: uppercase; }
+.person-name { font-size: clamp(22px, 2vw, 28px); line-height: 0.95; letter-spacing: -0.024em; text-transform: uppercase; }
+
+/* Culture: the time dial, full width, 84vh. */
+.dial-section { padding-bottom: var(--s7); }
+.dial-stage { position: relative; height: 84svh; min-height: 560px; overflow: hidden; background: var(--ink); color: var(--paper); user-select: none; -webkit-user-select: none; }
+.dial-pic { position: absolute; inset: 0; }
+.dial-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 21, 16, 0) 30%, rgba(20, 21, 16, 0.55) 100%); }
+.dial-copy { position: absolute; left: 0; right: 0; top: 18%; display: flex; flex-direction: column; align-items: center; gap: var(--s4); text-align: center; padding: 0 var(--gutter); pointer-events: none; }
+.dial-phase { display: inline-flex; align-items: center; gap: var(--s2); color: var(--paper); }
+.dial-phase i { width: 8px; height: 8px; border-radius: 50%; }
+.dial-year { font-size: clamp(88px, 11vw, 160px); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; color: #fff; }
+.dial-line { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; font-weight: var(--w-light); color: #fff; }
+.dial { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; cursor: grab; touch-action: pan-y; outline: none; }
+.dial:active { cursor: grabbing; }
+.dial:focus-visible .dial-marker { outline: 2px solid #fff; outline-offset: 4px; }
+.dial-tick { position: absolute; width: 2px; height: 16px; border-radius: 1px; background: #fff; }
+.dial-tick.major { height: 34px; }
+.dial-label { position: absolute; color: #fff; white-space: nowrap; }
+.dial-marker { position: absolute; left: 50%; top: 0; width: 2px; height: 64px; margin-left: -1px; border-radius: 1px; background: var(--green-300); }
+.dial-marker::before { content: ""; position: absolute; left: 50%; top: -8px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--green-300); }
+
+/* Culture: office life and partners. */
+.life-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 240px 240px; gap: var(--s4); }
+.life-tile { position: relative; border-radius: 12px; overflow: hidden; }
+.life-tile:first-child { grid-column: span 2; grid-row: span 2; }
+.life-tile:last-child { grid-column: span 2; }
+.life-pic { position: absolute; inset: 0; }
+.life-cap { position: absolute; left: var(--s4); bottom: var(--s4); padding: 4px 10px; border-radius: var(--r-pill); background: var(--paper); color: var(--ink); }
+.partners { padding-top: 0; }
+.logo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.logo-grid li { display: grid; place-items: center; height: 120px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: clamp(16px, 1.4vw, 20px); color: var(--grey-500); letter-spacing: -0.01em; text-align: center; padding: 0 var(--s3); }
+
+@media (max-width: 900px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 180px); }
+  .logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logo-grid li { height: 88px; }
+}

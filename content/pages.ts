@@ -11,7 +11,7 @@ export const siteNav = [
   { href: "/services/", label: "Services" },
   { href: "/#work", label: "Work" },
   { href: "/#industries", label: "Industries" },
-  { href: "/#studio", label: "Culture" },
+  { href: "/culture/", label: "Culture" },
 ];
 
 export type Tint = "green" | "blue" | "orange" | "ruby";
@@ -139,3 +139,40 @@ export const serviceList: Service[] = [
     related: ["Northwind", "Lumen", "Vertex Labs"],
   },
 ];
+
+// Culture (About and Team). DRAFT: the five names after the three leads,
+// the milestones and the partner list are placeholders.
+export const culturePage = {
+  meta: "Culture · Eight of us",
+  title: "[The studio,] and who is in it.",
+  lead: "Designers, developers and problem-solvers who enjoy turning something complex into something simple. Three of us lead it; specialists join when a project needs them.",
+  teamLabel: "The team",
+  teamTitle: "[Eight of us,] plus specialists.",
+  teamText: "Small on purpose: everyone on a project knows the whole of it.",
+  filters: ["All", "Leads", "Design", "Development", "Operations"],
+  team: [
+    { name: "Barnabás", role: "Strategy and method", group: ["Leads"], img: "/people/barnabas.jpg", tint: "green" },
+    { name: "Péter", role: "Technology", group: ["Leads", "Development"], img: "/people/peter.jpg", tint: "orange" },
+    { name: "Lejla", role: "Operations and partnerships", group: ["Leads", "Operations"], img: "/people/lejla.jpg", tint: "blue" },
+    { name: "Dóra", role: "Product designer", group: ["Design"], tint: "ruby" },
+    { name: "Márk", role: "Frontend developer", group: ["Development"], tint: "green" },
+    { name: "Zsófi", role: "UX researcher", group: ["Design"], tint: "blue" },
+    { name: "Bence", role: "Backend and ML engineer", group: ["Development"], tint: "orange" },
+    { name: "Eszter", role: "Project manager", group: ["Operations"], tint: "ruby" },
+  ] as { name: string; role: string; group: string[]; img?: string; tint: Tint }[],
+  storyLabel: "Our story",
+  storyTitle: "[How we got] here.",
+  milestones: [
+    { year: "2017", phase: "Founded", line: "Two designers and a developer, one room, the first client.", tint: "green" },
+    { year: "2019", phase: "First model in production", line: "A pricing model that a retail client still runs every night.", tint: "blue" },
+    { year: "2021", phase: "Erzsébet tér", line: "A real studio in the middle of Budapest, and room for eight.", tint: "orange" },
+    { year: "2024", phase: "Northwind", line: "The start of our longest relationship, and still going.", tint: "ruby" },
+    { year: "Today", phase: "Where we are", line: "Eight of us, sixty products shipped, the same core team.", tint: "green" },
+  ] as { year: string; phase: string; line: string; tint: Tint }[],
+  lifeLabel: "Office life",
+  lifeTitle: "[Life at] the studio.",
+  lifeCta: "Join the team",
+  partnersLabel: "Partners",
+  partnersTitle: "[Who we] work with.",
+  partners: ["Northwind", "Halcyon", "Meridian", "Arcadia Health", "Lumen", "Vertex Labs", "Oakline", "Parallel", "Hexa Data", "Brightline", "Kestrel", "Solace"],
+};

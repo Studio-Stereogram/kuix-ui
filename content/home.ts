@@ -7,7 +7,7 @@
 // (see T in components/motion/reveal.tsx).
 
 export const nav = [
-  { href: "#services", label: "Services" },
+  { href: "/services/", label: "Services" },
   { href: "#work", label: "Work" },
   { href: "#industries", label: "Industries" },
   { href: "#studio", label: "Culture" },

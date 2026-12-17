@@ -1,0 +1,74 @@
+/* The subpages: the type-page templates from the design canvas, built from
+   the homepage's parts. Collection and detail pages share the hero, the
+   section heads, the impact bento and the close. */
+
+/* Hero: the homepage opening at 56vh, same backdrop placement. */
+.sub-hero { position: relative; z-index: 1; min-height: 56svh; padding-top: var(--bar); display: flex; }
+.sub-hero .backdrop { top: 0; }
+.sub-hero-in { flex: 1; width: 100%; padding: var(--s7) var(--gutter); gap: var(--s4); }
+.sub-hero-in .body { max-width: 56ch; }
+.sub-hero[data-plain] { background: var(--paper); }
+
+/* Section heads with a button on the right. */
+.split-head-aside { grid-column: 9 / span 4; display: flex; justify-content: flex-end; }
+
+/* Picture placeholders: a soft palette field with the page's glyph. */
+.sub-visual { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--bg); color: var(--fg); overflow: hidden; }
+.sub-visual-wide { aspect-ratio: 16 / 8; }
+.sub-visual-icon { width: 34%; height: auto; stroke-width: 1; }
+.sub-visual-wide .sub-visual-icon { width: 22%; }
+
+/* Services collection: each stage a section of its own, image and text
+   alternating sides. */
+.svc-list { display: flex; flex-direction: column; }
+.svc-block { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); align-items: center; min-height: 84svh; padding: var(--s7) 0; border-top: 1px solid var(--line); }
+.svc-block[data-flip] .svc-visual-col { order: 2; }
+.svc-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); }
+.svc-text .body { max-width: 52ch; }
+.svc-subs { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--t-small); line-height: var(--l-small); font-weight: var(--w-light); color: var(--grey-500); }
+.svc-text .cta { margin-top: var(--s2); }
+
+/* Impact: the ruby highlight number. */
+.sub-band { position: relative; z-index: 1; }
+.bento-hl { grid-row: 1 / 3; grid-column: 1; }
+.hl-num { font-size: clamp(72px, 9vw, 160px); line-height: 0.9; font-weight: var(--w-light); letter-spacing: -0.04em; }
+.hl-text { max-width: 30ch; }
+
+/* Detail: the key visual, then the facts row under it. The last fact
+   always sits against the right edge. */
+.sub-top { display: flex; flex-direction: column; gap: var(--s6); padding-bottom: 0; }
+.facts { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--s4); padding-bottom: var(--s6); border-bottom: 1px solid var(--line); }
+.fact { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
+.fact-text { font-size: var(--t-title); line-height: var(--l-title); color: var(--ink); }
+.fact-end { align-items: flex-end; text-align: right; }
+.fact-end .tabs { justify-content: flex-end; }
+.facts .tab { display: inline-flex; align-items: center; cursor: default; }
+
+/* Story: heading and text in two equal columns. */
+.story { display: flex; flex-direction: column; }
+.story-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); padding: var(--s6) 0; border-top: 1px solid var(--line); }
+.story-row:first-child { border-top: 0; padding-top: 0; }
+.story-head { display: flex; flex-direction: column; gap: var(--s2); }
+.story-title.caps-title { font-size: clamp(28px, 3vw, 40px); }
+.story-body { display: flex; flex-direction: column; gap: var(--s3); }
+.story-body .body { color: var(--grey-600); }
+
+/* Related: three cards, image first. */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) var(--s4); }
+.rcard { display: flex; flex-direction: column; gap: var(--s3); color: var(--ink); text-decoration: none; }
+.rcard .eyebrow { margin-top: var(--s1); margin-bottom: -4px; }
+.rcard-img { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--bg); overflow: hidden; transition: transform 0.6s var(--expo); }
+.rcard-img span { font-size: clamp(64px, 8vw, 128px); line-height: 1; font-weight: var(--w-light); color: rgba(20, 21, 16, 0.16); text-transform: uppercase; }
+.rcard:hover .rcard-img { transform: scale(0.985); }
+.rcard-name { font-size: clamp(24px, 2.2vw, 32px); line-height: 0.95; letter-spacing: -0.024em; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .split-head-aside { grid-column: 1 / -1; justify-content: flex-start; }
+  .svc-block { grid-template-columns: 1fr; min-height: 0; gap: var(--s5); }
+  .svc-block[data-flip] .svc-visual-col { order: 0; }
+  .facts { grid-template-columns: 1fr; }
+  .fact-end { align-items: flex-start; text-align: left; }
+  .fact-end .tabs { justify-content: flex-start; }
+  .story-row { grid-template-columns: 1fr; gap: var(--s3); }
+  .cards { grid-template-columns: 1fr; }
+}

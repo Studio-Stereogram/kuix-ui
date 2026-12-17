@@ -55,13 +55,10 @@ export function ServiceDetail({ slug }: { slug: string }) {
   const next = serviceList[(i + 1) % serviceList.length];
   return (
     <SiteShell current="/services/">
-      <PageHero meta={`Services · ${s.n} ${s.title}`} title={s.heading} lead={s.lead} plain />
+      <PageHero title={s.heading} lead={s.lead} plain />
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section sub-top">
-            <Rv>
-              <Visual t={s.tint} icon={s.icon} ratio="16 / 8" iconSize="22%" />
-            </Rv>
             <div className="facts" style={vars({ "--n": 3 })}>
               <div className="fact">
                 <span className="eyebrow">Phase</span>

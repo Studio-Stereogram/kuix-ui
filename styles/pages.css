@@ -8,7 +8,7 @@
 .sub-hero-in { flex: 1; width: 100%; min-height: 0; height: auto; margin: 0 auto; padding: var(--s5) var(--gutter); gap: var(--s4); justify-content: center; }
 .sub-hero-in .body { max-width: 56ch; }
 .sub-hero[data-plain] { height: 40svh; min-height: 360px; }
-.sub-hero[data-plain] .hero-title.caps-title { font-size: clamp(36px, calc(36px + 28 * (100vw - 390px) / 1050), 64px); }
+.sub-hero[data-plain] .ds-title.hero-title { font-size: var(--t-display); line-height: var(--l-display); letter-spacing: var(--track-display); }
 
 /* Section heads with a button on the right. */
 .split-head-aside { grid-column: 9 / span 4; display: flex; justify-content: flex-end; }
@@ -48,7 +48,7 @@
 .story-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); padding: var(--s6) 0; border-top: 1px solid var(--line); }
 .story-row:first-child { border-top: 0; padding-top: 0; }
 .story-head { display: flex; flex-direction: column; gap: var(--s2); }
-.story-title.caps-title { font-size: clamp(28px, 3vw, 40px); }
+.ds-title.story-title { max-width: 14ch; }
 .story-body { display: flex; flex-direction: column; gap: var(--s3); }
 .story-body .body { color: var(--grey-600); }
 
@@ -141,3 +141,32 @@
 /* Work: the client logo strip from the homepage, as its own section */
 .logo-band { display: flex; flex-direction: column; gap: var(--s8); }
 .logo-band .marquee, .page[data-ready] .logo-band .marquee { opacity: 1; clip-path: none; transition: none; }
+
+/* Detail hero: the title on the left, the lead on the right, both left-aligned */
+.sub-hero-in.sub-hero-split { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap); align-items: end; align-content: center; text-align: left; justify-items: start; max-width: none; }
+.sub-hero-split .ds-title.hero-title { grid-column: 1 / span 7; text-align: left; margin: 0; max-width: 18ch; }
+.sub-hero-split > .body { grid-column: 9 / span 4; text-align: left; margin: 0; max-width: none; }
+@media (max-width: 1023px) {
+  .sub-hero-in.sub-hero-split { row-gap: var(--s4); }
+  .sub-hero-split .hero-title, .sub-hero-split > .body { grid-column: 1 / -1; }
+}
+
+/* Case study: the client logo on the key visual */
+.case-logo { text-transform: none; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--s3); font-size: var(--t-display); line-height: 1; letter-spacing: var(--track-display); color: var(--ink); }
+.case-logo svg { width: 0.9em; height: 0.9em; flex: none; }
+
+/* Case study: industry, client and year on the left, the services and what
+   each included on the right, in a two by two grid */
+.case-info { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s7); padding-bottom: var(--s7); border-bottom: 1px solid var(--line); }
+.case-info-side { grid-column: 1 / span 6; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s7); }
+.case-info-big { font-size: var(--t-display); line-height: var(--l-display); letter-spacing: var(--track-display); color: var(--ink); text-decoration: none; }
+.case-info-pair { display: flex; gap: var(--s8); }
+.case-info-svc { grid-column: 7 / -1; display: flex; flex-direction: column; gap: var(--s3); }
+.case-svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7) var(--gap); }
+.case-svc { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
+.case-svc-title { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--track-title); color: var(--ink); text-decoration: none; }
+.case-svc .tab { cursor: default; }
+@media (max-width: 1023px) {
+  .case-info-side, .case-info-svc { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) { .case-svc-grid { grid-template-columns: minmax(0, 1fr); } }

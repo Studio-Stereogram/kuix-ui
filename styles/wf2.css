@@ -24,15 +24,12 @@ html[data-tone="white"] .bar-3[data-bg] { background-color: var(--white); }
   .split-head-title, .split-head > .body { grid-column: 1 / -1; }
 }
 
-/* ---- Section titles (kuix-wf2): Allo, all caps, large and tight ----
-   The lead in ink, the rest muted. Letters fade up one after another. */
-.caps-title { margin: 0; font-size: clamp(32px, calc(32px + 32 * (100vw - 390px) / 1050), 64px); line-height: 0.92; letter-spacing: -0.03em; font-weight: var(--w-regular); text-transform: uppercase; color: var(--muted); text-wrap: balance; }
-.caps-title .lead { color: var(--ink); font-weight: inherit; }
-.ct-line { display: block; white-space: nowrap; width: max-content; max-width: none; }
-.ct-c { display: inline-block; opacity: 0; transform: translateY(0.18em); transition: opacity 0.7s var(--ease-fade), transform 0.9s var(--expo); transition-delay: calc(var(--d, 0s) + var(--i) * 18ms); }
-.caps-title[data-in] .ct-c { opacity: 1; transform: none; }
-.close-title.caps-title { font-size: clamp(36px, calc(36px + 36 * (100vw - 390px) / 1050), 72px); }
-.hero-title.caps-title { font-size: clamp(40px, calc(40px + 40 * (100vw - 390px) / 1050), 80px); max-width: none; text-align: center; }
+/* ---- Headings: the design system scale (no all caps) ----
+   Section head 48 / 50 by default; Heading XL in an opening; Display at the
+   close. The lead in ink, the rest muted. */
+.ds-title { margin: 0; font-size: var(--t-section); line-height: var(--l-section); letter-spacing: var(--track-section); max-width: 22ch; }
+.ds-title.hero-title { font-size: var(--t-xl); line-height: var(--l-xl); letter-spacing: var(--track-xl); max-width: 16ch; text-align: center; margin-inline: auto; }
+.ds-title.close-title { font-size: var(--t-display); line-height: var(--l-display); letter-spacing: var(--track-display); }
 @media (min-width: 901px) {
   .split-head-title { grid-column: 1 / span 8; }
   .split-head > .body { grid-column: 9 / span 4; }
@@ -177,7 +174,7 @@ html[data-tone="white"] .arc-card::after { background: var(--white); }
 html[data-tone="ink"] body { background-color: var(--ink); }
 .worktable { transition: color var(--d-tone) var(--ease-fade); }
 html[data-tone="ink"] .worktable { --muted: rgba(242, 241, 236, 0.5); --soft: rgba(242, 241, 236, 0.72); --meta: rgba(242, 241, 236, 0.6); --line: rgba(242, 241, 236, 0.16); --hover: rgba(242, 241, 236, 0.05); color: var(--paper); }
-html[data-tone="ink"] .worktable .caps-title .lead, html[data-tone="ink"] .worktable .wt-client { color: var(--paper); }
+html[data-tone="ink"] .worktable .ds-title .lead, html[data-tone="ink"] .worktable .wt-client { color: var(--paper); }
 html[data-tone="ink"] .worktable .tab { background: rgba(242, 241, 236, 0.1); color: var(--paper); }
 html[data-tone="ink"] .worktable .tab span { color: rgba(242, 241, 236, 0.6); }
 html[data-tone="ink"] .worktable .tab[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
@@ -187,7 +184,7 @@ html[data-tone="ink"] .worktable .wt-status[data-status="active"] { color: var(-
 html[data-tone="ink"] .worktable .wt-status[data-status="active"]::before { background: var(--green-800); }
 html[data-tone="ink"] .worktable .cta-soft { color: var(--paper); --edge: rgba(242, 241, 236, 0.3); }
 html[data-tone="ink"] .worktable .cta-soft:hover { --edge: rgba(242, 241, 236, 0.5); }
-.ct-c, .worktable .wt-row, .worktable .tab { transition-property: opacity, transform, color, background, box-shadow; }
+.worktable .wt-row, .worktable .tab { transition-property: opacity, transform, color, background, box-shadow; }
 
 /* ---- Navigation (kuix-wf2): the logo and links in one frosted pill, the
    button apart on the right; the bar itself is clear, so the page colour
@@ -231,7 +228,6 @@ main > .backdrop { --backdrop-h: 100svh; }
 /* Round 6 */
 .close-screen .close-box { background: transparent; border-radius: 0; }
 .bar-pill, html[data-tone="ink"] .bar-pill { border-color: transparent; }
-.hero-title .ct-line { margin-inline: auto; }
 .prompt { padding: 6px; }
 .prompt-text { padding-left: 10px; }
 .prompt-foot { padding-right: 0; }

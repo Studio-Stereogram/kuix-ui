@@ -13,10 +13,8 @@
 .split-head-aside { grid-column: 9 / span 4; display: flex; justify-content: flex-end; }
 
 /* Picture placeholders: a soft palette field with the page's glyph. */
-.sub-visual { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--bg); color: var(--fg); overflow: hidden; }
-.sub-visual-wide { aspect-ratio: 16 / 8; }
-.sub-visual-icon { width: 34%; height: auto; stroke-width: 1; }
-.sub-visual-wide .sub-visual-icon { width: 22%; }
+.sub-visual { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: var(--ratio, 4 / 3); border-radius: 12px; background: var(--bg); color: var(--fg); overflow: hidden; }
+.sub-visual-icon { width: var(--icon, 34%); height: auto; stroke-width: 1; }
 
 /* Services collection: each stage a section of its own, image and text
    alternating sides. */
@@ -118,3 +116,9 @@
   .logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .logo-grid li { height: 88px; }
 }
+
+/* Industries: icon cards and the solo key visual. */
+.rcard-icon { display: block; background: none; }
+.rcard-icon .sub-visual { height: 100%; }
+.rcard-text { max-width: 36ch; }
+.sub-top-solo { padding-bottom: var(--section); }

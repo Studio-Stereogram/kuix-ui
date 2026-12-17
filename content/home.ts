@@ -9,7 +9,7 @@
 export const nav = [
   { href: "/services/", label: "Services" },
   { href: "#work", label: "Work" },
-  { href: "#industries", label: "Industries" },
+  { href: "/industries/", label: "Industries" },
   { href: "/culture/", label: "Culture" },
 ];
 

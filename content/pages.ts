@@ -10,7 +10,7 @@
 export const siteNav = [
   { href: "/services/", label: "Services" },
   { href: "/#work", label: "Work" },
-  { href: "/#industries", label: "Industries" },
+  { href: "/industries/", label: "Industries" },
   { href: "/culture/", label: "Culture" },
 ];
 
@@ -176,3 +176,120 @@ export const culturePage = {
   partnersTitle: "[Who we] work with.",
   partners: ["Northwind", "Halcyon", "Meridian", "Arcadia Health", "Lumen", "Vertex Labs", "Oakline", "Parallel", "Hexa Data", "Brightline", "Kestrel", "Solace"],
 };
+
+// Industries. DRAFT: the copy and the numbers.
+export type Industry = {
+  slug: string;
+  name: string;
+  icon: string;
+  tint: Tint;
+  count: number;
+  /** The card line on the Industries page. */
+  summary: string;
+  heading: string;
+  lead: string;
+  story: { title: string; text: string[] }[];
+  impact: Impact;
+  /** Case studies in this field (homepage work, by client). */
+  related: string[];
+};
+
+export const industriesPage = {
+  meta: "Industries · 6 sectors",
+  title: "[Six sectors,] one method.",
+  lead: "The same four stages in every field, and what we have learned in each of them. Pick a sector to see the work and the numbers.",
+  indexLabel: "Where we work",
+  indexTitle: "[Fields we] know well.",
+  indexText: "Sixty products across six sectors. The method stays the same; the constraints change.",
+  filters: ["All", "Regulated", "Consumer", "Operations"],
+};
+
+export const industriesImpact: Impact = {
+  label: "Across every sector",
+  title: "[In numbers] so far.",
+  text: "What sixty products in six fields add up to.",
+  highlight: { value: "6", note: "Sectors, one method", text: "From lending to logistics, every project runs through the same four stages." },
+  stats: [
+    { value: "61", note: "Since 2017", text: "Products shipped across all six" },
+    { value: "17", note: "Our largest field", text: "SaaS products, the most of any sector" },
+    { value: "94%", note: "Repeat work", text: "Clients who come back" },
+  ],
+};
+
+const ind = (
+  slug: string, name: string, icon: string, tint: Tint, count: number, group: string, summary: string,
+  heading: string, lead: string, field: string[], know: string[], help: string[],
+  hl: Impact["highlight"], stats: Impact["stats"], related: string[],
+): Industry & { group: string } => ({
+  slug, name, icon, tint, count, group, summary, heading, lead,
+  story: [
+    { title: "The field", text: field },
+    { title: "What we know", text: know },
+    { title: "Where we help", text: help },
+  ],
+  impact: { label: `${name} impact`, title: "[In numbers] so far.", highlight: hl, stats },
+  related,
+});
+
+export const industryList = [
+  ind("fintech", "Fintech", "fintech", "green", 12, "Regulated",
+    "Underwriting, onboarding and risk tools where accuracy and auditability matter.",
+    "[Fintech.] Decisions you can audit.",
+    "Lending, payments and risk products where every automated decision has to be explained to a person, and sometimes to a regulator.",
+    ["Financial products live under two pressures at once: customers expect an answer in minutes, and compliance expects every answer to be traceable. Most of the work is making both true.", "Our clients here are lenders, payment providers and the teams inside banks building something new."],
+    ["Models in finance are only useful if a person can follow them. We design the explanation alongside the decision, so underwriters trust the tool and auditors can read it.", "Onboarding is where most customers are lost. We have rebuilt it four times, and each time cut the drop-off by more than half."],
+    ["Discovery for new credit and payment products, underwriting and risk tools with models in the loop, onboarding and KYC flows, and the internal dashboards that run them."],
+    { value: "10 wks", note: "Halcyon", text: "From the first workshop to an AI underwriting tool the lending team uses every day." },
+    [{ value: "12", note: "Since 2017", text: "Fintech products shipped" }, { value: "−58%", note: "Onboarding", text: "Average drop-off after a rebuild" }, { value: "3 min", note: "Halcyon", text: "From application to decision" }],
+    ["Halcyon", "Parallel", "Vertex Labs"]),
+  ind("healthtech", "Healthtech", "healthtech", "blue", 8, "Regulated",
+    "Patient-facing flows and clinical tooling, built with privacy from day one.",
+    "[Healthtech.] Care that fits in a pocket.",
+    "Patient apps and clinical tools where privacy, accessibility and plain language matter more than features.",
+    ["Health products are used by people on their worst days, and by clinicians with no time to spare. Both need fewer screens, not more.", "We work with care providers and the startups building for them, always with clinicians in the room."],
+    ["Privacy is designed in, not added: what is stored, where, and who can see it is decided in discovery. Accessibility is tested with real patients, including older ones.", "Clinical language needs translating twice: once for patients, and once for the model."],
+    ["Patient apps, booking and triage flows, clinical dashboards, and careful use of models for summarising and routing."],
+    { value: "4.8", note: "Arcadia Health", text: "App store rating for the patient app, six months after launch." },
+    [{ value: "8", note: "Since 2019", text: "Healthtech products shipped" }, { value: "AA", note: "WCAG", text: "Accessibility on every patient flow" }, { value: "−40%", note: "Arcadia", text: "Calls to the front desk" }],
+    ["Arcadia Health", "Northwind", "Lumen"]),
+  ind("retail", "Retail and commerce", "retail", "orange", 14, "Consumer",
+    "Catalogue, search and merchandising systems that learn from every visit.",
+    "[Retail and commerce.] Stores that learn.",
+    "Headless storefronts, search and merchandising tools that get better with every visit.",
+    ["Retail moves fast and margins are thin, so every change has to pay for itself. Search, product data and checkout are where it usually does.", "Our clients are retailers moving off a monolith, and brands selling direct for the first time."],
+    ["Search is the store for most visitors. We tune it on real queries, measure it weekly, and use models where they beat rules, not everywhere.", "Headless only helps if the team can run it. We build the merchandising tools as carefully as the storefront."],
+    ["Headless storefronts, search and recommendations, product data pipelines, and merchandising and pricing tools."],
+    { value: "3.4×", note: "Meridian", text: "Faster search, and a team that finally trusts the results." },
+    [{ value: "14", note: "Since 2017", text: "Commerce products shipped" }, { value: "+22%", note: "Meridian", text: "Conversion from search" }, { value: "0.9 s", note: "Median", text: "Page load on the new storefronts" }],
+    ["Meridian", "Lumen", "Halcyon"]),
+  ind("saas", "SaaS", "saas", "ruby", 17, "Operations",
+    "Onboarding, growth and AI features inside platforms that already work.",
+    "[SaaS.] Features people find.",
+    "Onboarding, growth and AI features inside platforms that already have customers, and cannot afford to break them.",
+    ["Most SaaS work is not a blank page. It is a product with paying customers, a backlog, and a team that needs to keep shipping while we help.", "We join as an extension of that team, not a replacement."],
+    ["Onboarding decides retention. We measure where people stall, fix the first ten minutes, and add AI where it removes a step rather than adding a feature.", "Internal tooling is SaaS too: the tools a company builds for itself deserve the same care."],
+    ["Onboarding and activation, AI features inside existing products, design systems, and internal tools."],
+    { value: "+31%", note: "Parallel", text: "Activation in the first week after the new onboarding shipped." },
+    [{ value: "17", note: "Our largest field", text: "SaaS products shipped" }, { value: "2 wks", note: "Cycles", text: "A demo every other Friday" }, { value: "6", note: "Design systems", text: "Built and handed over" }],
+    ["Parallel", "Vertex Labs", "Northwind"]),
+  ind("logistics", "Logistics", "logistics", "green", 6, "Operations",
+    "Planning and operations dashboards that turn data into decisions.",
+    "[Logistics.] Data into decisions.",
+    "Planning tools, fleet dashboards and agent workflows that turn operational data into the next decision.",
+    ["Logistics runs on data that is late, partial and spread across systems. The job is to make it useful to the person who has to decide what happens next.", "Our clients run fleets, warehouses and the operations teams behind them."],
+    ["Dashboards fail when they show everything. We design them around the five decisions a planner makes most, and let models suggest the rest.", "Agents are useful here: routine replanning and paperwork can run themselves, with a person approving the exceptions."],
+    ["Fleet and planning dashboards, agent workflows for operations, data integration, and mobile tools for drivers and warehouse staff."],
+    { value: "−18%", note: "Oakline", text: "Empty kilometres across the fleet in the first quarter." },
+    [{ value: "6", note: "Since 2020", text: "Logistics products shipped" }, { value: "2 yrs", note: "Northwind", text: "Of agent workflows in production" }, { value: "5", note: "Decisions", text: "Every dashboard is built around" }],
+    ["Oakline", "Northwind", "Vertex Labs"]),
+  ind("public", "Public sector", "public", "blue", 4, "Regulated",
+    "Accessible digital services for everyone who needs them.",
+    "[Public sector.] Services for everyone.",
+    "Digital public services built for everyone who needs them, including the people least likely to use a website.",
+    ["Public services cannot choose their users. Everything has to work for a pensioner on an old phone and a business filing on a deadline.", "We work with agencies and the partners who deliver for them."],
+    ["Plain language does more than any feature. We test every form with real residents and rewrite until the questions answer themselves.", "Procurement and accessibility rules are constraints we plan for from the first week, not surprises at the end."],
+    ["Service design and discovery, accessible forms and portals, and the case-handling tools behind them."],
+    { value: "AA", note: "WCAG 2.2", text: "Every public service we have shipped meets it, tested with residents." },
+    [{ value: "4", note: "Since 2021", text: "Public services shipped" }, { value: "−35%", note: "Support", text: "Calls about a form after a rewrite" }, { value: "100%", note: "Plain language", text: "Every form tested with residents" }],
+    ["Lumen", "Arcadia Health", "Parallel"]),
+];

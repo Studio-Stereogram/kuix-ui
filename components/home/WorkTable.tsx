@@ -74,7 +74,7 @@ export function WorkTable({ label, title, text, cta, status, items }: { label: s
           ))}
         </div>
         <div className="wt-foot">
-          <Cta href="#contact" soft>
+          <Cta href="/work/" soft>
             {cta}
           </Cta>
         </div>

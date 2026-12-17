@@ -276,7 +276,7 @@ export function IndustryArc({ label, title, text, items }: { label: string; titl
         })}
       </div>
       <div className="arc-foot">
-        <Cta href="/#industries" soft>See industries</Cta>
+        <Cta href="/industries/" soft>See industries</Cta>
       </div>
     </section>
   );

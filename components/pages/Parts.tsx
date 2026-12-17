@@ -20,13 +20,13 @@ export function Visual({ t, icon, kind = "service", ratio = "4 / 3", iconSize }:
   );
 }
 
-export function Story({ rows }: { rows: { title: string; text: string[] }[] }) {
+export function Story({ rows, start = 1 }: { rows: { title: string; text: string[] }[]; start?: number }) {
   return (
     <section className="section story">
       {rows.map((b, n) => (
         <div key={b.title} className="story-row">
           <div className="story-head">
-            <span className="eyebrow">{String(n + 1).padStart(2, "0")}</span>
+            <span className="eyebrow">{String(n + start).padStart(2, "0")}</span>
             <Title text={`[${b.title}]`} className="story-title" />
           </div>
           <div className="story-body">
@@ -41,7 +41,7 @@ export function Story({ rows }: { rows: { title: string; text: string[] }[] }) {
 }
 
 /** Flip on once the Work pages exist; until then cards open the homepage list. */
-export const WORK_PAGES = false;
+export const WORK_PAGES = true;
 
 const cardTints: Tint[] = ["green", "blue", "orange"];
 

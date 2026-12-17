@@ -122,3 +122,10 @@
 .rcard-icon .sub-visual { height: 100%; }
 .rcard-text { max-width: 36ch; }
 .sub-top-solo { padding-bottom: var(--section); }
+
+/* Work: case pictures and the image pair after the challenge. */
+.case-pic { position: relative; aspect-ratio: var(--ratio, 4 / 3); }
+.case-pic em { position: absolute; left: var(--s4); bottom: var(--s4); font-style: normal; padding: 4px 10px; border-radius: var(--r-pill); background: var(--paper); color: var(--ink); }
+.case-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); padding-bottom: var(--s6); }
+.facts a.tab { cursor: pointer; text-decoration: none; color: var(--ink); }
+@media (max-width: 900px) { .case-pair { grid-template-columns: 1fr; } }

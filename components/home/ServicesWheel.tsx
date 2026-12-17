@@ -315,7 +315,7 @@ export function ServicesWheel({ label, title, text, cta, items }: { label: strin
             <Title text={title} />
             <T as="p" text={text} className="body" delay={0.15} />
             <div className="wheel-cta">
-              <Cta href="#contact" soft>
+              <Cta href="/services/" soft>
                 {cta}
               </Cta>
             </div>

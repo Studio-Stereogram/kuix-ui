@@ -9,7 +9,7 @@
 
 export const siteNav = [
   { href: "/services/", label: "Services" },
-  { href: "/#work", label: "Work" },
+  { href: "/work/", label: "Work" },
   { href: "/industries/", label: "Industries" },
   { href: "/culture/", label: "Culture" },
 ];
@@ -292,4 +292,115 @@ export const industryList = [
     { value: "AA", note: "WCAG 2.2", text: "Every public service we have shipped meets it, tested with residents." },
     [{ value: "4", note: "Since 2021", text: "Public services shipped" }, { value: "−35%", note: "Support", text: "Calls about a form after a rewrite" }, { value: "100%", note: "Plain language", text: "Every form tested with residents" }],
     ["Lumen", "Arcadia Health", "Parallel"]),
+];
+
+// Work: the case studies. DRAFT: every client, quote and number here is the
+// homepage's sample content, written out.
+export type Case = {
+  slug: string;
+  client: string;
+  heading: string;
+  lead: string;
+  services: string[];
+  industry: string;
+  year: string;
+  tint: Tint;
+  story: { title: string; text: string[] }[];
+  impact: Impact;
+  related: string[];
+};
+
+export const workPage = {
+  meta: "Work · 8 case studies",
+  title: "[Selected] work.",
+  lead: "Three projects on the board right now, the rest delivered. Each one started with a question and ended with something people use every day.",
+  indexLabel: "Case studies",
+  indexTitle: "[On the board] right now.",
+  indexText: "The longest relationship is Northwind, since 2024.",
+  filters: ["All", "Active", "Delivered"],
+};
+
+export const workImpact: Impact = {
+  label: "What clients say",
+  title: "[Our] impact.",
+  text: "Behind every case study, a number someone refused to round.",
+  highlight: { value: "3.4×", note: "Meridian", text: "Faster search, and a team that finally trusts the results." },
+  stats: [
+    { value: "60+", note: "Since 2017", text: "Products shipped" },
+    { value: "10 wks", note: "Halcyon", text: "From the first workshop to launch" },
+    { value: "94%", note: "Repeat work", text: "Clients who come back" },
+  ],
+};
+
+const cs = (
+  slug: string, client: string, heading: string, lead: string, services: string[], industry: string, year: string, tint: Tint,
+  challenge: string[], approach: string[], outcome: string[], hl: Impact["highlight"], stats: Impact["stats"], related: string[],
+): Case => ({
+  slug, client, heading, lead, services, industry, year, tint,
+  story: [
+    { title: "The challenge", text: challenge },
+    { title: "The approach", text: approach },
+    { title: "The outcome", text: outcome },
+  ],
+  impact: { label: "Project impact", title: "[What it] changed.", highlight: hl, stats },
+  related,
+});
+
+export const caseList: Case[] = [
+  cs("halcyon", "Halcyon", "[Halcyon.] A loan decision in minutes.", "An AI underwriting tool for a digital lender: applications decided in minutes, every decision explained.", ["discovery", "planning", "implementation"], "fintech", "2025–2026", "green",
+    ["Halcyon’s underwriters spent most of their day copying numbers between systems. Applications waited three days for a decision, and the best applicants did not wait.", "A model could help, but only if underwriters and auditors could follow its reasoning."],
+    ["Two weeks of discovery with the underwriting team showed where the time went: not in judgement, but in collecting evidence. We designed the tool around that evidence.", "The model proposes; the underwriter decides. Every proposal comes with the three facts that drove it, in plain language."],
+    ["The tool launched ten weeks after the first workshop. Simple applications are decided in minutes; complex ones reach an underwriter with the evidence already gathered.", "The lending team uses it every day, and the auditors signed it off first time."],
+    { value: "10 wks", note: "Discovery to launch", text: "From the first workshop to a tool the whole lending team uses every day." },
+    [{ value: "3 min", note: "Decision time", text: "For a simple application, down from three days" }, { value: "−58%", note: "Onboarding", text: "Drop-off in the new application flow" }, { value: "100%", note: "Audit", text: "Decisions with a readable reason" }],
+    ["Parallel", "Vertex Labs", "Meridian"]),
+  cs("arcadia-health", "Arcadia Health", "[Arcadia.] A clinic in your pocket.", "A patient app for a network of clinics: booking, results and messages in one place, built for patients of every age.", ["discovery", "planning", "implementation", "maintenance"], "healthtech", "2026", "blue",
+    ["Arcadia’s patients booked by phone, waited on hold for results, and called again to ask what they meant. The front desks spent half the day on the phone.", "Many patients are over seventy. Whatever replaced the phone had to work for them first."],
+    ["We tested every screen with patients in the clinics, including the oldest. Fewer screens won every time.", "Results arrive with a short plain-language summary, written by a model and checked by a clinician before it is sent."],
+    ["Booking, results and messages now live in one app. Calls to the front desk dropped by forty percent in three months, and the app holds a 4.8 rating."],
+    { value: "4.8", note: "App store rating", text: "Six months after launch, from patients of every age." },
+    [{ value: "−40%", note: "Front desk", text: "Calls in the first three months" }, { value: "AA", note: "WCAG 2.2", text: "On every patient flow" }, { value: "71%", note: "Adoption", text: "Of patients booking in the app" }],
+    ["Halcyon", "Lumen", "Northwind"]),
+  cs("northwind", "Northwind", "[Northwind.] Operations that run themselves.", "Agent workflows for a logistics operator: routine replanning and paperwork handled by agents, exceptions handled by people.", ["implementation", "maintenance"], "logistics", "2024–2026", "orange",
+    ["Northwind’s planners spent their mornings on paperwork and their afternoons replanning routes after the morning’s surprises. The decisions that needed them waited.", "They wanted automation, but not a black box running the fleet."],
+    ["We started with one workflow, customs paperwork, and ran it beside the people doing it for a month before it ran alone.", "Each new workflow follows the same path: shadow, suggest, then act with a person approving the exceptions."],
+    ["Six workflows now run in production. Planners approve exceptions instead of filling forms, and Northwind has been with us since 2024, our longest relationship."],
+    { value: "6", note: "Workflows in production", text: "Agents handling routine replanning and paperwork, with people on the exceptions." },
+    [{ value: "2 yrs", note: "Since 2024", text: "Our longest relationship" }, { value: "−11 h", note: "Per planner", text: "Of paperwork a week" }, { value: "99.2%", note: "Accuracy", text: "On customs documents" }],
+    ["Oakline", "Vertex Labs", "Halcyon"]),
+  cs("meridian", "Meridian", "[Meridian.] Search that sells.", "A headless store with a rebuilt search for a retailer with forty thousand products.", ["implementation"], "retail", "2025", "ruby",
+    ["Meridian’s customers searched for what they wanted and found something else. The old search matched words, not intent, and the team had stopped trusting it.", "Moving to headless commerce was the chance to fix it properly."],
+    ["We rebuilt search on real queries: the ten thousand most common, measured every week. A model ranks the results; rules handle what the business must guarantee.", "The merchandising tools were designed with the team that uses them, so they can tune search without us."],
+    ["The new search is 3.4 times faster, conversion from search rose by twenty-two percent, and the team finally trusts the results."],
+    { value: "3.4×", note: "Faster search", text: "And a team that finally trusts the results." },
+    [{ value: "+22%", note: "Conversion", text: "From search" }, { value: "0.9 s", note: "Median", text: "Page load on the new store" }, { value: "40k", note: "Catalogue", text: "Products in the new search" }],
+    ["Lumen", "Halcyon", "Parallel"]),
+  cs("oakline", "Oakline", "[Oakline.] A fleet on one screen.", "A planning dashboard for a fleet operator, built around the five decisions a planner makes most.", ["planning", "implementation"], "logistics", "2025", "green",
+    ["Oakline had data on every truck and no way to use it. Planners had eleven tabs open and still drove empty kilometres.", "They needed fewer numbers, not more."],
+    ["We watched planners work for a week and listed every decision they made. Five decisions covered most of the day, so the dashboard was built around those five.", "A model suggests the next load for every empty truck; the planner accepts or ignores it."],
+    ["Empty kilometres fell by eighteen percent in the first quarter, and the eleven tabs became one screen."],
+    { value: "−18%", note: "Empty kilometres", text: "Across the fleet in the first quarter." },
+    [{ value: "1", note: "Screen", text: "Instead of eleven tabs" }, { value: "5", note: "Decisions", text: "The dashboard is built around" }, { value: "64%", note: "Suggestions", text: "Accepted by planners" }],
+    ["Northwind", "Vertex Labs", "Meridian"]),
+  cs("vertex-labs", "Vertex Labs", "[Vertex.] Tools the team wants to use.", "Internal tooling for a SaaS company: the admin, support and billing tools behind a product with forty thousand customers.", ["planning", "implementation", "maintenance"], "saas", "2024–2025", "blue",
+    ["Vertex’s product was polished; the tools behind it were not. Support agents switched between five systems to answer one ticket.", "Every hour lost there was an hour a customer waited."],
+    ["We treated the internal tools as a product: personas, journeys and a design system, the same as for customers.", "One console replaced five systems, with a model drafting replies that agents edit and send."],
+    ["Ticket handling time halved, and the design system now powers both the internal tools and the customer product."],
+    { value: "−50%", note: "Handling time", text: "Per support ticket, with one console instead of five systems." },
+    [{ value: "5 → 1", note: "Systems", text: "Per support ticket" }, { value: "1", note: "Design system", text: "For internal and customer tools" }, { value: "18 mo", note: "Together", text: "From planning to maintenance" }],
+    ["Parallel", "Northwind", "Oakline"]),
+  cs("parallel", "Parallel", "[Parallel.] The first ten minutes.", "A new onboarding for a B2B data platform: from sign-up to the first useful result in one sitting.", ["discovery", "implementation"], "saas", "2024", "orange",
+    ["Parallel’s trial users signed up, connected nothing and left. The product was powerful; the first ten minutes did not show it.", "Sales blamed the product, product blamed marketing."],
+    ["Discovery settled it: users stalled at connecting their data. We rebuilt onboarding around a sample dataset, so the first result came before the first connection.", "A model suggests the first question to ask of the data, based on the user’s role."],
+    ["Activation in the first week rose by thirty-one percent, and trial-to-paid conversion followed."],
+    { value: "+31%", note: "Activation", text: "In the first week after the new onboarding shipped." },
+    [{ value: "8 min", note: "Median", text: "From sign-up to first result" }, { value: "+19%", note: "Conversion", text: "From trial to paid" }, { value: "6 wks", note: "Discovery to launch", text: "For the new onboarding" }],
+    ["Vertex Labs", "Halcyon", "Meridian"]),
+  cs("lumen", "Lumen", "[Lumen.] Energy, explained.", "A marketing site for an energy provider that explains tariffs in plain language, for every customer.", ["implementation", "maintenance"], "public", "2024", "ruby",
+    ["Lumen’s tariffs were fair and impossible to understand. Customers called to ask what they were paying for, and comparison sites told the story for them.", "The site had to work for everyone, including customers on old phones."],
+    ["We rewrote every tariff in plain language and tested it with customers until the questions stopped.", "The site is fast on any connection and meets WCAG 2.2 AA, tested with real users."],
+    ["Calls about tariffs fell by a third, and the new site loads in under a second on a mid-range phone."],
+    { value: "−35%", note: "Calls about tariffs", text: "After every tariff was rewritten in plain language." },
+    [{ value: "AA", note: "WCAG 2.2", text: "Tested with real users" }, { value: "0.8 s", note: "Load", text: "On a mid-range phone" }, { value: "12", note: "Tariffs", text: "Rewritten and tested" }],
+    ["Meridian", "Arcadia Health", "Parallel"]),
 ];

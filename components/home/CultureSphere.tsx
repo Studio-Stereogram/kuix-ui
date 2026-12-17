@@ -179,7 +179,7 @@ export function CultureSphere({ label, title, text, cta, people, moments }: { la
         ))}
       </div>
       <Rv kind="pop" className="cult-more" delay={0.2}>
-        <Cta href="#contact" soft>
+        <Cta href="/culture/" soft>
           {cta}
         </Cta>
       </Rv>

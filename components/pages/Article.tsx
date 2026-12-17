@@ -94,10 +94,12 @@ export function Article({ aside, intro, sections, label = "Sections" }: { aside:
     <div className="band" data-bg="paper">
       <div className="wrap">
         {/* The facts and the intro */}
-        <section className="section art art-top">
-          <aside className="art-side art-facts">{aside}</aside>
-          <div className="art-main">
-            <T as="p" text={intro} className="art-intro" />
+        <section className="section art-top">
+          <div className="art art-box">
+            <aside className="art-side art-facts">{aside}</aside>
+            <div className="art-main">
+              <T as="p" text={intro} className="art-intro" />
+            </div>
           </div>
         </section>
         {/* The index and the sections it points to */}

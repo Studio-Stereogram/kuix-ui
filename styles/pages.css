@@ -3,11 +3,12 @@
    section heads, the impact bento and the close. */
 
 /* Hero: the homepage opening at 56vh, same backdrop placement. */
-.sub-hero { position: relative; z-index: 1; min-height: 56svh; padding-top: var(--bar); display: flex; }
-.sub-hero .backdrop { top: 0; }
-.sub-hero-in { flex: 1; width: 100%; padding: var(--s7) var(--gutter); gap: var(--s4); }
+.sub-hero { position: relative; z-index: 1; height: 52svh; min-height: 420px; padding-top: var(--bar); display: flex; box-sizing: border-box; }
+.sub-hero .backdrop { top: 0; height: 100%; }
+.sub-hero-in { flex: 1; width: 100%; min-height: 0; height: auto; margin: 0 auto; padding: var(--s5) var(--gutter); gap: var(--s4); justify-content: center; }
 .sub-hero-in .body { max-width: 56ch; }
-.sub-hero[data-plain] { background: var(--paper); }
+.sub-hero[data-plain] { height: 40svh; min-height: 360px; }
+.sub-hero[data-plain] .hero-title.caps-title { font-size: clamp(36px, calc(36px + 28 * (100vw - 390px) / 1050), 64px); }
 
 /* Section heads with a button on the right. */
 .split-head-aside { grid-column: 9 / span 4; display: flex; justify-content: flex-end; }

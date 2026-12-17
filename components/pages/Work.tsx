@@ -75,7 +75,7 @@ export function CaseDetail({ slug }: { slug: string }) {
   const pair: Tint[] = c.tint === "blue" ? ["green", "orange"] : c.tint === "green" ? ["blue", "orange"] : ["green", "blue"];
   return (
     <SiteShell current="/work/">
-      <PageHero meta={`Work · Case study · ${status(m.status)}`} title={c.heading} lead={c.lead} forms={[["cube", "donut"], ["torus", "capsule"], ["cylinder", "cube"], ["donut", "octahedron"]][n % 4] as never} />
+      <PageHero meta={`Work · Case study · ${status(m.status)}`} title={c.heading} lead={c.lead} plain />
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section sub-top">

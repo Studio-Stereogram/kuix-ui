@@ -59,7 +59,7 @@ export function IndustryDetail({ slug }: { slug: string }) {
   const next = industryList[(n + 1) % industryList.length];
   return (
     <SiteShell current="/industries/">
-      <PageHero meta={`Industries · ${x.count} projects`} title={x.heading} lead={x.lead} forms={[["donut", "cube"], ["torus", "capsule"], ["cube", "cylinder"], ["octahedron", "donut"], ["cylinder", "torus"], ["capsule", "pyramid"]][n % 6] as never} />
+      <PageHero meta={`Industries · ${x.count} projects`} title={x.heading} lead={x.lead} plain />
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section sub-top sub-top-solo">

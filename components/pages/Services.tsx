@@ -21,7 +21,7 @@ export function ServicesPage() {
       <div className="band" data-bg="paper">
         <div className="wrap">
           <section className="section">
-            <Head label={servicesPage.indexLabel} title={servicesPage.indexTitle} text={servicesPage.indexText} />
+            <Head label={servicesPage.indexLabel} title={servicesPage.indexTitle} />
             <div className="svc-list">
               {serviceList.map((s, i) => (
                 <article key={s.slug} className="svc-block" data-flip={i % 2 === 1 || undefined} style={vars({ "--i": i })}>

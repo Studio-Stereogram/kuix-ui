@@ -24,7 +24,7 @@ export function CulturePage() {
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section">
-            <Head label={c.teamLabel} title={c.teamTitle} text={c.teamText} />
+            <Head label={c.teamLabel} title={c.teamTitle} />
             <div className="tabs team-filter" role="group" aria-label="Filter the team">
               {c.filters.map((x) => (
                 <button key={x} type="button" className="tab" aria-pressed={f === x} onClick={() => setF(x)}>

@@ -23,7 +23,7 @@ export function IndustriesPage() {
       <div className="band" data-bg="white">
         <div className="wrap">
           <section className="section">
-            <Head label={ip.indexLabel} title={ip.indexTitle} text={ip.indexText} />
+            <Head label={ip.indexLabel} title={ip.indexTitle} />
             <div className="tabs team-filter" role="group" aria-label="Filter the sectors">
               {ip.filters.map((x) => (
                 <button key={x} type="button" className="tab" aria-pressed={f === x} onClick={() => setF(x)}>

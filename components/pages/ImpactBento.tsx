@@ -12,7 +12,7 @@ export function ImpactBento({ impact, bg = "paper", simple }: { impact: Impact; 
     <div className="band sub-band" data-bg={bg}>
       <div className="wrap">
         <section className="section">
-          <Head label={impact.label} title={impact.title} text={impact.text} />
+          <Head label={impact.label} title={impact.title} />
           <div className={simple ? "bento bento-row" : "bento"}>
             <Rv className="bento-card bento-stat bento-hl" style={vars({ "--bg": "var(--ruby-300)" })}>
               <span className="meta bento-note">{impact.highlight.note}</span>

@@ -15,6 +15,7 @@ import { PageHero } from "./PageHero";
 import { Related, slugify, tint } from "./Parts";
 import { Article, ArticleHero, Gallery, SideItem, splitHeading } from "./Article";
 import { SiteShell } from "./SiteShell";
+import { IndustryIcon } from "../brand/icons";
 
 const meta = (client: string) => work.items.find((w) => w.client === client)!;
 const status = (s: "active" | "done") => (s === "active" ? "Active" : "Delivered");
@@ -33,10 +34,11 @@ function Logo({ client }: { client: string }) {
   );
 }
 
-function Pic({ t, letter, ratio = "4 / 3", label, logo, tag }: { t: Tint; letter?: string; ratio?: string; label?: string; logo?: string; tag?: string }) {
+function Pic({ t, letter, ratio = "4 / 3", label, logo, tag, icon }: { t: Tint; letter?: string; ratio?: string; label?: string; logo?: string; tag?: string; icon?: string }) {
   return (
     <div className="rcard-img case-pic" style={vars({ "--bg": tint(t), "--ratio": ratio })} aria-hidden>
       {tag && <i className="tab case-tag">{tag}</i>}
+      {icon && <IndustryIcon name={icon} className="case-ind-icon" />}
       {logo ? <Logo client={logo} /> : letter && <span>{letter}</span>}
       {label && <em className="meta">{label}</em>}
     </div>
@@ -66,7 +68,7 @@ export function WorkPage() {
                 return (
                   <Rv key={c.slug} delay={0.05 * (n % 3)}>
                     <a href={`/work/${c.slug}/`} className="rcard">
-                      <Pic t={c.tint} letter={c.client.slice(0, 1)} tag={m.sector} />
+                      <Pic t={c.tint} letter={c.client.slice(0, 1)} tag={m.sector} icon={industryList.find((x) => x.slug === c.industry)?.icon} />
                       <span className="rcard-row">
                         <span className="rcard-name">{m.title}</span>
                         <span className="meta rcard-year">{m.year}</span>

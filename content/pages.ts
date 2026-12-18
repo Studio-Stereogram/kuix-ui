@@ -58,7 +58,7 @@ export type Service = {
 
 export const servicesPage = {
   meta: "Services · 4 stages",
-  title: "[One team,] start to finish.",
+  title: "[One team,] start to finish",
   lead: "Four stages, each with something you can hold at the end of it. You can stop after any of them, or take a product all the way from a question to a launch.",
   indexLabel: "The four stages",
   indexTitle: "[From a question] to a product.",
@@ -144,7 +144,7 @@ export const serviceList: Service[] = [
 // the milestones and the partner list are placeholders.
 export const culturePage = {
   meta: "Culture · Eight of us",
-  title: "[The studio,] and who is in it.",
+  title: "[The studio,] and who is in it",
   lead: "Designers, developers and problem-solvers who enjoy turning something complex into something simple. Three of us lead it; specialists join when a project needs them.",
   teamLabel: "The team",
   teamTitle: "[Eight of us,] plus specialists.",
@@ -196,7 +196,7 @@ export type Industry = {
 
 export const industriesPage = {
   meta: "Industries · 6 sectors",
-  title: "[Six sectors,] one method.",
+  title: "[Six sectors,] one method",
   lead: "The same four stages in every field, and what we have learned in each of them. Pick a sector to see the work and the numbers.",
   indexLabel: "Where we work",
   indexTitle: "[Fields we] know well.",
@@ -312,7 +312,7 @@ export type Case = {
 
 export const workPage = {
   meta: "Work · 8 case studies",
-  title: "[Selected] work.",
+  title: "[Selected] work",
   lead: "Three projects on the board right now, the rest delivered. Each one started with a question and ended with something people use every day.",
   indexLabel: "Case studies",
   indexTitle: "[On the board] right now.",

@@ -241,3 +241,4 @@ a.tab, span.tab { display: inline-flex; align-items: center; justify-content: ce
 .next-cta .eyebrow { color: var(--ink); }
 .next-cta-title.ds-title { max-width: 16ch; }
 .next-cta .cta { margin-top: var(--s2); }
+.case-pic .case-ind-icon { position: absolute; top: var(--s4); right: var(--s4); width: 56px; height: auto; aspect-ratio: 96 / 68; color: var(--ink); }
